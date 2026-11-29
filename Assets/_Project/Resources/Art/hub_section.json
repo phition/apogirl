@@ -891,7 +891,8 @@
             "GREENHOUSE"
           ],
           "Key": "hub_roof_garden",
-          "X": 500
+          "X": 504,
+          "Scale": 0.5
         },
         {
           "Flag": "GREENHOUSE",
@@ -899,12 +900,14 @@
             "SPRINKLER"
           ],
           "Key": "hub_roof_greenhouse",
-          "X": 504
+          "X": 504,
+          "Scale": 0.5
         },
         {
           "Flag": "SPRINKLER",
           "Key": "hub_roof_greenhouse_sprinkler",
-          "X": 504
+          "X": 504,
+          "Scale": 0.5
         },
         {
           "Flag": "POWER_RESTORED",
