@@ -61,14 +61,14 @@ namespace ApoGirl.Tests.EditMode
             Assert.AreEqual(balance.RaidBasePower + 11 + (int)System.Math.Round(defense * 0.75f), outside, "주인공 몫(5) 없이, 방어도 3/4");
             Assert.AreEqual(0, DefenseRules.PeoplePower(state, balance, RaidAbsence.Trip), "다 같이 비운 밤에는 지키는 사람이 없다");
 
-            // 주인공은 호신술 숙련 1단계마다 1, 선배는 10, 낮에 외출 중인 동료는 빠진다 (예전의 전투력 — 근력·민첩·체력 — 은 들지 않는다)
+            // 주인공은 호신술 숙련 1단계마다 1, 선배는 8, 낮에 외출 중인 동료는 빠진다 (예전의 전투력 — 근력·민첩·체력 — 은 들지 않는다)
             state.Player.Proficiency[ProficiencyType.SelfDefense] = new ProficiencyState { Level = 3 };
             state.Player.Stats[StatType.Strength] = 99;
             Assert.AreEqual(19, DefenseRules.PeoplePower(state, balance), "5 + 호신술 3 + 3 + 3 + 5");
             state.Npcs["NPC_SURVIVOR_A"] = new NpcState { Status = NpcStatus.Joined };
-            Assert.AreEqual(29, DefenseRules.PeoplePower(state, balance));
+            Assert.AreEqual(27, DefenseRules.PeoplePower(state, balance));
             state.Npcs["NPC_NURSE"].Away = true;
-            Assert.AreEqual(24, DefenseRules.PeoplePower(state, balance), "낮에 외출 중인 동료는 빠진다 (거점 인원을 세는 것과 같은 사람들)");
+            Assert.AreEqual(22, DefenseRules.PeoplePower(state, balance), "낮에 외출 중인 동료는 빠진다 (거점 인원을 세는 것과 같은 사람들)");
             state.Npcs["NPC_NURSE"].Away = false;
             state.Npcs.Remove("NPC_SURVIVOR_A");
             state.Player.Proficiency.Remove(ProficiencyType.SelfDefense);

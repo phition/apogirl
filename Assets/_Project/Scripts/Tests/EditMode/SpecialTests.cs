@@ -81,6 +81,7 @@ namespace ApoGirl.Tests.EditMode
             var gap = DefenseRules.Power(with, balance, 0, random, false) - DefenseRules.Power(plain, balance, 0, random, false);
             // 특기(방어도 +10의 가중치 몫)에, 선배가 거점에 있어 더해지는 지키는 사람 몫(2026-11-29)까지
             Assert.AreEqual((int)System.Math.Round(30 * balance.RaidDefenseWeight) - (int)System.Math.Round(20 * balance.RaidDefenseWeight) + balance.DefensePowerSenior, gap);
+            Assert.AreEqual(20, gap, "선배 한 명이 보태는 힘: 사람 몫 8 + 특기 12 (사용자 결정 2026-11-29)");
             Assert.AreEqual(10, SpecialRules.DefenseBonus(with, balance));
         }
 

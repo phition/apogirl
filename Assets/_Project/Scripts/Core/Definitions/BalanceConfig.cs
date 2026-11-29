@@ -206,7 +206,7 @@ namespace ApoGirl.Core.Definitions
         public int DefensePerPerson = 5;
         public int DefensePowerTeacher = 3;
         public int DefensePowerDohyeon = 3;
-        public int DefensePowerSenior = 10;
+        public int DefensePowerSenior = 8; // 2026-11-29 사용자: 10 → 8 (특기의 방어도 +10 × 1.2 = 12와 합쳐 20)
         public int DefensePerSelfDefenseLevel = 1;
 
         /// <summary>습격 결과.</summary>
