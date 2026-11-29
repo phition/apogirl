@@ -35,6 +35,10 @@ namespace ApoGirl.Core.Simulation
         /// <summary>이 탐험에서 들고 와 읽은 논문 (아이템 ID, 창고에는 넣지 않았다, PaperRules).</summary>
         public List<string> PapersRead = new List<string>();
 
+        /// <summary>이 탐험에 실제로 낸 정보의 수와, 그 덕에 더 챙긴 자원 (IntelRules).</summary>
+        public int IntelSpent;
+        public Dictionary<ResourceType, int> IntelBonus = new Dictionary<ResourceType, int>();
+
         /// <summary>동료 탐험: 이 낮 칸에 나간 동료, 이 밤 칸에 돌아온 동료와 구해 온 것.</summary>
         public List<string> OutingDepartures = new List<string>();
         public List<OutingReturn> OutingReturns = new List<OutingReturn>();
@@ -163,6 +167,9 @@ namespace ApoGirl.Core.Simulation
         /// <summary>true면 탐험 슬롯에서 멈추고 실시간 탐험 결과를 기다린다 (false면 IExpeditionRunner로 즉시 처리).</summary>
         public bool DeferExpeditions { get; set; }
 
+        /// <summary>출정 준비 화면 없이 바로 탐험을 돌릴 때(봇), 가진 정보를 상한까지 자동으로 건다 (IntelRules).</summary>
+        public bool AutoIntel { get; set; }
+
         public bool HasPendingExpedition => _pending != null;
 
         /// <summary>대기 중인 탐험 슬롯의 행동 (탐험 중 이벤트 조건 판정용).</summary>
@@ -281,6 +288,12 @@ namespace ApoGirl.Core.Simulation
             if (action.IsExpedition)
             {
                 outcome.ExpeditionRequest = ExpeditionRequestFactory.Create(_state, action, _random.NextSeed(), consecutive, _db);
+                if (AutoIntel)
+                {
+                    // 출정 준비 화면이 없는 진행(봇): 가진 정보를 상한까지 건다
+                    outcome.ExpeditionRequest.IntelSpent = IntelRules.MaxSpend(_state, Balance);
+                }
+
                 _pending = new PendingExpedition { Action = action, Index = index, Violation = violation, Outcome = outcome };
                 if (DeferExpeditions)
                 {
@@ -769,6 +782,11 @@ namespace ApoGirl.Core.Simulation
                 player.ReducedNextRest = true;
             }
 
+            // 정보 (IntelRules): 걸어 둔 정보를 먼저 내고(쓰러져 빈손이어도), 들고 온 자원을 더 많이 쓸모 있게 바꾼다.
+            // 이번에 주운 정보는 아래에서 더해지므로 이번 탐험에는 쓰이지 않는다
+            var intel = IntelRules.Pay(_state, Balance, outcome.ExpeditionRequest?.IntelSpent ?? 0, delta);
+            outcome.IntelSpent = intel;
+
             var difficulty = DifficultyRules.Get(_state, Balance);
             foreach (var loot in result.ResourceLoot)
             {
@@ -784,6 +802,14 @@ namespace ApoGirl.Core.Simulation
                     // 난이도별 식량·물·의약품 배율: 적게 나오는 자원은 반올림으로는 안 바뀌므로 소수 부분은 확률로 (1.4 → 1, 40%로 2)
                     var scaled = amount * Math.Max(0f, perResource);
                     amount = (int)Math.Floor(scaled) + (_random.NextDouble() < scaled - Math.Floor(scaled) ? 1 : 0);
+                }
+
+                var boosted = IntelRules.Boosted(loot.Resource, amount, intel, Balance);
+                if (boosted > amount)
+                {
+                    outcome.IntelBonus.TryGetValue(loot.Resource, out var extra);
+                    outcome.IntelBonus[loot.Resource] = extra + boosted - amount;
+                    amount = boosted;
                 }
 
                 EffectApplier.ChangeResource(_state, loot.Resource, amount, delta);

@@ -21,7 +21,7 @@ namespace ApoGirl.Presentation.Screens
         private static readonly ResourceType[] Resources =
         {
             ResourceType.Food, ResourceType.Water, ResourceType.RawWater, ResourceType.Medicine, ResourceType.Materials, ResourceType.Fuel, ResourceType.Battery,
-            ResourceType.Ammo, ResourceType.Intel,
+            ResourceType.Intel,   // 탄약은 파밍 자원에서 뺐다 (2026-11-29 — 자원 종류 목록에는 세이브 번호 때문에 남아 있다)
         };
 
         private static readonly string[] Groups = { "equipment", "consumable", "liked", "other" };

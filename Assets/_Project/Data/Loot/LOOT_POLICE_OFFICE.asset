@@ -47,6 +47,10 @@ MonoBehaviour:
       Weight: 1
       MinCount: 1
       MaxCount: 1
+    - ItemId: ITEM_INTEL_POLICE
+      Weight: 1
+      MinCount: 1
+      MaxCount: 1
     - ItemId: ITEM_PAPER_SELFDEFENSE
       Weight: 1
       MinCount: 1

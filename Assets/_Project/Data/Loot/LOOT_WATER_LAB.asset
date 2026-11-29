@@ -39,6 +39,10 @@ MonoBehaviour:
       Weight: 2
       MinCount: 1
       MaxCount: 1
+    - ItemId: ITEM_INTEL_WATER
+      Weight: 1
+      MinCount: 1
+      MaxCount: 1
     - ItemId: ITEM_PAPER_SCIENCE
       Weight: 1
       MinCount: 1

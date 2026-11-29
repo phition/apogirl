@@ -604,6 +604,23 @@ namespace ApoGirl.Core.Definitions
         public int HubCompanionLineAffinity = 50;
         public int HubCompanionLineEvery = 4;
 
+        // ── 정보 (IntelRules, 사용자 결정 2026-11-29) ──
+
+        /// <summary>
+        /// 정보: 탐험에서 그 지역의 서류를 들고 오면 쌓인다(한 통). 출정 준비에서 미리 걸면 그 탐험에서 들고 온 자원의
+        /// 종류별 합계가 × (1 + 건 개수 × IntelYieldPerPoint)로 바뀐다. 한 번에 IntelSpendMax개까지, 쓰러져도 건 정보는 돌아오지 않는다.
+        /// 정보 자신과 IntelBoostResources에 없는 자원(전력·탄약)은 그대로.
+        /// </summary>
+        public int IntelSpendMax = 3;
+        public float IntelYieldPerPoint = 0.1f;
+        public ResourceType[] IntelBoostResources =
+        {
+            ResourceType.Food, ResourceType.Water, ResourceType.RawWater, ResourceType.Medicine, ResourceType.Materials, ResourceType.Fuel, ResourceType.Battery,
+        };
+
+        /// <summary>헤드리스(자동) 탐험에서, 그 지역 전리품 표에 정보가 되는 서류가 있으면 하나 들고 올 확률.</summary>
+        public float HeadlessIntelChance = 0.25f;
+
         /// <summary>헤드리스(자동) 탐험에서 그 지역 전리품 표에 있는 기호품 하나를 줍는 확률 (낮·밤).</summary>
         public float HeadlessLikedItemDayChance = 0.3f;
         public float HeadlessLikedItemNightChance = 0.15f;

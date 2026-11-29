@@ -140,6 +140,7 @@ namespace ApoGirl.Presentation.Screens
             // ── 단추 ──
             _buttons.Clear();
             BuildEntry(request, disaster);
+            BuildIntel(request);
             var depart = new Button(() =>
             {
                 _session.RefreshPendingLoadout();
@@ -208,6 +209,52 @@ namespace ApoGirl.Presentation.Screens
             row.Add(rear);
             _buttons.Add(row);
             Pick(request.RearEntry);
+        }
+
+        /// <summary>
+        /// 정보 걸기 (IntelRules): 가진 정보를 0~상한까지 걸면, 이 탐험에서 들고 온 자원이 그만큼 더 많이 쓸모 있게 바뀐다.
+        /// 쓰러져도 건 정보는 돌아오지 않는다. 가진 정보가 없으면 칸을 만들지 않는다. 고른 값은 탐험마다 0에서 시작한다.
+        /// </summary>
+        private void BuildIntel(ExpeditionRequest request)
+        {
+            var balance = _session.Definitions.Balance;
+            request.IntelSpent = 0;
+            var max = IntelRules.MaxSpend(_session.State, balance);
+            if (max <= 0)
+            {
+                return;
+            }
+
+            var label = Add(_buttons, Loc.F("prep.intel", IntelRules.Held(_session.State)), "exp-quick-label");
+            label.tooltip = Loc.T("prep.intel_hint");
+            var row = new VisualElement();
+            row.AddToClassList("exp-entry-row");
+            var buttons = new List<Button>();
+            void Pick(int count)
+            {
+                request.IntelSpent = count;
+                for (var i = 0; i < buttons.Count; i++)
+                {
+                    buttons[i].EnableInClassList("exp-quick-on", i == count);
+                }
+            }
+
+            for (var i = 0; i <= max; i++)
+            {
+                var count = i;
+                var percent = (int)Math.Round((IntelRules.Multiplier(count, balance) - 1f) * 100f);
+                var button = new Button(() => Pick(count))
+                {
+                    text = count == 0 ? Loc.T("prep.intel_none") : Loc.F("prep.intel_use", count, percent),
+                    tooltip = Loc.T("prep.intel_hint"),
+                };
+                button.AddToClassList("exp-entry");
+                buttons.Add(button);
+                row.Add(button);
+            }
+
+            _buttons.Add(row);
+            Pick(0);
         }
 
         private void BuildLoadout()

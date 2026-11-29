@@ -216,7 +216,7 @@ namespace ApoGirl.Core.Simulation.Bots
 
             var expeditions = new HeadlessExpeditionRunner(db, new BotEncounterChooser(strategy.EncounterFirstChoiceWeight));
             var chooser = new BotEventChooser(config.CommonChoiceBias.Concat(strategy.ChoiceBias), botRandom);
-            var runner = new WeekRunner(state, db, new SeededRandom(state.Rng), expeditions, chooser);
+            var runner = new WeekRunner(state, db, new SeededRandom(state.Rng), expeditions, chooser) { AutoIntel = true };
             runner.SlotResolved += outcome => Record(result, outcome);
 
             var intro = db.Balance.IntroEventId;

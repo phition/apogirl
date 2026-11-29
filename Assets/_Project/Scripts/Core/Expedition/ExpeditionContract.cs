@@ -72,6 +72,12 @@ namespace ApoGirl.Core.Expedition
         /// <summary>후문 진입 (출정 준비에서 고름): 쇠지렛대로 열어 둔 탈출로 끝에서 시작한다 (ExitRules.CanEnterRear). 헤드리스는 보지 않는다.</summary>
         public bool RearEntry;
 
+        /// <summary>
+        /// 이 탐험에 건 정보의 수 (출정 준비에서 고름, IntelRules): 돌아와서 들고 온 자원의 변환 비율을 올린다.
+        /// 탐험 자체(상자·적·수확 굴림)에는 영향이 없고, 귀환 처리에서만 쓴다.
+        /// </summary>
+        public int IntelSpent;
+
         /// <summary>특성 배율 (키 = TraitModifierKind 이름: SearchSpeed, NoiseMultiplier, RunSpeed, StealthBonus).</summary>
         public Dictionary<string, float> Modifiers = new Dictionary<string, float>();
 

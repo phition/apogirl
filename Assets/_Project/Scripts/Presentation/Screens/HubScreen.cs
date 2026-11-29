@@ -1178,6 +1178,13 @@ namespace ApoGirl.Presentation.Screens
                     lines.Add(Loc.F("result.items", string.Join("  ", outcome.Expedition.Loot.Select(i => Loc.Item(i.ItemId) + " ×" + i.Count))));
                 }
 
+                // 정보: 이 탐험에 건 정보와, 그 덕에 더 챙긴 자원 (빈손이면 건 정보만 잃었다)
+                if (outcome.IntelSpent > 0)
+                {
+                    var extra = string.Join(" · ", outcome.IntelBonus.Where(b => b.Value > 0).Select(b => Loc.T("res." + b.Key) + " +" + b.Value));
+                    lines.Add(extra.Length > 0 ? Loc.F("result.intel", outcome.IntelSpent, extra) : Loc.F("result.intel_none", outcome.IntelSpent));
+                }
+
                 // 논문: 창고 대신 읽어서 그 과목 수업 몇 번만큼 (능력치·숙련 변화는 아래 변화 줄에)
                 foreach (var paper in outcome.PapersRead)
                 {

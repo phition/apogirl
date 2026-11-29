@@ -101,6 +101,7 @@ namespace ApoGirl.Core.Expedition
             ApplyDepletion(request, model, result);
             ApplyHostile(request, result);
             ApplyLikedItem(request, result);
+            ApplyIntel(request, result);
             ApplyPaper(request, result);
             ApplyLockedRooms(request, timeYield, result);
             ApplyRooftop(request, result);
@@ -305,6 +306,32 @@ namespace ApoGirl.Core.Expedition
         }
 
         /// <summary>기호품(기획 D.4):그 지역 전리품 표에 있는 기호품 하나를 확률로 줍는다. 따로 뽑은 난수로 (자원 결과를 흔들지 않는다).</summary>
+        /// <summary>
+        /// 정보 (IntelRules): 그 지역 전리품 표에 정보가 되는 서류가 있으면 HeadlessIntelChance로 하나 들고 온다.
+        /// 따로 뽑은 난수로 (다른 결과를 흔들지 않는다).
+        /// </summary>
+        private void ApplyIntel(ExpeditionRequest request, ExpeditionResult result)
+        {
+            var balance = _db.Balance;
+            if (result.Status != ExtractStatus.Extracted || balance.HeadlessIntelChance <= 0f || !_db.TryGetLocation(request.LocationId, out var location))
+            {
+                return;
+            }
+
+            var found = LootTableIds(location).Any(id => _db.TryGetLootTable(id, out var table)
+                                                         && table.Entries.Any(e => _db.TryGetItem(e.ItemId, out var item) && Rules.IntelRules.YieldsIntel(item)));
+            if (!found)
+            {
+                return;
+            }
+
+            var random = new SeededRandom(SeededRandom.CreateState(request.Seed ^ 0x1D7E11));
+            if (random.NextDouble() < balance.HeadlessIntelChance)
+            {
+                result.ResourceLoot.Add(new ResourceAmount(ResourceType.Intel, 1));
+            }
+        }
+
         private void ApplyLikedItem(ExpeditionRequest request, ExpeditionResult result)
         {
             var balance = _db.Balance;

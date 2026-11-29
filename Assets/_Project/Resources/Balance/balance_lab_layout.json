@@ -1458,6 +1458,27 @@
           "Name": "자동 탐험: 수확 배율 상한",
           "Unit": "×",
           "When": "NextExpedition"
+        },
+        {
+          "Field": "IntelSpendMax",
+          "Group": "정보",
+          "Name": "한 번에 걸 수 있는 정보",
+          "Unit": "개",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "IntelYieldPerPoint",
+          "Group": "정보",
+          "Name": "정보 1개당 들고 온 자원 +",
+          "Unit": "비율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessIntelChance",
+          "Group": "정보",
+          "Name": "자동 탐험: 정보 하나를 들고 올 확률",
+          "Unit": "확률",
+          "When": "NextExpedition"
         }
       ]
     },

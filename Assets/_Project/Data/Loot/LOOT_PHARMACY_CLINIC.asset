@@ -35,6 +35,10 @@ MonoBehaviour:
       Weight: 1
       MinCount: 1
       MaxCount: 1
+    - ItemId: ITEM_INTEL_PHARMACY
+      Weight: 1
+      MinCount: 1
+      MaxCount: 1
     - ItemId: ITEM_PAPER_MEDICINE
       Weight: 1
       MinCount: 1

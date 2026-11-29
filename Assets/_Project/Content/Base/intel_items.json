@@ -1,0 +1,25 @@
+{
+  "Items": [
+    { "Id": "ITEM_INTEL_STORE", "Width": 2, "Weight": 0.4, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_PHARMACY", "Width": 2, "Weight": 0.4, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_HOUSE", "Width": 2, "Weight": 0.4, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_POLICE", "Width": 2, "Weight": 0.5, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_SUBWAY", "Width": 2, "Weight": 0.5, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_MART", "Width": 2, "Weight": 0.6, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] },
+    { "Id": "ITEM_INTEL_WATER", "Width": 2, "Weight": 0.4, "Noise": 0.06, "Value": 2, "ResourceYield": [ { "Resource": "Intel", "Amount": 1 } ] }
+  ],
+  "LootAdds": [
+    { "Table": "LOOT_STORE_OFFICE", "ItemId": "ITEM_INTEL_STORE", "Weight": 1 },
+    { "Table": "LOOT_STORE_COUNTER", "ItemId": "ITEM_INTEL_STORE", "Weight": 1 },
+    { "Table": "LOOT_PHARMACY_CLINIC", "ItemId": "ITEM_INTEL_PHARMACY", "Weight": 1 },
+    { "Table": "LOOT_PHARMACY_STOCK", "ItemId": "ITEM_INTEL_PHARMACY", "Weight": 1 },
+    { "Table": "LOOT_HOUSE_ROOM", "ItemId": "ITEM_INTEL_HOUSE", "Weight": 1 },
+    { "Table": "LOOT_HOUSE_KITCHEN", "ItemId": "ITEM_INTEL_HOUSE", "Weight": 1 },
+    { "Table": "LOOT_POLICE_OFFICE", "ItemId": "ITEM_INTEL_POLICE", "Weight": 1 },
+    { "Table": "LOOT_SUBWAY_OFFICE", "ItemId": "ITEM_INTEL_SUBWAY", "Weight": 1 },
+    { "Table": "LOOT_SUBWAY_KIOSK", "ItemId": "ITEM_INTEL_SUBWAY", "Weight": 1 },
+    { "Table": "LOOT_MART_WAREHOUSE", "ItemId": "ITEM_INTEL_MART", "Weight": 2 },
+    { "Table": "LOOT_MART_SHELF", "ItemId": "ITEM_INTEL_MART", "Weight": 1 },
+    { "Table": "LOOT_WATER_LAB", "ItemId": "ITEM_INTEL_WATER", "Weight": 1 }
+  ]
+}

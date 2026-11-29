@@ -671,6 +671,62 @@ MonoBehaviour:
     m_Key: ITEM_PAPER_SCIENCE.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 3733607511506944
+    m_Key: ITEM_INTEL_STORE.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582272
+    m_Key: ITEM_INTEL_STORE.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582273
+    m_Key: ITEM_INTEL_PHARMACY.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582274
+    m_Key: ITEM_INTEL_PHARMACY.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582275
+    m_Key: ITEM_INTEL_HOUSE.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582276
+    m_Key: ITEM_INTEL_HOUSE.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582277
+    m_Key: ITEM_INTEL_POLICE.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582278
+    m_Key: ITEM_INTEL_POLICE.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582279
+    m_Key: ITEM_INTEL_SUBWAY.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582280
+    m_Key: ITEM_INTEL_SUBWAY.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582281
+    m_Key: ITEM_INTEL_MART.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582282
+    m_Key: ITEM_INTEL_MART.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582283
+    m_Key: ITEM_INTEL_WATER.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3733607750582284
+    m_Key: ITEM_INTEL_WATER.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
