@@ -110,6 +110,40 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
+        public void RiseAfterSilence_OpensASecondChance_Once()
+        {
+            // 첫 고해 장면에서 말하지 않고 넘긴 뒤 무게가 또 오르면, 그날 밤 다시 털어놓을 수 있다
+            var balance = new BalanceConfig();
+            var state = Fresh(balance);
+            EffectApplier.ChangeConscience(state, 1, balance, new StateDelta());
+            EffectApplier.ChangeConscience(state, 1, balance, new StateDelta());
+            Assert.IsFalse(state.Flags.Contains(ConscienceRules.HeavierFlag), "첫 장면을 치르기 전에 거듭 오른 것은 세지 않는다");
+
+            state.Flags.Add(ConscienceRules.SilentFlag);
+            var delta = new StateDelta();
+            EffectApplier.ChangeConscience(state, -1, balance, delta);
+            Assert.IsFalse(state.Flags.Contains(ConscienceRules.HeavierFlag), "덜어진 것은 오른 것이 아니다");
+            EffectApplier.ChangeConscience(state, 1, balance, delta);
+            Assert.IsTrue(state.Flags.Contains(ConscienceRules.HeavierFlag));
+            Assert.Contains(ConscienceRules.HeavierFlag, delta.FlagsSet);
+        }
+
+        [Test]
+        public void RiseAfterConfession_OpensNothing()
+        {
+            var balance = new BalanceConfig();
+            var state = Fresh(balance);
+            EffectApplier.ChangeConscience(state, 1, balance, new StateDelta());
+            state.Flags.Add(ConscienceRules.ConfessedFlag);
+            EffectApplier.ChangeConscience(state, 1, balance, new StateDelta());
+            Assert.IsFalse(state.Flags.Contains(ConscienceRules.HeavierFlag), "말하지 않은 판만 다시 묻는다");
+
+            state.Flags.Add(ConscienceRules.SilentFlag);
+            EffectApplier.ChangeConscience(state, 1, balance, new StateDelta());
+            Assert.IsFalse(state.Flags.Contains(ConscienceRules.HeavierFlag), "이미 털어놓았으면 다시 열지 않는다");
+        }
+
+        [Test]
         public void Headless_SameSeedSameRecord_UnarmedFellsLittle()
         {
             var db = TestContent.CreateDatabase();

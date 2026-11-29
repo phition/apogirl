@@ -342,6 +342,35 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
+        public void Confession_LeftUnspoken_CanBeSpokenLater_WhenTheWeightRisesAgain()
+        {
+            // 말하지 않고 넘긴 판도 무게가 또 오른 밤에 한 번 더 털어놓을 수 있다 (그 전에는 방위대·「무게를 든 채로」가 1년 내내 닫혔다)
+            var db = ShippedDb();
+            var first = db.Events.First(e => e.Id == "EVT_CONSCIENCE_CONFESS");
+            var later = db.Events.First(e => e.Id == "EVT_CONSCIENCE_CONFESS_LATER");
+            CollectionAssert.AreEquivalent(new[] { ConscienceRules.SilentFlag, ConscienceRules.HeavierFlag }, later.Condition.FlagsAll);
+            CollectionAssert.Contains(later.Condition.FlagsNone, ConscienceRules.ConfessedFlag);
+            foreach (var blocked in first.Condition.FlagsNone)
+            {
+                CollectionAssert.Contains(later.Condition.FlagsNone, blocked, "첫 장면을 막는 것은 두 번째 장면도 막는다");
+            }
+
+            Assert.Less(later.Priority, first.Priority);
+            CollectionAssert.AreEquivalent(new[] { "AFRAID", "REASON", "SILENT" }, later.Choices.Select(c => c.Id).ToList());
+            foreach (var id in new[] { "AFRAID", "REASON" })
+            {
+                var a = first.Choices.First(c => c.Id == id).Effect;
+                var b = later.Choices.First(c => c.Id == id).Effect;
+                CollectionAssert.AreEqual(a.SetFlags, b.SetFlags, id + ": 엔딩이 읽는 깃발이 같아야 한다");
+                Assert.AreEqual(a.Conscience, b.Conscience, id);
+            }
+
+            var silent = later.Choices.First(c => c.Id == "SILENT").Effect;
+            CollectionAssert.DoesNotContain(silent.SetFlags, ConscienceRules.ConfessedFlag);
+            Assert.AreEqual(0, silent.Conscience);
+        }
+
+        [Test]
         public void ShadowAndSoldier_NeverShareAYear()
         {
             var db = ShippedDb();

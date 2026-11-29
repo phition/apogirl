@@ -1168,6 +1168,13 @@ namespace ApoGirl.Presentation.Screens
                 {
                     lines.Add(Loc.T("result.trauma"));
                 }
+
+                // 들키지 않은 탐험 (1년의 기록 QuietRuns와 같은 조건 — RecordRules.ApplyExpedition)
+                if (outcome.Expedition.Undetected && outcome.Expedition.Status == ExtractStatus.Extracted)
+                {
+                    lines.Add(Loc.T("result.undetected"));
+                }
+
                 if (outcome.Bite != null)
                 {
                     lines.Add(Loc.T(outcome.Bite.Treated ? "result.bite_treated" : "result.bite"));

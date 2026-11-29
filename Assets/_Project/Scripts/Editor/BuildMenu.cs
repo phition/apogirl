@@ -53,6 +53,8 @@ namespace ApoGirl.EditorTools
                 options = development ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None,
             };
 
+            // 빌드에 들어가는 밸런스 에셋을 지금 코드 기본값 + 덮어쓰기 파일로 맞춘다 (커밋된 에셋은 옛 값일 수 있다)
+            ContentPipeline.SyncBalance();
             KeepRuntimeRenderingShaders();
             var report = BuildPipeline.BuildPlayer(options);
             var summary = report.summary;

@@ -105,7 +105,9 @@ namespace ApoGirl.Presentation.Screens
             if (db.TryGetExpeditionModel(request.LocationId, out var model))
             {
                 var y = day ? model.Day : model.Night;
-                Add(_info, Loc.F("prep.cost", y.Fatigue, y.StressMin, Math.Max(y.StressMin, y.StressMax)), "exp-line");
+                // 양 끝이 같으면(지금 탐험 모델은 낮·밤마다 값 하나) "+13~13" 대신 한 숫자로
+                var stressMax = Math.Max(y.StressMin, y.StressMax);
+                Add(_info, stressMax > y.StressMin ? Loc.F("prep.cost", y.Fatigue, y.StressMin, stressMax) : Loc.F("prep.cost_flat", y.Fatigue, y.StressMin), "exp-line");
             }
 
             if (!day)

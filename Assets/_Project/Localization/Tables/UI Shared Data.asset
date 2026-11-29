@@ -10039,6 +10039,14 @@ MonoBehaviour:
     m_Key: prep.intel_hint
     m_Metadata:
       m_Items: []
+  - m_Id: 3771577014697984
+    m_Key: result.undetected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3771577568346112
+    m_Key: prep.cost_flat
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

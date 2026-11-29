@@ -23,6 +23,12 @@ namespace ApoGirl.Core.Rules
         /// <summary>고해 장면을 마쳤다.</summary>
         public const string ConfessedFlag = "CONSCIENCE_CONFESSED";
 
+        /// <summary>첫 고해 장면에서 "말하지 않는다"를 골랐다 (이벤트 데이터가 켠다).</summary>
+        public const string SilentFlag = "CONFESS_SILENT";
+
+        /// <summary>말하지 않고 넘긴 뒤 무게가 또 올랐다 (두 번째 고해 장면 EVT_CONSCIENCE_CONFESS_LATER의 조건).</summary>
+        public const string HeavierFlag = "CONSCIENCE_HEAVIER";
+
         /// <summary>처음 무게가 오른 까닭 (고해 대사가 갈린다). 처음 한 번만 켠다.</summary>
         public const string CauseFelled = "CONSCIENCE_CAUSE_FELLED";
         public const string CauseHome = "CONSCIENCE_CAUSE_HOME";
@@ -59,8 +65,19 @@ namespace ApoGirl.Core.Rules
         /// <summary>무게가 실제로 올랐을 때 (EffectApplier.ChangeConscience가 부른다): 처음이면 FirstFlag와 원인 깃발을 켠다.</summary>
         public static void NoteRise(GameState state, string cause, StateDelta delta)
         {
-            if (state == null || !state.Flags.Add(FirstFlag))
+            if (state == null)
             {
+                return;
+            }
+
+            if (!state.Flags.Add(FirstFlag))
+            {
+                // 첫 고해 장면에서 말하지 않고 넘긴 뒤 또 올랐다 → 그날 밤 다시 털어놓을 기회 (EVT_CONSCIENCE_CONFESS_LATER, 한 번)
+                if (state.Flags.Contains(SilentFlag) && !state.Flags.Contains(ConfessedFlag) && state.Flags.Add(HeavierFlag))
+                {
+                    delta?.FlagsSet.Add(HeavierFlag);
+                }
+
                 return;
             }
 
