@@ -25,6 +25,9 @@ namespace ApoGirl.Presentation.Screens
 
             /// <summary>바닥에서 띄울 높이 (벽에 거는 것).</summary>
             public float Y;
+
+            /// <summary>그림 크기 배율. 2배 해상도로 그린 그림은 0.5 (같은 크기에 화소만 촘촘하게).</summary>
+            public float Scale = 1f;
         }
 
         [Serializable]
@@ -96,6 +99,9 @@ namespace ApoGirl.Presentation.Screens
             public string Key = "";
             public float X;
             public float Y;
+
+            /// <summary>그림 크기 배율 (`PropDef.Scale`과 같음).</summary>
+            public float Scale = 1f;
         }
 
         /// <summary>
@@ -731,7 +737,7 @@ namespace ApoGirl.Presentation.Screens
                 {
                     if (BuiltShown(state, built))
                     {
-                        AddProp(element, new HubSectionConfig.PropDef { Key = built.Key, X = built.X, Y = built.Y }, propFloor);
+                        AddProp(element, new HubSectionConfig.PropDef { Key = built.Key, X = built.X, Y = built.Y, Scale = built.Scale }, propFloor);
                     }
                 }
 
@@ -930,7 +936,7 @@ namespace ApoGirl.Presentation.Screens
             {
                 if (BuiltShown(state, built))
                 {
-                    AddProp(_building, new HubSectionConfig.PropDef { Key = built.Key, X = built.X, Y = built.Y }, floorY);
+                    AddProp(_building, new HubSectionConfig.PropDef { Key = built.Key, X = built.X, Y = built.Y, Scale = built.Scale }, floorY);
                 }
             }
         }
@@ -1164,7 +1170,10 @@ namespace ApoGirl.Presentation.Screens
                 return null;
             }
 
-            var element = Place(room, "hub-prop", prop.X - texture.width * 0.5f, floorY - prop.Y - texture.height, texture.width, texture.height);
+            var scale = prop.Scale > 0f ? prop.Scale : 1f;
+            var width = texture.width * scale;
+            var height = texture.height * scale;
+            var element = Place(room, "hub-prop", prop.X - width * 0.5f, floorY - prop.Y - height, width, height);
             element.pickingMode = PickingMode.Ignore;
             Image(element, texture);
             return element;
