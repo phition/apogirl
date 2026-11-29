@@ -212,8 +212,8 @@ namespace ApoGirl.Presentation.Screens
         }
 
         /// <summary>
-        /// 정보 걸기 (IntelRules): 가진 정보를 0~상한까지 걸면, 이 탐험에서 들고 온 자원이 그만큼 더 많이 쓸모 있게 바뀐다.
-        /// 쓰러져도 건 정보는 돌아오지 않는다. 가진 정보가 없으면 칸을 만들지 않는다. 고른 값은 탐험마다 0에서 시작한다.
+        /// 정보 확인 (IntelRules, 화면 글은 "확인" — 사용자 결정): 가진 정보를 0~상한까지 쓰면, 이 탐험에서 들고 온 자원이 그만큼 더 많이 쓸모 있게 바뀐다.
+        /// 쓰러져도 쓴 정보는 돌아오지 않는다. 가진 정보가 없으면 칸을 만들지 않는다. 고른 값은 탐험마다 0에서 시작한다.
         /// </summary>
         private void BuildIntel(ExpeditionRequest request)
         {

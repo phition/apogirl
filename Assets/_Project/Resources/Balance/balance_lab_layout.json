@@ -1462,7 +1462,7 @@
         {
           "Field": "IntelSpendMax",
           "Group": "정보",
-          "Name": "한 번에 걸 수 있는 정보",
+          "Name": "한 번에 확인할 수 있는 정보",
           "Unit": "개",
           "When": "NextExpedition"
         },
