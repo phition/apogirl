@@ -412,7 +412,7 @@ namespace ApoGirl.Presentation.Screens
                 grid.Add(row);
             }
 
-            Add(note, Loc.F("diary.derived", DerivedStats.CombatPower(state, balance), DerivedStats.StressThreshold(state, balance)), "diary-derived");
+            Add(note, Loc.F("diary.derived", DerivedStats.ExplorationSkill(state, balance), DerivedStats.StressThreshold(state, balance)), "diary-derived");
             return note;
         }
 

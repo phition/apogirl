@@ -741,6 +741,41 @@
           "When": "NextWeek"
         },
         {
+          "Field": "DefensePerPerson",
+          "Group": "밤 습격",
+          "Name": "지키는 사람 한 명 몫 (주인공 포함)",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "DefensePowerTeacher",
+          "Group": "밤 습격",
+          "Name": "지키는 사람: 윤 선생님",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "DefensePowerDohyeon",
+          "Group": "밤 습격",
+          "Name": "지키는 사람: 도현",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "DefensePowerSenior",
+          "Group": "밤 습격",
+          "Name": "지키는 사람: 선배",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "DefensePerSelfDefenseLevel",
+          "Group": "밤 습격",
+          "Name": "주인공 호신술 1단계마다",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
           "Field": "RaidDefenseWeight",
           "Group": "밤 습격",
           "Name": "방어도 가중치",
@@ -1359,6 +1394,69 @@
           "Group": "헤드리스 장비",
           "Name": "가방 한 칸당 수확",
           "Unit": "비율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "CombatStrength",
+          "Group": "탐험 실력",
+          "Name": "근력 1당 탐험 실력",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "CombatAgility",
+          "Group": "탐험 실력",
+          "Name": "민첩 1당 탐험 실력",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "CombatStamina",
+          "Group": "탐험 실력",
+          "Name": "체력 1당 탐험 실력",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "CombatPerSelfDefenseLevel",
+          "Group": "탐험 실력",
+          "Name": "호신술 1단계당 탐험 실력",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "HeadlessSkillBase",
+          "Group": "탐험 실력",
+          "Name": "자동 탐험: 기준 탐험 실력 (보정 0)",
+          "Unit": "점",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessSkillDownPerPoint",
+          "Group": "탐험 실력",
+          "Name": "자동 탐험: 실력 1당 쓰러짐 −",
+          "Unit": "확률",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessSkillYieldPerPoint",
+          "Group": "탐험 실력",
+          "Name": "자동 탐험: 실력 1당 수확 +",
+          "Unit": "비율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessSkillYieldMin",
+          "Group": "탐험 실력",
+          "Name": "자동 탐험: 수확 배율 하한",
+          "Unit": "×",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessSkillYieldMax",
+          "Group": "탐험 실력",
+          "Name": "자동 탐험: 수확 배율 상한",
+          "Unit": "×",
           "When": "NextExpedition"
         }
       ]

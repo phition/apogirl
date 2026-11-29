@@ -551,7 +551,7 @@ namespace ApoGirl.Presentation.Screens
                 {
                     var why = Line(body, "· " + Loc.F("base.repel.why", Range(p.Power, p.Power + p.PowerSpread), Range(p.StrengthMin, p.StrengthMax)));
                     why.AddToClassList("dim");
-                    var pieces = new List<string> { Loc.F("base.repel.part.base", p.Base), Loc.F("base.repel.part.combat", p.Combat), Loc.F("base.repel.part.defense", p.Defense) };
+                    var pieces = new List<string> { Loc.F("base.repel.part.base", p.Base), Loc.F("base.repel.part.people", p.People), Loc.F("base.repel.part.defense", p.Defense) };
                     if (p.Gear > 0) pieces.Add(Loc.F("base.repel.part.gear", p.Gear));
                     if (p.Relief > 0) pieces.Add(Loc.F("base.repel.part.relief", p.Relief));
                     var detail = Line(body, "  " + string.Join(" · ", pieces));

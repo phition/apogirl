@@ -77,13 +77,21 @@ namespace ApoGirl.Core.Rules
     /// <summary>파생 수치 (문서 5.1.2).</summary>
     public static class DerivedStats
     {
-        public static int CombatPower(GameState state, BalanceConfig balance)
+        /// <summary>
+        /// 탐험 실력 (예전 이름 '전투력·싸움 실력', 사용자 결정 2026-11-29): 근력·민첩·체력·호신술 숙련에서 나온다.
+        /// 거점 습격 방어에는 들지 않고(DefenseRules.PeoplePower), 자동 탐험의 쓰러짐·수확에 든다(HeadlessExpeditionRunner).
+        /// </summary>
+        public static int ExplorationSkill(GameState state, BalanceConfig balance)
         {
             var player = state.Player;
-            var value = player.GetStat(StatType.Strength) * balance.CombatStrength
-                        + player.GetStat(StatType.Agility) * balance.CombatAgility
-                        + player.GetStat(StatType.Stamina) * balance.CombatStamina
-                        + player.ProficiencyLevel(ProficiencyType.SelfDefense) * balance.CombatPerSelfDefenseLevel;
+            return ExplorationSkill(player.GetStat(StatType.Strength), player.GetStat(StatType.Agility), player.GetStat(StatType.Stamina),
+                player.ProficiencyLevel(ProficiencyType.SelfDefense), balance);
+        }
+
+        public static int ExplorationSkill(int strength, int agility, int stamina, int selfDefenseLevel, BalanceConfig balance)
+        {
+            var value = strength * balance.CombatStrength + agility * balance.CombatAgility + stamina * balance.CombatStamina
+                        + selfDefenseLevel * balance.CombatPerSelfDefenseLevel;
             return (int)Math.Round(value, MidpointRounding.AwayFromZero);
         }
 

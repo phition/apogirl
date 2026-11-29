@@ -190,13 +190,24 @@ namespace ApoGirl.Core.Definitions
         public float RaidChancePerPoint = 0.0015f; // M7-2: 0.004 → 0.0015 (연 30회 → 목표 10~15회)
         public float RaidMaxChance = 0.30f; // M7-2: 0.25 → 0.15, 2026-11-26 사용자: 0.30
 
-        /// <summary>습격 세기 = 위협 + 0~분산, 방어력 = 전투력 + 방어도 × 배율 + 경계 보정 + 0~분산.</summary>
+        /// <summary>습격 세기 = 위협 + 0~분산, 방어력 = 기본 + 지키는 사람 몫 + 방어도 × 배율 + 경계 보정 + 0~분산.</summary>
         public int RaidStrengthVariance = 20;
         public int RaidPowerVariance = 20;
         public float RaidDefenseWeight = 1.2f; // M7-2: 2 → 1.2 (방어 60이면 늘 막던 것을 후반에 가끔 뚫리게)
 
-        /// <summary>거점 기본 방어력 (선생님·지형). 전투력·방어도에 더해진다.</summary>
+        /// <summary>거점 기본 방어력 (지형). 지키는 사람 몫·방어도에 더해진다.</summary>
         public int RaidBasePower = 20;
+
+        /// <summary>
+        /// 지키는 사람 몫 (사용자 결정 2026-11-29): 예전의 주인공 전투력(근력·민첩·체력·호신술 × 8) 대신,
+        /// 그때 거점에 있는 사람 한 명당 이만큼 막는 힘에 든다 (주인공 포함, 고양이·낮 외출 중인 동료 제외 — DefenseRules.PeoplePower).
+        /// 윤 선생님·도현·선배는 따로 정한 값이고, 주인공은 호신술 숙련 1단계마다 DefensePerSelfDefenseLevel을 더한다.
+        /// </summary>
+        public int DefensePerPerson = 5;
+        public int DefensePowerTeacher = 3;
+        public int DefensePowerDohyeon = 3;
+        public int DefensePowerSenior = 10;
+        public int DefensePerSelfDefenseLevel = 1;
 
         /// <summary>습격 결과.</summary>
         public int RaidRepelStress = 3; // 2026-11-28 사용자(스트레스 균형 A안, BOT_ENDING_LOG #31·#32): 6 → 3 — 습격이 주 1.5번으로 늘어 한 번의 몫을 줄였다
@@ -654,6 +665,17 @@ namespace ApoGirl.Core.Definitions
 
         /// <summary>가방 칸이 기준보다 많은(적은) 칸마다 헤드리스 자원 수확에 더하는(빼는) 비율.</summary>
         public float HeadlessBagYieldPerCell = 0.012f;
+
+        /// <summary>
+        /// 탐험 실력을 자동 탐험의 지표로 (사용자 결정 2026-11-29): 실력이 기준(HeadlessSkillBase)보다 1 높을 때마다
+        /// 쓰러질 확률을 HeadlessSkillDownPerPoint만큼 빼고, 자원 수확을 HeadlessSkillYieldPerPoint만큼 늘린다 (기준보다 낮으면 반대).
+        /// 수확 배율은 HeadlessSkillYieldMin~Max 안에서만. 민첩의 쓰러짐 감소(모델의 AgilityDownReduction)는 따로 그대로 든다.
+        /// </summary>
+        public int HeadlessSkillBase = 8; // 모든 능력치가 기본값(10)이고 호신술을 안 배운 때의 탐험 실력
+        public float HeadlessSkillDownPerPoint = 0.0005f;
+        public float HeadlessSkillYieldPerPoint = 0.003f;
+        public float HeadlessSkillYieldMin = 0.8f;
+        public float HeadlessSkillYieldMax = 1.5f;
 
         // ── 제작 (Docs/CRAFTING_PROPOSAL.md) ──
 
@@ -1282,6 +1304,7 @@ namespace ApoGirl.Core.Definitions
         public int DownLockedRestSlots = 4;
 
         // ── 파생 수치 (문서 5.1.2) ──
+        /// <summary>탐험 실력 = 근력 × CombatStrength + 민첩 × CombatAgility + 체력 × CombatStamina + 호신술 숙련 단계 × CombatPerSelfDefenseLevel (DerivedStats.ExplorationSkill, 칸 이름은 옛 '전투력' 그대로).</summary>
         public float CombatStrength = 0.4f;
         public float CombatAgility = 0.3f;
         public float CombatStamina = 0.1f;

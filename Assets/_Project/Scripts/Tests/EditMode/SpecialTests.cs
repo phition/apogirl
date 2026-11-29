@@ -79,7 +79,8 @@ namespace ApoGirl.Tests.EditMode
             with.Base.Defense = 20;
             var random = new ApoGirl.Core.Random.SeededRandom(ApoGirl.Core.Random.SeededRandom.CreateState(1));
             var gap = DefenseRules.Power(with, balance, 0, random, false) - DefenseRules.Power(plain, balance, 0, random, false);
-            Assert.AreEqual((int)System.Math.Round(30 * balance.RaidDefenseWeight) - (int)System.Math.Round(20 * balance.RaidDefenseWeight), gap);
+            // 특기(방어도 +10의 가중치 몫)에, 선배가 거점에 있어 더해지는 지키는 사람 몫(2026-11-29)까지
+            Assert.AreEqual((int)System.Math.Round(30 * balance.RaidDefenseWeight) - (int)System.Math.Round(20 * balance.RaidDefenseWeight) + balance.DefensePowerSenior, gap);
             Assert.AreEqual(10, SpecialRules.DefenseBonus(with, balance));
         }
 

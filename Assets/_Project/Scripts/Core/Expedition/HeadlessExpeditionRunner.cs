@@ -33,6 +33,9 @@ namespace ApoGirl.Core.Expedition
                              - agility * model.AgilityDownReduction
                              + request.SleepDebt * model.SleepDebtDownIncrease
                              + (request.ConsecutiveRun ? model.ConsecutiveDownIncrease : 0f);
+            // 탐험 실력 (근력·민첩·체력·호신술): 높을수록 덜 쓰러지고 더 많이 들고 온다 (2026-11-29 사용자)
+            var skill = Skill(request, _db.Balance);
+            downChance -= SkillDownShift(skill, _db.Balance);
             downChance = ApplyLoadoutDown(request, downChance);
             var decoy = request.TimeOfDay == ExpeditionTime.Night ? CarriedDecoy(request) : null;
             if (decoy != null)
@@ -42,7 +45,7 @@ namespace ApoGirl.Core.Expedition
             }
 
             downChance = Math.Min(Math.Max(downChance * request.HarmMultiplier, 0f), 0.95f);
-            var bagYield = BagYieldMultiplier(request);
+            var bagYield = BagYieldMultiplier(request) * SkillYield(skill, _db.Balance);
             var bagRandom = bagYield != 1f ? new SeededRandom(SeededRandom.CreateState(request.Seed ^ 0x3BA6C5)) : null;
 
             var result = new ExpeditionResult
@@ -234,6 +237,26 @@ namespace ApoGirl.Core.Expedition
             }
 
             return downChance;
+        }
+
+        /// <summary>요청에 담긴 능력치·숙련으로 셈한 탐험 실력.</summary>
+        public static int Skill(ExpeditionRequest request, BalanceConfig balance)
+        {
+            request.Stats.TryGetValue(StatType.Strength, out var strength);
+            request.Stats.TryGetValue(StatType.Agility, out var agility);
+            request.Stats.TryGetValue(StatType.Stamina, out var stamina);
+            request.ProficiencyLevels.TryGetValue(ProficiencyType.SelfDefense, out var selfDefense);
+            return Rules.DerivedStats.ExplorationSkill(strength, agility, stamina, selfDefense, balance);
+        }
+
+        /// <summary>탐험 실력이 쓰러질 확률에서 빼는 몫 (기준보다 낮으면 음수 = 더 잘 쓰러진다).</summary>
+        public static float SkillDownShift(int skill, BalanceConfig balance) => (skill - balance.HeadlessSkillBase) * balance.HeadlessSkillDownPerPoint;
+
+        /// <summary>탐험 실력의 자원 수확 배율 (HeadlessSkillYieldMin~Max).</summary>
+        public static float SkillYield(int skill, BalanceConfig balance)
+        {
+            var value = 1f + (skill - balance.HeadlessSkillBase) * balance.HeadlessSkillYieldPerPoint;
+            return Math.Min(Math.Max(value, Math.Min(balance.HeadlessSkillYieldMin, balance.HeadlessSkillYieldMax)), Math.Max(balance.HeadlessSkillYieldMin, balance.HeadlessSkillYieldMax));
         }
 
         /// <summary>챙겨 간 허수아비 하나 (울리는 것을 먼저, 없으면 null).</summary>

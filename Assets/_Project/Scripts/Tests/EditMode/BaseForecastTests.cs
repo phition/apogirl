@@ -134,7 +134,7 @@ namespace ApoGirl.Tests.EditMode
 
             // 위협을 맨몸 방어력보다 10 높게: 흔들림이 겹쳐 가끔만 막는다
             state.Base.Defense = 0;
-            state.Base.Threat = db.Balance.RaidBasePower + DerivedStats.CombatPower(state, db.Balance) + 10;
+            state.Base.Threat = db.Balance.RaidBasePower + DefenseRules.PeoplePower(state, db.Balance) + 10;
             var weak = BaseForecast.RepelChance(state, db);
             state.Base.Traps = 1;
             var withTrap = BaseForecast.RepelChance(state, db);
@@ -152,7 +152,8 @@ namespace ApoGirl.Tests.EditMode
             state.Base.Traps = 1;
             var parts = BaseForecast.Repel(state, db);
             Assert.AreEqual(BaseForecast.RepelChance(state, db), parts.Chance, 1e-6);
-            Assert.AreEqual(parts.Base + parts.Combat + parts.Defense + parts.Gear, parts.Power);
+            Assert.AreEqual(parts.Base + parts.People + parts.Defense + parts.Gear, parts.Power);
+            Assert.AreEqual(DefenseRules.PeoplePower(state, db.Balance), parts.People, "지키는 사람 몫 (예전의 전투력 자리)");
             Assert.GreaterOrEqual(parts.Gear, db.Balance.TrapPower, "함정 몫이 보탬에 들어간다");
             Assert.AreEqual(40, parts.StrengthMin);
             Assert.AreEqual(40 + db.Balance.RaidStrengthVariance, parts.StrengthMax);

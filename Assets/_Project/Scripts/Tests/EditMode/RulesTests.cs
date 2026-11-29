@@ -91,7 +91,7 @@ namespace ApoGirl.Tests.EditMode
     public sealed class DerivedStatsTests
     {
         [Test]
-        public void CombatPower_UsesFormula()
+        public void ExplorationSkill_UsesFormula()
         {
             var balance = new BalanceConfig();
             var state = new GameState();
@@ -101,7 +101,8 @@ namespace ApoGirl.Tests.EditMode
             state.Player.GetProficiency(ProficiencyType.SelfDefense).Level = 2;
 
             // 50×0.4 + 40×0.3 + 30×0.1 + 2×8 = 20 + 12 + 3 + 16
-            Assert.AreEqual(51, DerivedStats.CombatPower(state, balance));
+            Assert.AreEqual(51, DerivedStats.ExplorationSkill(state, balance));
+            Assert.AreEqual(51, DerivedStats.ExplorationSkill(50, 40, 30, 2, balance), "능력치를 바로 줘도 같은 값 (자동 탐험이 쓴다)");
         }
 
         [Test]

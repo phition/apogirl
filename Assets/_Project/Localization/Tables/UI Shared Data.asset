@@ -10011,6 +10011,10 @@ MonoBehaviour:
     m_Key: preview.card_choice
     m_Metadata:
       m_Items: []
+  - m_Id: 3687849932374016
+    m_Key: base.repel.part.people
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -38,14 +38,61 @@ namespace ApoGirl.Core.Rules
         public static int Power(GameState state, BalanceConfig balance, int guard, IRandomService random, bool consumeTrap, bool away = false) =>
             Power(state, balance, guard, random, consumeTrap, away ? RaidAbsence.Trip : RaidAbsence.None);
 
-        /// <summary>거점 방어력. 주인공이 자리를 비웠으면 주인공 전투력이 빠지고, 방어도는 AbsenceDefenseFactor만큼만 든다.</summary>
+        /// <summary>
+        /// 거점 방어력 = 기본 + 지키는 사람 몫 + 방어도 몫 + 경계 + 경보·함정 + 흔들림.
+        /// 주인공이 자리를 비웠으면 주인공 몫이 빠지고, 방어도는 AbsenceDefenseFactor만큼만 든다.
+        /// </summary>
         public static int Power(GameState state, BalanceConfig balance, int guard, IRandomService random, bool consumeTrap, RaidAbsence absence)
         {
-            return balance.RaidBasePower + (absence == RaidAbsence.None ? DerivedStats.CombatPower(state, balance) : 0)
+            return balance.RaidBasePower + PeoplePower(state, balance, absence)
                    + (int)Math.Round((state.Base.Defense + SpecialRules.DefenseBonus(state, balance)) * balance.RaidDefenseWeight * AbsenceDefenseFactor(state, balance, absence))
                    + guard
                    + ExtraPower(state, balance, consumeTrap)
                    + random.Range(0, Math.Max(0, balance.RaidPowerVariance));
+        }
+
+        public const string DohyeonNpcId = "NPC_DOHYEON";
+        public const string SeniorNpcId = "NPC_SURVIVOR_A";
+
+        /// <summary>
+        /// 지키는 사람 몫 (사용자 결정 2026-11-29, 예전의 주인공 전투력 대신): 그때 거점에 있는 사람마다 더한다.
+        /// 주인공은 한 사람 몫 + 호신술 숙련 단계 × DefensePerSelfDefenseLevel (밤 탐험·수학여행으로 없으면 빠진다),
+        /// 합류한 사람은 한 사람 몫씩 (윤 선생님·도현·선배는 따로 정한 값, 고양이·낮 외출 중인 동료 제외 — HeadCount와 같은 사람들).
+        /// 수학여행처럼 다 같이 비운 밤에는 0.
+        /// </summary>
+        public static int PeoplePower(GameState state, BalanceConfig balance, RaidAbsence absence = RaidAbsence.None)
+        {
+            if (absence == RaidAbsence.Trip)
+            {
+                return 0;
+            }
+
+            var power = absence == RaidAbsence.None ? PlayerPower(state, balance) : 0;
+            foreach (var npc in state.Npcs)
+            {
+                if (npc.Value.Status == NpcStatus.Joined && !CatRules.IsCat(npc.Key) && !OutingRules.IsAwayNow(state, npc.Value))
+                {
+                    power += PersonPower(npc.Key, balance);
+                }
+            }
+
+            return power;
+        }
+
+        /// <summary>주인공의 몫: 한 사람 몫 + 호신술 숙련 단계마다 조금.</summary>
+        public static int PlayerPower(GameState state, BalanceConfig balance) =>
+            balance.DefensePerPerson + state.Player.ProficiencyLevel(ProficiencyType.SelfDefense) * balance.DefensePerSelfDefenseLevel;
+
+        /// <summary>합류한 사람 한 명의 몫.</summary>
+        public static int PersonPower(string npcId, BalanceConfig balance)
+        {
+            switch (npcId)
+            {
+                case EffectApplier.TeacherNpcId: return balance.DefensePowerTeacher;
+                case DohyeonNpcId: return balance.DefensePowerDohyeon;
+                case SeniorNpcId: return balance.DefensePowerSenior;
+                default: return balance.DefensePerPerson;
+            }
         }
 
         /// <summary>

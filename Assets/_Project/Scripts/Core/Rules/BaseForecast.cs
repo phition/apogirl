@@ -111,7 +111,7 @@ namespace ApoGirl.Core.Rules
             var r = new RepelBreakdown
             {
                 Base = balance.RaidBasePower,
-                Combat = DerivedStats.CombatPower(state, balance),
+                People = DefenseRules.PeoplePower(state, balance),
                 Defense = (int)Math.Round((state.Base.Defense + SpecialRules.DefenseBonus(state, balance)) * balance.RaidDefenseWeight),
                 Gear = TraitRules.RoundInt(TraitRules.Sum(state, db, TraitModifierKind.RaidGuard))
                        + (state.Flags.Contains(DefenseRules.FlagAlarm) ? balance.AlarmPower : 0)
@@ -417,11 +417,12 @@ namespace ApoGirl.Core.Rules
         public bool Good { get; }
     }
 
-    /// <summary>습격 한 번을 막는 힘(기본·전투력·방어·함정과 경보) 대 습격 세기(위협·허수아비 덜어 냄), 둘 다 흔들림이 있다.</summary>
+    /// <summary>습격 한 번을 막는 힘(기본·지키는 사람·방어·함정과 경보) 대 습격 세기(위협·허수아비 덜어 냄), 둘 다 흔들림이 있다.</summary>
     public sealed class RepelBreakdown
     {
         public int Base;
-        public int Combat;
+        /// <summary>지키는 사람 몫 (거점에 있는 사람마다, DefenseRules.PeoplePower).</summary>
+        public int People;
         public int Defense;
 
         /// <summary>함정·경보·시설과 특성의 습격 막기(RaidGuard) 몫.</summary>
@@ -432,7 +433,7 @@ namespace ApoGirl.Core.Rules
         public int StrengthSpread;
         public float Chance;
 
-        public int Power => Base + Combat + Defense + Gear;
+        public int Power => Base + People + Defense + Gear;
         public int StrengthMin => Math.Max(0, Threat - Relief);
         public int StrengthMax => Math.Max(0, Threat + StrengthSpread - Relief);
     }
