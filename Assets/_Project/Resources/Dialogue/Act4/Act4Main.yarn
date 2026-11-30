@@ -488,6 +488,9 @@ tags: act4 night radio rescue friend
 <<elseif flag("PROMISE_LATER")>>
     '다음에 가자'고 미뤘던 떡볶이가 떠올랐다. 그 애는 '내일은 무조건'이라고 했었다. 그 내일이, 1년 늦게 올지도 모른다.
 <<endif>>
+<<if seen("EVT_A3_DJ_SHOW") >= 3>>
+    답장 느린 애한테. 라디오 방송국 문 밑에 그 쪽지를 밀어 넣고 간 사람.
+<<endif>>
 설마, 라는 말을 끝내 입 밖에 내지 못했다. 소리 내어 말하면 아닐 것 같아서.
 ===
 

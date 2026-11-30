@@ -885,7 +885,7 @@ namespace ApoGirl.Presentation.Screens
 
             if (_session.IsEnded)
             {
-                ShowEnd();
+                ShowEnd(true);
             }
         }
 
@@ -1231,17 +1231,59 @@ namespace ApoGirl.Presentation.Screens
             _settlement.Show(summary, onClosed, undo);
         }
 
-        /// <summary>엔딩 연출 (M5). 판정은 세션이 게임 종료 시점에 한 번 해 둔다.</summary>
-        private void ShowEnd()
+        /// <summary>구조의 날 장면: 엔딩 화면 앞에서 대화로 치르는 대본 노드 (친구와의 재회·선생님과의 작별).</summary>
+        private const string RescueSceneNode = "ENDING_SCENE_RESCUE";
+
+        private bool _rescueScenePlaying;
+
+        /// <summary>
+        /// 엔딩 연출 (M5). 판정은 세션이 게임 종료 시점에 한 번 해 둔다.
+        /// withScene: 마지막 주가 막 끝났을 때만 true — 구조 엔딩이면 엔딩 화면 앞에 구조의 날 장면을 먼저 치른다
+        /// (끝난 세이브를 다시 열었을 때는 장면 없이 바로 엔딩 화면).
+        /// </summary>
+        private void ShowEnd(bool withScene = false)
         {
-            if (_ending != null && _ending.IsOpen)
+            if (_rescueScenePlaying || (_ending != null && _ending.IsOpen))
             {
                 return;
             }
 
             _card.Hide();
             var result = _session.Ending ?? Core.Endings.EndingResolver.Resolve(_session.State, _session.Definitions);
+            var rescued = result.Ending != null && result.Ending.Act != Core.Definitions.EndingAct.Whole;
+            if (withScene && rescued && _dialoguePlayer != null && _dialoguePlayer.HasNode(RescueSceneNode))
+            {
+                StartCoroutine(PlayRescueScene(result));
+                return;
+            }
+
+            OpenEnding(result);
+        }
+
+        private void OpenEnding(Core.Endings.EndingResult result)
+        {
             _ending = new EndingView(_root, _session.State, result, _session.EndingIsNew, () => GameApp.GoTo(GameApp.TitleScene));
+        }
+
+        /// <summary>구조의 날 장면을 대화로 치른 뒤 엔딩 화면을 연다. 장면의 선택지는 대사만 가른다 (상태를 바꾸지 않는다).</summary>
+        private IEnumerator PlayRescueScene(Core.Endings.EndingResult result)
+        {
+            _rescueScenePlaying = true;
+            _dialogueView.SetScene(StoryArt.EventImage(RescueSceneNode, _session.State));
+            _dialoguePlayer.ChoicePreview = null;
+            var task = _dialoguePlayer.Run(RescueSceneNode, new List<ApoGirl.Core.Events.EventChoiceView>(), _ => { }, destroyCancellationToken);
+            while (!task.IsCompleted)
+            {
+                yield return null;
+            }
+
+            if (task.IsFaulted)
+            {
+                Debug.LogException(task.Exception);
+            }
+
+            _rescueScenePlaying = false;
+            OpenEnding(result);
         }
 
         // ── 저장·메뉴·프리셋 ──
