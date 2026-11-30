@@ -1716,6 +1716,106 @@ MonoBehaviour:
     Priority: 100
     TextKey: line.lt_cured
     Group: 
+  - Id: LT_LESSON_POEM
+    Kind: 2
+    Condition:
+      WeekMin: 0
+      WeekMax: 0
+      Days: 
+      Phase: 0
+      Seasons: 
+      Month: 0
+      DayOfMonth: 0
+      ActionCategories: 
+      ActionIds: []
+      FlagsAll:
+      - TEACHER_LAST_LESSON
+      - LESSON_POEM
+      FlagsAny: []
+      FlagsNone: []
+      CluesAll: []
+      Checks: []
+      AnyChecks: []
+      NpcStatuses: []
+      IsBirthday: 0
+    Priority: 55
+    TextKey: line.lt_lesson_poem
+    Group: 
+  - Id: LT_LESSON_LETTER
+    Kind: 2
+    Condition:
+      WeekMin: 0
+      WeekMax: 0
+      Days: 
+      Phase: 0
+      Seasons: 
+      Month: 0
+      DayOfMonth: 0
+      ActionCategories: 
+      ActionIds: []
+      FlagsAll:
+      - TEACHER_LAST_LESSON
+      - LESSON_LETTER
+      FlagsAny: []
+      FlagsNone: []
+      CluesAll: []
+      Checks: []
+      AnyChecks: []
+      NpcStatuses: []
+      IsBirthday: 0
+    Priority: 55
+    TextKey: line.lt_lesson_letter
+    Group: 
+  - Id: LT_LESSON_TEACH
+    Kind: 2
+    Condition:
+      WeekMin: 0
+      WeekMax: 0
+      Days: 
+      Phase: 0
+      Seasons: 
+      Month: 0
+      DayOfMonth: 0
+      ActionCategories: 
+      ActionIds: []
+      FlagsAll:
+      - TEACHER_LAST_LESSON
+      - LESSON_TEACH
+      FlagsAny: []
+      FlagsNone: []
+      CluesAll: []
+      Checks: []
+      AnyChecks: []
+      NpcStatuses: []
+      IsBirthday: 0
+    Priority: 55
+    TextKey: line.lt_lesson_teach
+    Group: 
+  - Id: LT_LESSON_ROLL
+    Kind: 2
+    Condition:
+      WeekMin: 0
+      WeekMax: 0
+      Days: 
+      Phase: 0
+      Seasons: 
+      Month: 0
+      DayOfMonth: 0
+      ActionCategories: 
+      ActionIds: []
+      FlagsAll:
+      - TEACHER_LAST_LESSON
+      - LESSON_ROLL
+      FlagsAny: []
+      FlagsNone: []
+      CluesAll: []
+      Checks: []
+      AnyChecks: []
+      NpcStatuses: []
+      IsBirthday: 0
+    Priority: 55
+    TextKey: line.lt_lesson_roll
+    Group: 
   - Id: LT_LAST_LESSON
     Kind: 2
     Condition:

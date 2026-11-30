@@ -10087,6 +10087,22 @@ MonoBehaviour:
     m_Key: line.m_saw_home
     m_Metadata:
       m_Items: []
+  - m_Id: 4184644043161600
+    m_Key: line.lt_lesson_poem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4184644156407808
+    m_Key: line.lt_lesson_letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4184644156407809
+    m_Key: line.lt_lesson_teach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4184644156407810
+    m_Key: line.lt_lesson_roll
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

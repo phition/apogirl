@@ -174,7 +174,7 @@ MonoBehaviour:
         Traps: 0
         IntrusionResponse: 
         Factions: []
-      NextEventId: 
+      NextEventId: EVT_A4_LAST_LESSON
     - Id: ISOLATE
       TextKey: 
       Condition:
