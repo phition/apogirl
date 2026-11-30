@@ -1,6 +1,6 @@
 # 기획 제안: 서사의 빈칸 채우기 — 가족, 창고의 7일, 재회와 작별
 
-작성 2026-11-30 · 상태 **결정 N1~N6·그릇 원칙 확정 (2026-11-30) — 1절(창고의 7일·목소리 연결·받는 줄) 반영함, 2절부터 구현 전** · 관련: 마스터 프롬프트 7장(이야기)·8.3(엔딩)·13장(콘텐츠 안전), [PROPOSAL_PROLOGUE_ECHOES.md](PROPOSAL_PROLOGUE_ECHOES.md), [PROPOSAL_ENDINGS_EXPANSION.md](PROPOSAL_ENDINGS_EXPANSION.md)
+작성 2026-11-30 · 상태 **결정 N1~N6·그릇 원칙 확정 (2026-11-30) — 1절(창고의 7일)·2절(가족) 반영함, 3절부터 구현 전. Unity 가져오기·테스트는 아직** · 관련: 마스터 프롬프트 7장(이야기)·8.3(엔딩)·13장(콘텐츠 안전), [PROPOSAL_PROLOGUE_ECHOES.md](PROPOSAL_PROLOGUE_ECHOES.md), [PROPOSAL_ENDINGS_EXPANSION.md](PROPOSAL_ENDINGS_EXPANSION.md)
 
 ## 0. 한눈에 보기
 
@@ -336,6 +336,32 @@
 
 ---
 
+### 2.7 반영한 것 (2026-11-30) — 위 2.3~2.5절의 초안과 달라진 점
+
+그릇 원칙에 따라 새 이벤트는 둘뿐이고(그중 하나는 플레이어가 고르는 밤 이야기), 나머지는 기존 장면에 들어갔다.
+
+| 내용 | 들어간 자리 | 깃발 |
+|---|---|---|
+| 엄마의 아침 문자 | `PROLOGUE_START` | — |
+| 가족 줄 | `EVT_A1_OPENING`(첫 질문이 엄마), `EVT_A1_STORE_UNLOCK`(우리 차가 아니었다), `EVT_CAL_BIRTHDAY`, `EVT_DH_06_HOME_VISIT`, `EVT_A2_RESIDENTIAL_UNLOCK`, `EVT_CAL_CHUSEOK`, `EVT_A3_RESCUE_ANNOUNCE`, `EVT_CAL_SEOLLAL`, `EVT_A4_DH_MOTHER` | — |
+| 부모의 문자(N1)와 "늦는 거다. 그렇게 정했다." | `EVT_A1_PHONE` 머리 | `READ_MESSAGES`(기존) |
+| 엄마에게 쓰는 답장 "김치찌개" | `EVT_A1_PHONE` `REPLY` 갈래 | `WROTE_UNSENT_REPLY`(기존 — 새 깃발 `WROTE_REPLY_MOM`은 만들지 않음) |
+| 교문의 쪽지 | `EVT_A1_PHONE` 끝 문단 (선택지 없음) | `GATE_NOTE` |
+| 늦는 집안 | **새 이벤트 `EVT_TALK_FAMILY`** — 밤 이야기(`ACT_NIGHT_TALK`)를 골랐을 때만, `TALK_07`·`READ_MESSAGES` 뒤 19주~. 끝에 "선생님 집 얘기는요?" — "언젠가. …아직도 언젠가네."(N6) | `TALK_FAMILY`, `FAMILY_TOLD_DAD` / `FAMILY_TOLD_MOM` |
+| 강 건너 | **새 이벤트 `EVT_FAM_RIVER`** — 30주~ 밤, 파출소를 다녀온 뒤(`ARMORY_FOUND` 또는 `POLICE_REPORT_TAKEN`). 선생님이 격리 중이면 혼자 삭인다 | `SAW_HOME`, `HOME_WINDOW` |
+| 찾는 사람 명단에 부모 이름 | `EVT_A4_UBC_RELAY` `SEND_NAMES` 갈래 | `FAMILY_ON_LIST` |
+| 떠나는 쪽지 | `EVT_A4_NIGHT_BEFORE` 선택지 앞 문단 (남는 판은 "한 달만 더") | `LAST_NOTE` |
+| 후일담 묶음 `FAMILY` 8줄 | `epilogues.json`, 문구 `line.ep_family_*` | — |
+| 주요 장면 2줄 | `M_GATE_NOTE`, `M_SAW_HOME` | — |
+| 헬기가 강을 건넌다 | 다리 문장 `line.bridge_alone`·`bridge_left`·`bridge_all` 끝에 한 문장 | — |
+
+- 파일: `Content/Story/family_events.json`, `Resources/Dialogue/Events/Family.yarn` (메타는 손으로 만들었다, GUID 새로).
+- **후일담은 어느 갈래든 "아직 없다"와 "놓지 않았다"를 함께 말한다.** 우선순위: 남는 엔딩 60 > 창문 41 > 답장 40 > 명단 35 > 늦는 거지 20 > 희망 낮음 15 > 쪽지 10 > 기본 0. 초안의 "대피소 명단을 세 번 읽었다"는 돌아보는 밤 조각이 아니라 기본 후일담 줄에 넣었다(남는 엔딩에서 어긋나지 않게).
+- 초안에서 뺀 것: 교문 쪽지의 선택지(날마다 확인 / 돌아보지 않음), 떠나는 쪽지의 선택지, `SAW_HOME` 유무에 따른 다리 문장 두 갈래(한 갈래로), `EVT_A4_NIGHT_BEFORE`의 F14 한 줄(쪽지의 "학교 안에 있으라고 했는데 못 지켜서 미안해"가 그 일을 한다), 배드 엔딩 줄.
+- 프롤로그에서 엄마 문자를 받고 창고 첫 장면에서 그 문자를 다시 보므로, 2.3절 F2의 줄과 이어진다.
+
+---
+
 ## 3. C — 친구
 
 ### 3.1 `EVT_A3_DJ_FRIEND_LETTER` — 답장 느린 애에게 (3막)
@@ -591,8 +617,8 @@ DJ: …이게 끝이에요. 이름도 없고. 받는 분은 아시겠죠. 자기
 |---|---|---|
 | 1 | 기획서를 그릇 원칙으로 고침 | **끝** |
 | 2 | 창고의 7일 — 대본, 목소리 연결, 받는 줄 | **끝** (Unity 가져오기·대사 표는 8번에서) |
-| 3 | 가족 — 기존 장면 줄(2.3절), 부모 문자, 교문의 쪽지, 늦는 집안, 강 건너, 떠나는 쪽지, 후일담 묶음 `FAMILY`, 엔딩 본문 | 다음 |
-| 4 | 선생님 — 마지막 수업, 틀리는 밤 | |
+| 3 | 가족 — 기존 장면 줄(2.3절), 부모 문자, 교문의 쪽지, 늦는 집안, 강 건너, 떠나는 쪽지, 후일담 묶음 `FAMILY`, 엔딩 본문 | **끝** (아래 2.7절) |
+| 4 | 선생님 — 마지막 수업, 틀리는 밤 | 다음 |
 | 5 | 친구 — 라디오 사연 갈래, 엔딩 Ⅰ 앞 재회·작별 장면 (코드 소) | |
 | 6 | 동료 말풍선(코드 소), "보류"의 손, 출석부의 이름 | |
 | 7 | 겹치는 장면 손질 (8절) | |

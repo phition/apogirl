@@ -1122,7 +1122,8 @@
       },
       "OnShow": {
         "SetFlags": [
-          "NIGHT_BEFORE"
+          "NIGHT_BEFORE",
+          "LAST_NOTE"
         ]
       },
       "Choices": [

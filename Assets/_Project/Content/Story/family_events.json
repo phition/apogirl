@@ -1,0 +1,20 @@
+{
+  "Events": [
+    { "Id": "EVT_TALK_FAMILY", "Kind": "Night", "Priority": 23,
+      "Condition": { "WeekMin": 19, "ActionIds": [ "ACT_NIGHT_TALK" ], "FlagsAll": [ "TALK_07", "READ_MESSAGES" ], "FlagsNone": [ "TALK_FAMILY", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ] },
+      "OnShow": { "SetFlags": [ "TALK_FAMILY" ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 2 } ] },
+      "Choices": [
+        { "Id": "TALK_DAD", "Effect": { "SetFlags": [ "FAMILY_TOLD_DAD" ], "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ] } },
+        { "Id": "TALK_MOM", "Effect": { "SetFlags": [ "FAMILY_TOLD_MOM" ], "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ] } },
+        { "Id": "NOT_YET", "Effect": { "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 1 } ] } }
+      ] },
+
+    { "Id": "EVT_FAM_RIVER", "Kind": "Night", "Priority": 45,
+      "Condition": { "WeekMin": 30, "Phase": "Night", "FlagsAll": [ "LOC_POLICE" ], "FlagsAny": [ "ARMORY_FOUND", "POLICE_REPORT_TAKEN" ], "FlagsNone": [ "SAW_HOME" ] },
+      "OnShow": { "SetFlags": [ "SAW_HOME" ] },
+      "Choices": [
+        { "Id": "CRY", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -5 } ], "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ] } },
+        { "Id": "PICK_WINDOW", "Effect": { "SetFlags": [ "HOME_WINDOW" ], "Stats": [ { "Stat": "Willpower", "Amount": 1 } ] } }
+      ] }
+  ]
+}

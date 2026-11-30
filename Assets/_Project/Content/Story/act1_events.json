@@ -82,7 +82,7 @@
       "OnShow": { "Hidden": [ { "Hidden": "Hope", "Amount": 2 } ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 3 } ] } },
 
     { "Id": "EVT_A1_PHONE", "Kind": "Night", "Priority": 90, "Condition": { "Phase": "Night", "FlagsAll": [ "POWER_RESTORED" ] },
-      "OnShow": { "SetFlags": [ "READ_MESSAGES" ], "Hidden": [ { "Hidden": "Isolation", "Amount": 3 } ] },
+      "OnShow": { "SetFlags": [ "READ_MESSAGES", "GATE_NOTE" ], "Hidden": [ { "Hidden": "Isolation", "Amount": 3 } ] },
       "Choices": [
         { "Id": "REPLY", "Effect": { "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ], "SetFlags": [ "WROTE_UNSENT_REPLY" ] } },
         { "Id": "SILENT", "Effect": { "Hidden": [ { "Hidden": "Isolation", "Amount": 3 } ], "Vitals": [ { "Vital": "Stress", "Amount": 4 } ] } }
