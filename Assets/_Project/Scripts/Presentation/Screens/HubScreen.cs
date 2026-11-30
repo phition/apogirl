@@ -182,7 +182,7 @@ namespace ApoGirl.Presentation.Screens
             _teacherBox = _root.Q("teacher-box");
             _card = new CardOverlay(_root);
             _lab = new BalanceLabView(_root, _session, Refresh);
-            _debug = new DebugPanelView(_root.Q("debug-panel"), _session, ForceEvent, ShowEnd, () => _lab.Toggle());
+            _debug = new DebugPanelView(_root.Q("debug-panel"), _session, ForceEvent, () => ShowEnd(true), () => _lab.Toggle());
             _dialogueView = new DialogueView(_root)
             {
                 PortraitFor = speaker => StoryArt.Portrait(speaker, YarnFunctions.Name(), _session.State),
