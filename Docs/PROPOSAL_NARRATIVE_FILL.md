@@ -1,6 +1,6 @@
 # 기획 제안: 서사의 빈칸 채우기 — 가족, 창고의 7일, 재회와 작별
 
-작성 2026-11-30 · 상태 **결정 N1~N6·그릇 원칙 확정 (2026-11-30) — 1절(창고의 7일)·2절(가족) 반영함, 3절부터 구현 전. Unity 가져오기·테스트는 아직** · 관련: 마스터 프롬프트 7장(이야기)·8.3(엔딩)·13장(콘텐츠 안전), [PROPOSAL_PROLOGUE_ECHOES.md](PROPOSAL_PROLOGUE_ECHOES.md), [PROPOSAL_ENDINGS_EXPANSION.md](PROPOSAL_ENDINGS_EXPANSION.md)
+작성 2026-11-30 · 상태 **결정 N1~N6·그릇 원칙 확정 (2026-11-30) — 1절(창고의 7일)·2절(가족) 반영함, 3절부터 구현 전. 1~3번은 Unity 가져오기·검증(오류 0)·EditMode 629개 통과 확인함** · 관련: 마스터 프롬프트 7장(이야기)·8.3(엔딩)·13장(콘텐츠 안전), [PROPOSAL_PROLOGUE_ECHOES.md](PROPOSAL_PROLOGUE_ECHOES.md), [PROPOSAL_ENDINGS_EXPANSION.md](PROPOSAL_ENDINGS_EXPANSION.md)
 
 ## 0. 한눈에 보기
 
