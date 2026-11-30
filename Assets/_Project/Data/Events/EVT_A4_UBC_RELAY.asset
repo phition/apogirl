@@ -126,6 +126,7 @@ MonoBehaviour:
         Conscience: 0
         SetFlags:
         - RESCUE_NAMES_SENT
+        - FAMILY_ON_LIST
         ClearFlags: []
         AddClues: []
         EndingTags: []

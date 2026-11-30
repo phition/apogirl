@@ -51,6 +51,7 @@ MonoBehaviour:
       Conscience: 0
       SetFlags:
       - READ_MESSAGES
+      - GATE_NOTE
       ClearFlags: []
       AddClues: []
       EndingTags: []

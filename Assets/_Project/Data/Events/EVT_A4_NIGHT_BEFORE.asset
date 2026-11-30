@@ -48,6 +48,7 @@ MonoBehaviour:
       Conscience: 0
       SetFlags:
       - NIGHT_BEFORE
+      - LAST_NOTE
       ClearFlags: []
       AddClues: []
       EndingTags: []
