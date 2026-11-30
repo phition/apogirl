@@ -1,0 +1,13 @@
+{
+  "Events": [
+    { "Id": "EVT_A4_LAST_LESSON", "Kind": "Night", "Priority": 0,
+      "Condition": { "FlagsAll": [ "FORCED_ONLY" ] },
+      "OnShow": { "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 3 } ] },
+      "Choices": [
+        { "Id": "POEM", "Effect": { "SetFlags": [ "LESSON_POEM" ] } },
+        { "Id": "LETTER", "Effect": { "SetFlags": [ "LESSON_LETTER" ] } },
+        { "Id": "TEACH", "Effect": { "SetFlags": [ "LESSON_TEACH" ] } },
+        { "Id": "ROLL", "Effect": { "SetFlags": [ "LESSON_ROLL" ] } }
+      ] }
+  ]
+}

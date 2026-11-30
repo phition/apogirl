@@ -835,6 +835,7 @@
       "Choices": [
         {
           "Id": "LAST_LESSON",
+          "NextEventId": "EVT_A4_LAST_LESSON",
           "Effect": {
             "SetFlags": [
               "TEACHER_LAST_LESSON"

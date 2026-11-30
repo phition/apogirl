@@ -2447,6 +2447,54 @@
       }
     },
     {
+      "Id": "LT_LESSON_POEM",
+      "Kind": "EndingTeacher",
+      "Priority": 55,
+      "TextKey": "line.lt_lesson_poem",
+      "Condition": {
+        "FlagsAll": [
+          "TEACHER_LAST_LESSON",
+          "LESSON_POEM"
+        ]
+      }
+    },
+    {
+      "Id": "LT_LESSON_LETTER",
+      "Kind": "EndingTeacher",
+      "Priority": 55,
+      "TextKey": "line.lt_lesson_letter",
+      "Condition": {
+        "FlagsAll": [
+          "TEACHER_LAST_LESSON",
+          "LESSON_LETTER"
+        ]
+      }
+    },
+    {
+      "Id": "LT_LESSON_TEACH",
+      "Kind": "EndingTeacher",
+      "Priority": 55,
+      "TextKey": "line.lt_lesson_teach",
+      "Condition": {
+        "FlagsAll": [
+          "TEACHER_LAST_LESSON",
+          "LESSON_TEACH"
+        ]
+      }
+    },
+    {
+      "Id": "LT_LESSON_ROLL",
+      "Kind": "EndingTeacher",
+      "Priority": 55,
+      "TextKey": "line.lt_lesson_roll",
+      "Condition": {
+        "FlagsAll": [
+          "TEACHER_LAST_LESSON",
+          "LESSON_ROLL"
+        ]
+      }
+    },
+    {
       "Id": "LT_LAST_LESSON",
       "Kind": "EndingTeacher",
       "Priority": 50,
