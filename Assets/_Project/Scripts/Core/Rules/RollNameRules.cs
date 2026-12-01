@@ -23,7 +23,7 @@ namespace ApoGirl.Core.Rules
                 return false;
             }
 
-            if (state.Week < balance.RollNameWeekMin
+            if (state.Calendar.Week < balance.RollNameWeekMin
                 || string.IsNullOrEmpty(balance.RollNameFlag) || state.Flags.Contains(balance.RollNameFlag)
                 || !string.IsNullOrEmpty(balance.RollNameNeedChoice) && !state.Events.ChoiceLog.Contains(balance.RollNameNeedChoice)
                 || balance.RollNameLocations == null || !balance.RollNameLocations.Contains(locationId ?? ""))

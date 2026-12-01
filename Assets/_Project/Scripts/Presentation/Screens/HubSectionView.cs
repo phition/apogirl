@@ -1765,7 +1765,7 @@ namespace ApoGirl.Presentation.Screens
             foreach (var pair in pairs.Pairs)
             {
                 var flag = "PAIR_" + pair.Id;
-                if (pair == null || string.IsNullOrEmpty(pair.Id) || pair.Speakers == null || state.Flags.Contains(flag) || state.Week < pair.WeekMin
+                if (pair == null || string.IsNullOrEmpty(pair.Id) || pair.Speakers == null || state.Flags.Contains(flag) || state.Calendar.Week < pair.WeekMin
                     || (pair.FlagsAll ?? new List<string>()).Any(f => !state.Flags.Contains(f))
                     || (pair.FlagsNone ?? new List<string>()).Any(state.Flags.Contains)
                     || (pair.SeenEvents ?? new List<string>()).Any(e => !state.Events.Records.ContainsKey(e)))

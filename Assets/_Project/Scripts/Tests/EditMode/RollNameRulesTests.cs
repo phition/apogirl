@@ -12,7 +12,8 @@ namespace ApoGirl.Tests.EditMode
     {
         private static GameState State(int week, bool readTogether)
         {
-            var state = new GameState { Week = week };
+            var state = new GameState();
+            state.Calendar.Week = week;
             if (readTogether)
             {
                 state.Events.ChoiceLog.Add(new BalanceConfig().RollNameNeedChoice);
