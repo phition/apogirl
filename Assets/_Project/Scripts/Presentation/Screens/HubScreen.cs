@@ -1763,9 +1763,9 @@ namespace ApoGirl.Presentation.Screens
             var balance = _session.Definitions.Balance;
             var story = result.Reasons.FirstOrDefault(r => r != null && (r.Key == "teacher.why.story" || r.Key == "teacher.why.story_person"));
             if (keys.Contains("teacher.why.medicine")) return Loc.T("teacher.say.medicine");
-            if (keys.Contains("teacher.why.short")) return Loc.T("teacher.say.short");
+            if (keys.Contains("teacher.why.short") || keys.Contains("teacher.why.short_late")) return Loc.T("teacher.say.short");
             if (story != null) return Loc.F("teacher.say.story", TeacherText.Token(story.Args.FirstOrDefault(), balance));
-            if (keys.Contains("teacher.why.tidy")) return Loc.T("teacher.say.tidy");
+            if (keys.Contains("teacher.why.tidy") || keys.Contains("teacher.why.tidy_music")) return Loc.T("teacher.say.tidy");
             if (keys.Contains("teacher.why.daily_care")) return Loc.T("teacher.say.care");
             return Loc.T("teacher.say.default." + _session.State.Calendar.Week % 3);
         }

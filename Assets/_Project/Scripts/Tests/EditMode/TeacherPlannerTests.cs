@@ -155,9 +155,42 @@ namespace ApoGirl.Tests.EditMode
             Assert.GreaterOrEqual(daily, balance.TeacherMinDaily, $"{where}: 일상 — " + PlanText(state, result));
             var dayRuns = Enumerable.Range(0, slots.Count).Any(i => IsExpedition(db, slots[i].ActionId) && CalendarRules.PhaseOf(i) == DayPhase.Day);
             var nightRuns = Enumerable.Range(0, slots.Count).Any(i => IsExpedition(db, slots[i].ActionId) && CalendarRules.PhaseOf(i) == DayPhase.Night);
-            var shortage = result.Reasons.Any(r => r != null && (r.Key == "teacher.why.short" || r.Key == "teacher.why.tight"));
+            var shortage = result.Reasons.Any(r => r != null && (r.Key == "teacher.why.short" || r.Key == "teacher.why.short_late" || r.Key == "teacher.why.tight"));
             Assert.IsFalse(dayRuns && nightRuns && !shortage, $"{where}: 낮·밤 탐험은 식량·물이 모자란 주에만 섞는다");
-            Assert.LessOrEqual(result.Notes.Count, balance.TeacherNoteLines);
+            AssertNotesFollowPlan(state, db, result, where);
+        }
+
+        /// <summary>메모 한 줄 한 줄이 지금 칸과 맞는다: 그 칸의 까닭이고, 쉬는 칸이 아니고, 같은 말은 한 번.</summary>
+        private static void AssertNotesFollowPlan(GameState state, IDefinitionDatabase db, TeacherResult result, string where)
+        {
+            var slots = state.Plan.Slots;
+            Assert.LessOrEqual(result.Notes.Count, db.Balance.TeacherNoteLines, where);
+            Assert.AreEqual(result.Notes.Count, result.Notes.Select(n => n.Key + "|" + string.Join("|", n.Args)).Distinct().Count(), $"{where}: 같은 메모 두 번");
+            foreach (var note in result.Notes)
+            {
+                var at = $"{where}: 메모 {note.Key} @{TeacherPins.Key(note.Slot)} — " + PlanText(state, result);
+                Assert.That(note.Slot, Is.InRange(0, slots.Count - 1), at);
+                Assert.IsTrue(result.Placed[note.Slot], at);
+                Assert.AreSame(note, result.Reasons[note.Slot], at + " (칸의 까닭이 바뀌었는데 메모가 남았다)");
+                Assert.IsFalse(IsRest(db, slots[note.Slot].ActionId) && note.Key != "teacher.why.tidy", at + " (쉬는 칸 메모)");
+                var act = note.Args.FirstOrDefault(a => a.StartsWith("act:", StringComparison.Ordinal));
+                if (act != null && note.Key != "teacher.why.purify_more")
+                {
+                    Assert.AreEqual(act.Substring(4), slots[note.Slot].ActionId, at + " (메모의 행동과 칸이 다르다)");
+                }
+
+                var loc = note.Args.FirstOrDefault(a => a.StartsWith("loc:", StringComparison.Ordinal));
+                if (loc != null)
+                {
+                    Assert.AreEqual(loc.Substring(4), db.GetAction(slots[note.Slot].ActionId).LocationId, at + " (메모의 지역과 탐험이 다르다)");
+                }
+
+                if (note.Key == "teacher.why.together")
+                {
+                    var npc = note.Args.First(a => a.StartsWith("npc:", StringComparison.Ordinal)).Substring(4);
+                    Assert.AreEqual(RoleRules.RoomFor(state, db, npc), TogetherRules.RoomOf(db, slots[note.Slot].ActionId), at + " (그 동료의 방이 아니다)");
+                }
+            }
         }
 
         [Test]
@@ -252,7 +285,7 @@ namespace ApoGirl.Tests.EditMode
             var result = TeacherPlanner.Recommend(hungry, db);
             var runs = hungry.Plan.Slots.Count(s => IsExpedition(db, s.ActionId));
             Assert.Greater(runs, calmRuns, "식량이 바닥나면 탐험을 더 넣는다");
-            Assert.IsTrue(result.Reasons.Any(r => r != null && r.Key == "teacher.why.short"));
+            Assert.IsTrue(result.Reasons.Any(r => r != null && (r.Key == "teacher.why.short" || r.Key == "teacher.why.short_late")));
             Assert.IsFalse(calm.Reasons.Any(r => r != null && r.Key == "teacher.why.short"));
         }
 
@@ -273,6 +306,63 @@ namespace ApoGirl.Tests.EditMode
             var result = TeacherPlanner.Recommend(state, db);
             Assert.IsFalse(state.Plan.Slots.Any(s => s.ActionId == "ACT_TREAT_INFECTION"));
             Assert.IsTrue(result.Reasons.Any(r => r != null && r.Key == "teacher.why.medicine"));
+        }
+
+        [Test]
+        public void LonelyCompanion_GetsTimeInTheirRoom_AndMemoMatchesPlan()
+        {
+            // 메모가 "○○와 마음이 멀어졌어"라고 하면 그 동료가 맡은 방의 행동이 실제로 들어간다 (함께한 시간으로 호감이 오른다)
+            var db = ContentDb();
+            var state = Week(db, 20);
+            state.Player.Vitals.Fatigue = 0;
+            state.Player.Vitals.Stress = 0;
+            // 시드에 따라 20주에 합류한 동료가 없을 수 있다: 없으면 동료 될 사람 하나를 합류시킨다
+            if (!state.Npcs.Any(n => n.Value.Status == NpcStatus.Joined && !CatRules.IsCat(n.Key) && n.Key != GiveRules.TeacherId))
+            {
+                var pick = db.Npcs.Select(n => n.Id).Where(k => !CatRules.IsCat(k) && k != GiveRules.TeacherId).OrderBy(k => k, StringComparer.Ordinal).First();
+                EffectApplier.GetNpc(state, pick).Status = NpcStatus.Joined;
+            }
+
+            var joined = state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && !CatRules.IsCat(n.Key) && n.Key != GiveRules.TeacherId)
+                .Select(n => n.Key).OrderBy(k => k, StringComparer.Ordinal).ToList();
+            string lonely = null;
+            foreach (var id in joined)
+            {
+                foreach (var role in db.Extras.Roles)
+                {
+                    state.Npcs[id].Role = role.Id;
+                    var room = RoleRules.RoomFor(state, db, id);
+                    var actions = room == null ? new List<string>() : role.Rooms.Where(r => r.Id == room).SelectMany(r => r.Actions ?? new List<string>()).ToList();
+                    if (actions.Any(a => db.TryGetAction(a, out var def) && !def.IsExpedition && !def.IsCraft && PlanEditing.IsUnlocked(state, db, def)))
+                    {
+                        lonely = id;
+                        break;
+                    }
+
+                    state.Npcs[id].Role = "";
+                }
+
+                if (lonely != null)
+                {
+                    break;
+                }
+            }
+
+            Assume.That(lonely, Is.Not.Null, "열린 방이 있는 역할을 맡길 동료");
+            foreach (var id in joined)
+            {
+                state.Npcs[id].Affinity = id == lonely ? 10 : 80;
+                state.Npcs[id].InjuredWeeks = 0;
+            }
+
+            var result = TeacherPlanner.Recommend(state, db);
+            var lonelyRoom = RoleRules.RoomFor(state, db, lonely);
+            var slot = Enumerable.Range(0, state.Plan.Slots.Count).Where(i => result.Reasons[i]?.Key == "teacher.why.together").DefaultIfEmpty(-1).First();
+            Assert.GreaterOrEqual(slot, 0, PlanText(state, result));
+            Assert.AreEqual(lonelyRoom, TogetherRules.RoomOf(db, state.Plan.Slots[slot].ActionId));
+            Assert.IsTrue(result.Notes.Any(n => n.Key == "teacher.why.together"), "중요한 메모라 5줄 안에 든다");
+            Assert.IsFalse(result.Notes.Any(n => n.Key == "teacher.why.daily_talk"), "선생님과 밤 이야기를 넣고 동료 이야기를 하지 않는다");
+            AssertNotesFollowPlan(state, db, result, "함께한 시간");
         }
 
         [Test]

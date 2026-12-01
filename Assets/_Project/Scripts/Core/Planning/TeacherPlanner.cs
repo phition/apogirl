@@ -182,7 +182,8 @@ namespace ApoGirl.Core.Planning
 
     /// <summary>
     /// 선생님 추천 편성 (Docs/TEACHER_PLAN_PROPOSAL.md 4절). 빈 칸과 keep에 들지 않은 칸을 채운다:
-    /// ① 고정 시간표 → ② 이야기 지역 탐험 → ③ 탐험 1회 보장 → ④ 식량·물 부족 탐험 → ⑤ 휴식 → ⑥ 일상 → ⑦ 거점 개발·수리 → ⑧ 수업 → ⑨ 다듬기.
+    /// ① 고정 시간표 → ② 이야기 지역 탐험 → ③ 탐험 1회 보장 → ④ 식량·물 부족 탐험 → ⑤ 휴식 → ⑥ 함께한 시간 → ⑦ 일상 → ⑧ 거점 개발·수리 → ⑨ 수업 → ⑩ 다듬기.
+    /// 메모는 다 짠 뒤 남은 칸의 까닭에서만 만든다 (메모에 쓴 말을 스케줄이 그대로 따른다).
     /// 모든 칸은 PlanEditing.SetSlot을 거쳐 들어간다. 난수를 쓰지 않아 같은 상태면 같은 추천이 나온다.
     /// </summary>
     public static class TeacherPlanner
@@ -240,16 +241,82 @@ namespace ApoGirl.Core.Planning
                 PlaceMedicine();
                 EnsureExpedition(food, water);
                 PlaceRests();
+                PlaceTogether();
                 PlaceDaily();
                 PlaceDevelop(food, water);
                 PlaceClasses(food);
                 Tidy();
                 FillRest();
-                Result.Notes.Sort((a, b) => a.Slot.CompareTo(b.Slot));
-                var order = new List<TeacherNote>(Result.Notes);
+                BuildNotes();
+            }
+
+            /// <summary>
+            /// 메모는 다 짠 뒤 칸에 남은 까닭에서 만든다 (다듬기로 바뀐 칸의 옛 메모가 남지 않게).
+            /// 중요한 것부터 TeacherNoteLines줄, 같은 말은 한 줄, 보여 주는 차례는 요일 순.
+            /// </summary>
+            private void BuildNotes()
+            {
                 Result.Notes.Clear();
-                Result.Notes.AddRange(order.Where(n => n.Key != "teacher.why.rest" && n.Key != "teacher.why.rest_after" && n.Key != "teacher.why.pin")
-                    .Take(Math.Max(1, _balance.TeacherNoteLines)));
+                var seen = new HashSet<string>();
+                var picked = new List<TeacherNote>();
+                var notes = Enumerable.Range(0, _slots.Count)
+                    .Where(i => Result.Placed[i] && Result.Reasons[i] != null && NoteRank(Result.Reasons[i].Key) < QuietRank)
+                    .Select(i => Result.Reasons[i])
+                    .OrderBy(n => NoteRank(n.Key))
+                    .ThenBy(n => n.Slot);
+                foreach (var note in notes)
+                {
+                    if (picked.Count >= Math.Max(1, _balance.TeacherNoteLines))
+                    {
+                        break;
+                    }
+
+                    if (seen.Add(note.Key + "|" + string.Join("|", note.Args)))
+                    {
+                        picked.Add(note);
+                    }
+                }
+
+                Result.Notes.AddRange(picked.OrderBy(n => n.Slot));
+            }
+
+            private const int QuietRank = 100;
+
+            /// <summary>메모에 올릴 차례 (작을수록 먼저). 쉬는 칸·고정 칸·탐험 뒤 휴식·제작 중은 메모에 올리지 않는다.</summary>
+            private static int NoteRank(string key)
+            {
+                if (key.StartsWith("advice.", StringComparison.Ordinal))
+                {
+                    return 4;
+                }
+
+                switch (key)
+                {
+                    case "teacher.why.story":
+                    case "teacher.why.story_person": return 0;
+                    case "teacher.why.medicine": return 1;
+                    case "teacher.why.short":
+                    case "teacher.why.short_late": return 2;
+                    case "teacher.why.treat":
+                    case "teacher.why.treat_infection": return 3;
+                    case "teacher.why.tidy":
+                    case "teacher.why.tidy_music": return 5;
+                    case "teacher.why.tight": return 6;
+                    case "teacher.why.daily_care": return 7;
+                    case "teacher.why.together": return 8;
+                    case "teacher.why.purify_more": return 9;
+                    case "teacher.why.explore": return 10;
+                    case "teacher.why.develop": return 11;
+                    case "teacher.why.class_teach": return 12;
+                    case "teacher.why.class": return 13;
+                    case "teacher.why.daily":
+                    case "teacher.why.daily_rooftop": return 14;
+                    case "teacher.why.rest":
+                    case "teacher.why.rest_after":
+                    case "teacher.why.pin":
+                    case "teacher.why.craft": return QuietRank;
+                    default: return 20;
+                }
             }
 
             // ── ① 고정 시간표 ──
@@ -448,7 +515,9 @@ namespace ApoGirl.Core.Planning
 
                     foreach (var (slot, _) in candidates.OrderBy(c => c.Score).ThenBy(c => c.Slot))
                     {
-                        if (Place(slot, run.Id, new TeacherNote(slot, key, args)))
+                        // 바닥나는 날보다 늦게 들어가면 "그 전에"라고 하지 않는다
+                        var noteKey = key == "teacher.why.short" && beforeDay > 0 && CalendarRules.DayOf(slot) > beforeDay ? "teacher.why.short_late" : key;
+                        if (Place(slot, run.Id, new TeacherNote(slot, noteKey, args)))
                         {
                             _guaranteed.Add(slot);
                             return true;
@@ -499,7 +568,56 @@ namespace ApoGirl.Core.Planning
                 }
             }
 
-            // ── ⑥ 일상 ──
+            // ── ⑥ 함께한 시간 ──
+
+            /// <summary>
+            /// 마음이 멀어진 동료(호감 TeacherTalkAffinity 미만, 가장 낮은 한 명)가 맡은 방의 행동을 한 칸 넣는다 —
+            /// 그 칸에 곁에 있으면 함께한 시간으로 호감이 오른다 (TogetherRules). 맡은 방이 없거나 다쳤으면 넣지 않는다.
+            /// 외출하는 날 낮은 피하고, 가벼운 행동·밤부터. 다듬기가 무리라고 보면 뺄 수 있다(그러면 메모도 빠진다).
+            /// </summary>
+            private void PlaceTogether()
+            {
+                var lonely = _state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && !CatRules.IsCat(n.Key) && n.Value.InjuredWeeks <= 0
+                                                    && n.Value.Affinity < _balance.TeacherTalkAffinity)
+                    .OrderBy(n => n.Value.Affinity).ThenBy(n => n.Key, StringComparer.Ordinal).Select(n => n.Key).FirstOrDefault();
+                var room = lonely != null ? RoleRules.RoomFor(_state, _db, lonely) : null;
+                if (room == null || _slots.Any(s => TogetherRules.RoomOf(_db, s.ActionId) == room))
+                {
+                    return;
+                }
+
+                var away = OutingRules.Plan(_state, _db).TryGetValue(lonely, out var outings)
+                    ? new HashSet<int>(outings.Select(o => o.Day))
+                    : new HashSet<int>();
+                var ids = _db.Extras.Roles.SelectMany(r => r.Rooms).Where(r => r.Id == room && r.Actions != null)
+                    .SelectMany(r => r.Actions).Distinct()
+                    .Where(id => _db.TryGetAction(id, out var a) && !a.IsExpedition && !a.IsRest && !a.IsCraft)
+                    .OrderBy(id => _db.TryGetAction(id, out var a) ? Math.Max(0, a.FatigueCost) + Math.Max(0, a.StressCost) * 2 : 0)
+                    .ThenBy(id => id, StringComparer.Ordinal)
+                    .ToList();
+                var order = new[] { 5, 4, 2, 1, 3, 6, 7 };
+                foreach (var id in ids)
+                {
+                    foreach (var day in order)
+                    {
+                        foreach (var phase in new[] { DayPhase.Night, DayPhase.Day })
+                        {
+                            if (phase == DayPhase.Day && away.Contains(day))
+                            {
+                                continue;
+                            }
+
+                            var slot = CalendarRules.SlotIndex(day, phase);
+                            if (Free(slot) && Usable(id, slot) && Place(slot, id, new TeacherNote(slot, "teacher.why.together", "npc:" + lonely, "act:" + id)))
+                            {
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ── ⑦ 일상 ──
 
             private void PlaceDaily()
             {
@@ -513,13 +631,6 @@ namespace ApoGirl.Core.Planning
                 if (TeacherIll(_state, _balance))
                 {
                     candidates.Add((_balance.TeacherCareActionId, new TeacherNote(-1, "teacher.why.daily_care")));
-                }
-
-                var lonely = _state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && !CatRules.IsCat(n.Key) && n.Value.Affinity < _balance.TeacherTalkAffinity)
-                    .OrderBy(n => n.Value.Affinity).ThenBy(n => n.Key, StringComparer.Ordinal).Select(n => n.Key).FirstOrDefault();
-                if (lonely != null)
-                {
-                    candidates.Add(("ACT_NIGHT_TALK", new TeacherNote(-1, "teacher.why.daily_talk", "npc:" + lonely)));
                 }
 
                 if (_state.Player.Vitals.Stress >= _balance.TeacherRooftopStress)
@@ -558,7 +669,7 @@ namespace ApoGirl.Core.Planning
                 }
             }
 
-            // ── ⑦ 거점 개발·수리 ──
+            // ── ⑧ 거점 개발·수리 ──
 
             private void PlaceDevelop(SupplyForecast food, SupplyForecast water)
             {
@@ -649,7 +760,7 @@ namespace ApoGirl.Core.Planning
                 }
             }
 
-            // ── ⑧ 수업 ──
+            // ── ⑨ 수업 ──
 
             private void PlaceClasses(SupplyForecast food)
             {
@@ -708,7 +819,7 @@ namespace ApoGirl.Core.Planning
                 return score;
             }
 
-            // ── ⑨ 다듬기 ──
+            // ── ⑩ 다듬기 ──
 
             private void Tidy()
             {
@@ -754,7 +865,9 @@ namespace ApoGirl.Core.Planning
                     var light = stressOver && Usable("ACT_EDU_MUSIC", target) && _slots[target].ActionId != "ACT_EDU_MUSIC" ? "ACT_EDU_MUSIC" : PlanPreparer.RestIdFor(target, _balance);
                     PlanEditing.ClearSlot(_state, _db, target);
                     Result.Placed[target] = false;
-                    Place(target, light, new TeacherNote(target, "teacher.why.tidy", "day:" + CalendarRules.DayOf(target)));
+                    Result.Reasons[target] = null;
+                    var key = light == "ACT_EDU_MUSIC" ? "teacher.why.tidy_music" : "teacher.why.tidy";
+                    Place(target, light, new TeacherNote(target, key, "day:" + CalendarRules.DayOf(target)));
                     _guaranteed.Add(target);
                 }
             }
@@ -831,7 +944,6 @@ namespace ApoGirl.Core.Planning
 
                 Result.Placed[slot] = true;
                 Result.Reasons[slot] = note;
-                Result.Notes.Add(note);
                 MarkAuto(before);
                 return true;
             }
@@ -904,7 +1016,7 @@ namespace ApoGirl.Core.Planning
             }
 
             private static bool IsShortageNote(TeacherNote note) =>
-                note != null && (note.Key == "teacher.why.short" || note.Key == "teacher.why.tight");
+                note != null && (note.Key == "teacher.why.short" || note.Key == "teacher.why.short_late" || note.Key == "teacher.why.tight");
 
             /// <summary>그 탐험(낮 또는 밤)의 자원 기대량.</summary>
             private float RunYield(ActionDef run, ResourceType resource)

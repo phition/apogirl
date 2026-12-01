@@ -10166,6 +10166,18 @@ MonoBehaviour:
     m_Localized: "\uADF8\uB807\uB2E4\uACE0 \uB124\uAC00 \uD55C \uC77C\uC774 \uAF80\uBCD1\uC774 \uB418\uC9C4 \uC54A\uC544. \uADF8\uAC74 \uC9C4\uC9DC\uC600\uC5B4. \uADF8 \uC560\uD55C\uD14C\uB294."
     m_Metadata:
       m_Items: []
+  - m_Id: 4532863675678720
+    m_Localized: "{0}: {1}\uC694\uC77C\uCBE4 \uBC14\uB2E5\uB098. \uC870\uAE08 \uB2A6\uB354\uB77C\uB3C4 \uC774\uB54C \uAF2D \uAD6C\uD574 \uC624\uC790."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4532863742787584
+    m_Localized: "{0} \u2014 \uC694\uC998 \uB9C8\uC74C\uC774 \uBA40\uC5B4\uC9C4 \uAC83 \uAC19\uC544. {1} \uD558\uBA74\uC11C \uACC1\uC5D0 \uC788\uC5B4 \uC8FC\uB834."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4532863742787585
+    m_Localized: "{0}\uC694\uC77C\uC5D4 \uB108\uBB34 \uC9C0\uCCD0 \uC788\uC744 \uAC70\uC57C. \uC74C\uC545\uC73C\uB85C \uC228 \uC880 \uB3CC\uB9AC\uC790."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
