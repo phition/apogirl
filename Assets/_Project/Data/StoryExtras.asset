@@ -8038,7 +8038,32 @@ MonoBehaviour:
     FutureKeys: []
     TailKeys: []
     Color: '#1A1E2A'
-    Variants: []
+    Variants:
+    - Id: HOLD
+      Condition:
+        WeekMin: 0
+        WeekMax: 0
+        Days: 
+        Phase: 0
+        Seasons: 
+        Month: 0
+        DayOfMonth: 0
+        ActionCategories: 
+        ActionIds: []
+        FlagsAll:
+        - HOLD_CALENDAR
+        FlagsAny: []
+        FlagsNone: []
+        CluesAll: []
+        Checks: []
+        AnyChecks: []
+        NpcStatuses: []
+        IsBirthday: 0
+      CutKeys: []
+      CodaKeys:
+      - ending.ENDING_HIDDEN_TRUTH.cut2
+      - ending.ENDING_HIDDEN_TRUTH.hold.cut3
+      Image: 
   - Id: ENDING_NARR_CONFRONT
     Category: 5
     Act: 2

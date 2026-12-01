@@ -10103,6 +10103,66 @@ MonoBehaviour:
     m_Key: line.lt_lesson_roll
     m_Metadata:
       m_Items: []
+  - m_Id: 4489243362869248
+    m_Key: result.roll_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243421589504
+    m_Key: ending.ENDING_HIDDEN_TRUTH.hold.cut3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783808
+    m_Key: chatter.pair.BY_HR.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783809
+    m_Key: chatter.pair.BY_HR.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783810
+    m_Key: chatter.pair.BY_HR.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783811
+    m_Key: chatter.pair.DH_SENIOR.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783812
+    m_Key: chatter.pair.DH_SENIOR.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783813
+    m_Key: chatter.pair.DH_SENIOR.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783814
+    m_Key: chatter.pair.ADULTS.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783815
+    m_Key: chatter.pair.ADULTS.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783816
+    m_Key: chatter.pair.ADULTS.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783817
+    m_Key: chatter.pair.HR_NURSE.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783818
+    m_Key: chatter.pair.HR_NURSE.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783819
+    m_Key: chatter.pair.HR_NURSE.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4489243425783820
+    m_Key: chatter.pair.HR_NURSE.3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
