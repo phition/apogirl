@@ -55,6 +55,9 @@ namespace ApoGirl.Core.Simulation.Bots
             ("companions", w => w.Companions),
             ("companions_injured", w => w.CompanionsInjured),
             ("companions_minor", w => w.CompanionsMinor),
+            ("events", w => w.Events),
+            ("event_slots", w => w.EventSlots),
+            ("event_streak", w => w.EventStreak),
         };
 
         private static readonly string[] ValueNames = BotSimulator.TrackedValues().Select(v => v.Name).ToArray();
@@ -421,6 +424,7 @@ namespace ApoGirl.Core.Simulation.Bots
             // 막 끝 자원 (13·26·39·52주)
             AppendCraft(sb, runs);
             AppendStress(sb, runs);
+            AppendEvents(sb, runs);
 
             sb.AppendLine("## 막 끝 자원 평균 (식량 / 물 / 약, 살아 있는 판)");
             sb.AppendLine();
@@ -513,6 +517,78 @@ namespace ApoGirl.Core.Simulation.Bots
                                   var list = runs.Where(x => x.StrategyId == st && x.Records.ContainsKey(key)).Select(x => x.Records[key]).ToList();
                                   return list.Count == 0 ? "-" : F(list.Average());
                               })) + " |");
+            }
+
+            sb.AppendLine();
+        }
+
+        /// <summary>
+        /// 이벤트 빈도 (서사 보강 9번, Docs/PROPOSAL_NARRATIVE_FILL.md 9절): 주당 이벤트 수, 이벤트가 뜬 칸, 한 주 안에서 연달아 뜬 칸,
+        /// 붐비는 주, 종류별, 자주 뜨는 이벤트. 이벤트는 모두 대화창을 띄운다 (탐험 화면 위 현장 장면 포함).
+        /// </summary>
+        private static void AppendEvents(StringBuilder sb, IReadOnlyList<BotRunResult> runs)
+        {
+            sb.AppendLine("## 이벤트 빈도 (서사 보강 9번)");
+            sb.AppendLine();
+            sb.AppendLine("막별 주 평균 — 이벤트 수 (하위 10%·상위 10%·최대) / 이벤트가 뜬 칸 (14칸 중) / 칸 밖(주 시작·정산) — 살아 있는 판의 주.");
+            sb.AppendLine();
+            sb.AppendLine("| 전략 | 1~13주 | 14~26주 | 27~39주 | 40~52주 | 이벤트 3칸↑ 연속인 주 | 이벤트 5개↑ 주 |");
+            sb.AppendLine("|---|---|---|---|---|---|---|");
+            foreach (var g in runs.GroupBy(r => r.StrategyId))
+            {
+                var cells = new[] { (1, 13), (14, 26), (27, 39), (40, 52) }.Select(range =>
+                {
+                    var samples = g.SelectMany(r => r.Weeks).Where(w => w.Week >= range.Item1 && w.Week <= range.Item2).ToList();
+                    if (samples.Count == 0) return "-";
+                    var counts = samples.Select(w => w.Events).OrderBy(v => v).ToList();
+                    return $"{F(counts.Average())} ({Percentile(counts, 0.1f)}·{Percentile(counts, 0.9f)}·{counts.Last()}) / {F(samples.Average(w => w.EventSlots))} / {F(samples.Average(w => w.EventsOutsideSlots))}";
+                });
+                var all = g.SelectMany(r => r.Weeks).ToList();
+                sb.AppendLine($"| {g.Key} | " + string.Join(" | ", cells) + $" | {P(all.Count(w => w.EventStreak >= 3), all.Count)} | {P(all.Count(w => w.Events >= 5), all.Count)} |");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("붐비는 주 (전 전략, 주 평균 이벤트 수 상위 10):");
+            sb.AppendLine();
+            sb.AppendLine("| 주 | 평균 | 상위 10% | 이벤트 칸 | 가장 긴 연속 (평균) | 그 주에 가장 많이 뜬 이벤트 |");
+            sb.AppendLine("|---|---|---|---|---|---|");
+            var byWeek = runs.SelectMany(r => r.Weeks).GroupBy(w => w.Week)
+                .Select(w => (Week: w.Key, List: w.ToList())).OrderByDescending(w => w.List.Average(s => s.Events)).Take(10);
+            foreach (var (week, list) in byWeek)
+            {
+                var counts = list.Select(w => w.Events).OrderBy(v => v).ToList();
+                // 그 주가 마지막으로 본 주인 이벤트 (반복 이벤트는 마지막 주만 남으므로 1회성 위주)
+                var top = runs.SelectMany(r => r.EventRecords.Where(e => e.Value.LastWeek == week).Select(e => e.Key))
+                    .GroupBy(id => id).OrderByDescending(x => x.Count()).Take(4)
+                    .Select(x => $"{x.Key} {P(x.Count(), runs.Count)}");
+                sb.AppendLine($"| {week} | {F(counts.Average())} | {Percentile(counts, 0.9f)} | {F(list.Average(w => w.EventSlots))} | {F(list.Average(w => w.EventStreak))} | {string.Join(", ", top)} |");
+            }
+
+            sb.AppendLine();
+            var kinds = runs.SelectMany(r => r.EventKinds.Values).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToList();
+            sb.AppendLine("종류별 판당 평균 (본 횟수, 같은 이벤트를 여러 번 보면 그만큼):");
+            sb.AppendLine();
+            sb.AppendLine("| 전략 | 합계 | " + string.Join(" | ", kinds) + " |");
+            sb.AppendLine("|---|---|" + string.Concat(kinds.Select(_ => "---|")));
+            foreach (var g in runs.GroupBy(r => r.StrategyId))
+            {
+                var list = g.ToList();
+                var total = list.Average(r => r.EventRecords.Sum(e => e.Value.Count));
+                var cells = kinds.Select(k => F(list.Average(r => r.EventRecords.Where(e => r.EventKinds.TryGetValue(e.Key, out var kk) && kk == k).Sum(e => e.Value.Count))));
+                sb.AppendLine($"| {g.Key} | {F(total)} | " + string.Join(" | ", cells) + " |");
+            }
+
+            sb.AppendLine();
+            sb.AppendLine("자주 뜨는 이벤트 (전 전략, 판당 평균 횟수 상위 20):");
+            sb.AppendLine();
+            sb.AppendLine("| 이벤트 | 종류 | 판당 평균 | 한 번이라도 본 판 |");
+            sb.AppendLine("|---|---|---|---|");
+            var frequent = runs.SelectMany(r => r.EventRecords.Select(e => (Id: e.Key, e.Value.Count, Kind: r.EventKinds.TryGetValue(e.Key, out var k) ? k : "?")))
+                .GroupBy(e => e.Id).Select(x => (Id: x.Key, Kind: x.First().Kind, PerRun: x.Sum(e => e.Count) / (double)runs.Count, Seen: x.Count()))
+                .OrderByDescending(x => x.PerRun).Take(20);
+            foreach (var e in frequent)
+            {
+                sb.AppendLine($"| {e.Id} | {e.Kind} | {F(e.PerRun)} | {P(e.Seen, runs.Count)} |");
             }
 
             sb.AppendLine();

@@ -51,6 +51,13 @@ namespace ApoGirl.Core.Simulation.Bots
         /// <summary>제작 P7: 정수 설비 단계 (0 없음, 1 모래 필터, 2 끓임 정수대, 3 자동 정수기), 교문 허수아비가 서 있었다.</summary>
         public int PurifierTier;
         public bool Scarecrow;
+
+        /// <summary>서사 보강 9번 (이벤트 빈도): 이 주에 뜬 이벤트 수(이어지는 이벤트·주 시작·주간 정산 포함), 이벤트가 하나라도 뜬 칸 수,
+        /// 한 주 14칸 안에서 이벤트가 연달아 뜬 가장 긴 칸 수, 칸 밖(주 시작·주간 정산)에서 뜬 수.</summary>
+        public int Events;
+        public int EventSlots;
+        public int EventStreak;
+        public int EventsOutsideSlots;
     }
 
     /// <summary>동료 탐험 한 번 (역할 재기획 P5 진단).</summary>
@@ -149,6 +156,9 @@ namespace ApoGirl.Core.Simulation.Bots
         /// <summary>진단: 끝났을 때의 이벤트 기록 (이벤트 ID → 본 횟수, 마지막으로 본 주). 1회성 이벤트면 그 주가 발생 주.</summary>
         public readonly Dictionary<string, (int Count, int LastWeek)> EventRecords = new Dictionary<string, (int Count, int LastWeek)>();
 
+        /// <summary>서사 보강 9번: 본 이벤트의 종류 (이벤트 ID → EventKind 이름).</summary>
+        public readonly Dictionary<string, string> EventKinds = new Dictionary<string, string>();
+
         public readonly List<BotWeekSample> Weeks = new List<BotWeekSample>();
 
         /// <summary>칸 종류별 스트레스 변화 (칸 전후 차이, 그 칸 시작의 식사·저녁 허기도 들어간다): 종류 → (합, 칸 수).</summary>
@@ -241,8 +251,10 @@ namespace ApoGirl.Core.Simulation.Bots
 
                 ChooseDiet(state, db, strategy);
 
+                var shownAtStart = EventsShown(state);
                 runner.PrepareWeek();
                 var stress = new StressTrack(state.Player.Vitals.Stress);
+                var events = new EventTrack();
                 while (!runner.IsWeekComplete && !runner.IsGameOver)
                 {
                     var night = state.Calendar.Phase == DayPhase.Night;
@@ -254,7 +266,9 @@ namespace ApoGirl.Core.Simulation.Bots
 
                     var kind = SlotKind(state, db);
                     var before = state.Player.Vitals.Stress;
+                    var shownBefore = EventsShown(state);
                     runner.ExecuteNextSlot();
+                    events.Slot(EventsShown(state) - shownBefore);
                     stress.Step(state.Player.Vitals.Stress, true);
                     result.StressBySlot.TryGetValue(kind, out var sum);
                     result.StressBySlot[kind] = (sum.Sum + state.Player.Vitals.Stress - before, sum.Count + 1);
@@ -270,6 +284,10 @@ namespace ApoGirl.Core.Simulation.Bots
                 stress.Step(state.Player.Vitals.Stress, false);
                 var sample = Sample(state, week, db);
                 stress.Fill(sample);
+                sample.Events = EventsShown(state) - shownAtStart;
+                sample.EventSlots = events.Slots;
+                sample.EventStreak = events.Longest;
+                sample.EventsOutsideSlots = sample.Events - events.InSlots;
                 result.Weeks.Add(sample);
             }
 
@@ -351,6 +369,33 @@ namespace ApoGirl.Core.Simulation.Bots
             if (action.IsExpedition) return night ? "탐험 밤" : "탐험 낮";
             if (action.IsRest) return slot.ForcedRest ? "강제 휴식" : night ? "휴식 밤" : "휴식 낮";
             return action.Category.ToString();
+        }
+
+        /// <summary>지금까지 뜬 이벤트 수 (같은 이벤트를 여러 번 보면 그만큼).</summary>
+        private static int EventsShown(GameState state) => state.Events.Records.Values.Sum(r => r.Count);
+
+        /// <summary>한 주 이벤트 흐름 (서사 보강 9번): 칸마다 뜬 수를 받아 이벤트 칸 수·가장 긴 연속을 센다.</summary>
+        private sealed class EventTrack
+        {
+            private int _run;
+            public int Slots;
+            public int Longest;
+            public int InSlots;
+
+            public void Slot(int shown)
+            {
+                InSlots += Math.Max(0, shown);
+                if (shown > 0)
+                {
+                    Slots++;
+                    _run++;
+                    Longest = Math.Max(Longest, _run);
+                }
+                else
+                {
+                    _run = 0;
+                }
+            }
         }
 
         /// <summary>한 주 스트레스 흐름: 칸마다 값을 받아 최고·평균·오르내림을 센다.</summary>
@@ -449,6 +494,7 @@ namespace ApoGirl.Core.Simulation.Bots
             foreach (var record in state.Events.Records)
             {
                 result.EventRecords[record.Key] = (record.Value.Count, record.Value.LastWeek);
+                result.EventKinds[record.Key] = db.TryGetEvent(record.Key, out var def) ? def.Kind.ToString() : "?";
             }
 
             var flags = state.Flags;
