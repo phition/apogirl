@@ -334,6 +334,20 @@
         "ending.ENDING_HIDDEN_TRUTH.cut2",
         "ending.ENDING_HIDDEN_TRUTH.cut3"
       ],
+      "Variants": [
+        {
+          "Id": "HOLD",
+          "Condition": {
+            "FlagsAll": [
+              "HOLD_CALENDAR"
+            ]
+          },
+          "CodaKeys": [
+            "ending.ENDING_HIDDEN_TRUTH.cut2",
+            "ending.ENDING_HIDDEN_TRUTH.hold.cut3"
+          ]
+        }
+      ],
       "Color": "#1A1E2A"
     },
     {

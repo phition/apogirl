@@ -308,6 +308,55 @@ namespace ApoGirl.Presentation.Screens
     }
 
     /// <summary>
+    /// 허브 잡담의 두 사람 대화 표 (Resources/Art/hub_pairs.json, 기획 PROPOSAL_NARRATIVE_FILL 5절).
+    /// 문구는 chatter.pair.{Id}.{n}, n번째 말풍선은 Speakers[n](A/B)가 말한다.
+    /// </summary>
+    [Serializable]
+    public sealed class HubPairsConfig
+    {
+        /// <summary>잡담 차례마다 두 사람 대화를 먼저 찾아볼 확률.</summary>
+        public float Chance = 0.35f;
+
+        /// <summary>말풍선 하나가 떠 있는 시간과 다음 말풍선까지의 틈(초).</summary>
+        public float Seconds = 4.2f;
+        public float Gap = 0.4f;
+
+        public List<PairDef> Pairs = new List<PairDef>();
+
+        [Serializable]
+        public sealed class PairDef
+        {
+            public string Id = "";
+            public string A = "";
+            public string B = "";
+            public int WeekMin;
+            public List<string> FlagsAll = new List<string>();
+            public List<string> FlagsNone = new List<string>();
+
+            /// <summary>이 이벤트를 모두 본 판만.</summary>
+            public List<string> SeenEvents = new List<string>();
+
+            public List<string> Speakers = new List<string>();
+        }
+
+        private static HubPairsConfig _loaded;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetLoaded() => _loaded = null;
+
+        public static HubPairsConfig Load()
+        {
+            if (_loaded == null)
+            {
+                var asset = Resources.Load<TextAsset>("Art/hub_pairs");
+                _loaded = asset != null ? JsonUtility.FromJson<HubPairsConfig>(asset.text) ?? new HubPairsConfig() : new HubPairsConfig();
+            }
+
+            return _loaded;
+        }
+    }
+
+    /// <summary>
     /// 허브 0겹: 학교 단면도 (Docs/UI_REDESIGN_PROPOSAL.md 2단계). 방은 시설이 열리면 밝아지고, 사람은 행동에 맞는 방으로 걸어간다.
     /// 그림은 탐험 픽셀 아트(Resources/Art/ExplorationPixel)를 Scale배로 그린다. 규칙은 모르고 상태를 읽어 그리기만 한다.
     /// </summary>
@@ -1678,6 +1727,11 @@ namespace ApoGirl.Presentation.Screens
         private void Chat(GameState state, HubSectionConfig.ChatterDef chatter)
         {
             var visible = _actors.Where(a => !a.Away && !a.Element.ClassListContains("hidden")).ToList();
+            if (PairTalk(state, chatter, visible))
+            {
+                return;
+            }
+
             var ready = visible.Where(a => (a.Kind == "npc" || a.Kind == "teacher") && !a.Walking && !string.IsNullOrEmpty(a.Id)
                                            && a.Id != _lastTalker && _bubbles.All(b => b.Id != a.Id)
                                            && visible.Any(o => o != a && !o.Walking && SameRoom(a, o))).ToList();
@@ -1693,6 +1747,68 @@ namespace ApoGirl.Presentation.Screens
             {
                 _lastTalker = talker.Id;
             }
+        }
+
+        /// <summary>
+        /// 두 사람 대화 (Resources/Art/hub_pairs.json, 기획 PROPOSAL_NARRATIVE_FILL 5절): 조건이 맞는 두 사람이 같은 방에 서 있으면
+        /// 확률로 한 번, 말풍선을 차례로 주고받는다. 그동안 두 사람은 자리를 지키고 다른 잡담은 쉰다. 나온 대화는 깃발 PAIR_{Id}.
+        /// </summary>
+        private bool PairTalk(GameState state, HubSectionConfig.ChatterDef chatter, List<Actor> visible)
+        {
+            var pairs = HubPairsConfig.Load();
+            if (pairs.Pairs == null || pairs.Pairs.Count == 0 || UnityEngine.Random.value >= pairs.Chance)
+            {
+                return false;
+            }
+
+            Actor Ready(string id) => visible.FirstOrDefault(a => a.Id == id && !a.Walking && _bubbles.All(b => b.Id != id));
+            foreach (var pair in pairs.Pairs)
+            {
+                var flag = "PAIR_" + pair.Id;
+                if (pair == null || string.IsNullOrEmpty(pair.Id) || pair.Speakers == null || state.Flags.Contains(flag) || state.Week < pair.WeekMin
+                    || (pair.FlagsAll ?? new List<string>()).Any(f => !state.Flags.Contains(f))
+                    || (pair.FlagsNone ?? new List<string>()).Any(state.Flags.Contains)
+                    || (pair.SeenEvents ?? new List<string>()).Any(e => !state.Events.Records.ContainsKey(e)))
+                {
+                    continue;
+                }
+
+                var a = Ready(pair.A);
+                var b = Ready(pair.B);
+                if (a == null || b == null || !SameRoom(a, b))
+                {
+                    continue;
+                }
+
+                var delay = 0f;
+                for (var n = 0; n < pair.Speakers.Count; n++)
+                {
+                    var key = "chatter.pair." + pair.Id + "." + n;
+                    var text = Loc.T(key);
+                    if (text == key)
+                    {
+                        break;
+                    }
+
+                    ShowBubble(pair.Speakers[n] == "B" ? b.Id : a.Id, text, delay, pairs.Seconds);
+                    delay += pairs.Seconds + pairs.Gap;
+                }
+
+                if (delay <= 0f)
+                {
+                    continue;
+                }
+
+                // 대화가 끝날 때까지 두 사람은 머물고, 다른 말풍선은 그 뒤에
+                _wanderIn[a.Id] = delay + 1f;
+                _wanderIn[b.Id] = delay + 1f;
+                _talkIn = delay + UnityEngine.Random.Range(chatter.TalkMin, chatter.TalkMax);
+                _lastTalker = null;
+                _session.MarkHubPairTalk(flag);
+                return true;
+            }
+
+            return false;
         }
 
         private bool SameRoom(Actor a, Actor b)

@@ -1201,6 +1201,12 @@ namespace ApoGirl.Presentation.Screens
                         lines.Add(Loc.F("result.paper", Loc.Item(paper), Loc.T("prof." + study.Proficiency), _session.Definitions.Balance.PaperClassCount));
                     }
                 }
+
+                // 출석부의 이름 (RollNameRules): 대화창 없이 한 줄
+                if (outcome.RollNameFound)
+                {
+                    lines.Add(Loc.T("result.roll_name"));
+                }
             }
 
             var deltas = UiText.DeltaLines(outcome.Delta);

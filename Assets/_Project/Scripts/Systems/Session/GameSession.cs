@@ -782,6 +782,15 @@ namespace ApoGirl.Systems.Session
             }
         }
 
+        /// <summary>허브 잡담의 두 사람 대화를 한 번 보였다: 다시 나오지 않게 깃발만 남긴다 (수치 변화 없음).</summary>
+        public void MarkHubPairTalk(string flag)
+        {
+            if (State != null && !string.IsNullOrEmpty(flag))
+            {
+                State.Flags.Add(flag);
+            }
+        }
+
         /// <summary>PC통신에 접속했다 (1년의 기록, 한 주에 한 번만 센다).</summary>
         public void BbsConnected()
         {

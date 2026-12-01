@@ -489,6 +489,17 @@ namespace ApoGirl.Core.Definitions
         public float RaidCoverHpScale = 0f;
         public int RaidCoverInjuryWeeks = 2;
 
+        // ── 출석부의 이름 (기획 PROPOSAL_NARRATIVE_FILL 7절, 2026-12-01) ──
+
+        /// <summary>1막 출석부 장면에서 이름을 함께 읽은 판(선택 기록 "이벤트ID:선택지ID")만. 비우면 누구나.</summary>
+        public string RollNameNeedChoice = "EVT_A1_ATTENDANCE:READ_TOGETHER";
+
+        /// <summary>이 주부터(2막), 이 지역에서 무사히 돌아오면 한 번 이름표가 나온다 (결과 카드 한 줄).</summary>
+        public int RollNameWeekMin = 14;
+        public List<string> RollNameLocations = new List<string> { "LOC_STORE", "LOC_RESIDENTIAL", "LOC_SUBWAY" };
+        public string RollNameFlag = "ROLL_17";
+        public int RollNameHumanity = 1;
+
         // ── 프롤로그의 메아리 (기획 PROPOSAL_PROLOGUE_ECHOES, 2026-11-23) ──
 
         /// <summary>성격 F: 이 특성이 있으면 동료 스트레스가 오를 때 그 동료 호감(0~100)에 비례해 덜 오른다. 호감 100이면 −Max.</summary>

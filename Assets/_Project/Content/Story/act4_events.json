@@ -647,7 +647,20 @@
         "AddClues": [
           "TRUTH_SCHOOL_NOTICE"
         ]
-      }
+      },
+      "Choices": [
+        {
+          "Id": "TAKE",
+          "Effect": {
+            "SetFlags": [
+              "HOLD_CALENDAR"
+            ]
+          }
+        },
+        {
+          "Id": "LEAVE"
+        }
+      ]
     },
     {
       "Id": "EVT_A4_TRUTH_LINK",

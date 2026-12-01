@@ -35,6 +35,9 @@ namespace ApoGirl.Core.Simulation
         /// <summary>이 탐험에서 들고 와 읽은 논문 (아이템 ID, 창고에는 넣지 않았다, PaperRules).</summary>
         public List<string> PapersRead = new List<string>();
 
+        /// <summary>이 귀환에서 가방 밑바닥의 이름표가 나왔다 (출석부의 이름, RollNameRules — 결과 카드 한 줄).</summary>
+        public bool RollNameFound;
+
         /// <summary>이 탐험에 실제로 낸 정보의 수와, 그 덕에 더 챙긴 자원 (IntelRules).</summary>
         public int IntelSpent;
         public Dictionary<ResourceType, int> IntelBonus = new Dictionary<ResourceType, int>();
@@ -835,6 +838,9 @@ namespace ApoGirl.Core.Simulation
             }
 
             BondDecayRules.OnExpedition(_state, result, Balance, delta); // 기획 C.5: 선배는 빈손 귀환이 이어지면 실망
+
+            // 출석부의 이름: 2막 이후 정한 지역에서 돌아온 한 번, 가방 밑바닥에서 17번의 이름표
+            outcome.RollNameFound = RollNameRules.OnExpedition(_state, Balance, action.LocationId, result, delta);
 
             var newFlags = new List<string>();
             foreach (var flag in result.Flags)
