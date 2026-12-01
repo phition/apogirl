@@ -1,0 +1,13 @@
+{
+  "Events": [
+    { "Id": "EVT_PAIR_BY_HR", "Kind": "Night", "Priority": 24,
+      "Condition": { "Phase": "Night", "FlagsNone": [ "PAIR_BY_HR" ],
+        "NpcStatuses": [ { "NpcId": "NPC_BYSTANDER", "Status": "Joined" }, { "NpcId": "NPC_RINGLEADER", "Status": "Joined" } ],
+        "Checks": [ { "Kind": "NpcAffinity", "Key": "NPC_RINGLEADER", "Op": "GreaterOrEqual", "Value": 35 } ] },
+      "OnShow": { "SetFlags": [ "PAIR_BY_HR" ] },
+      "Choices": [
+        { "Id": "ENTER", "Effect": { "SetFlags": [ "PAIR_BY_HR_ENTERED" ] } },
+        { "Id": "LEAVE" }
+      ] }
+  ]
+}

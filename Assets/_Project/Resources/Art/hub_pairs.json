@@ -5,12 +5,6 @@
   "Gap": 0.4,
   "Pairs": [
     {
-      "Id": "BY_HR",
-      "A": "NPC_BYSTANDER",
-      "B": "NPC_RINGLEADER",
-      "Speakers": [ "A", "B", "A" ]
-    },
-    {
       "Id": "DH_SENIOR",
       "A": "NPC_DOHYEON",
       "B": "NPC_SURVIVOR_A",
