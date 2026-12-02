@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace ApoGirl.Tests.EditMode
 {
     /// <summary>
-    /// 양심의 무게 (사용자 결정 2026-11-27): 한 탐험에 좀비 5마리 이상 쓰러뜨리면 +1, 사람이 살던 방을 뒤지면 +1,
+    /// 양심의 무게 (사용자 결정 2026-11-27): 한 탐험에 좀비 3마리 이상(ConscienceFelledThreshold) 쓰러뜨리면 +1, 사람이 살던 방을 뒤지면 +1,
     /// 처음 오르면 고해 장면 깃발과 원인 깃발, 덜어 내기는 깃발을 켜지 않음, 헤드리스 기록은 같은 시드면 같다.
     /// </summary>
     public sealed class ConscienceTests

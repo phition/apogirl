@@ -177,7 +177,7 @@ M6·M7과 함께 기획 확장(동료·CD·깊은 곳·고양이·동아리·방
 | 대화창 | 초상을 대화창 왼쪽 투명 액자에 넣었다 | — |
 | PC 전용 정리 (2026-11-23) | 안드로이드 빌드 메뉴·가상 패드·패드 문구·메타의 안드로이드 블록 제거 | — |
 | 프롤로그의 메아리 (2026-11-23) | 마음 상태 3갈래 이벤트 흐름·약속 "다음에"·성격 E(탐험 스트레스)·F(호감 비례 동료 스트레스 완화)·성적·좋아하는 과목(스트레스 −1·상승 +1)·동아리 대사·희망(의지·이탈 막기·말풍선·후일담) | [PROPOSAL_PROLOGUE_ECHOES](PROPOSAL_PROLOGUE_ECHOES.md) |
-| 양심의 무게 (2026-11-27, 사용자 결정) | 한 탐험에 좀비 5마리 이상 쓰러뜨림 +1 · 사람이 살던 방(빌라 집·지하철 대피소) 상자 +1 · 사람을 외면한 선택 5개 +1, 선생님과의 대화·사연 읽기 −1. 처음 무거워진 밤 윤 선생님께 고해 `EVT_CONSCIENCE_CONFESS`(−1). 규칙 `ConscienceRules`, 기록 `ExplorationStats.ZombiesFelled`·`HeavyFelledRuns`·`OwnedRoomRuns`, 헤드리스 무작위 양심(`ConscienceMax`) 폐지 → `OwnedRoomChance` | [PROPOSAL_ENDINGS_EXPANSION](PROPOSAL_ENDINGS_EXPANSION.md) 0.1 |
+| 양심의 무게 (2026-11-27, 사용자 결정) | 한 탐험에 좀비 3마리 이상(2026-12-02에 5 → 3) 쓰러뜨림 +1 · 사람이 살던 방(빌라 집·지하철 대피소) 상자 +1 · 사람을 외면한 선택 5개 +1, 선생님과의 대화·사연 읽기 −1. 처음 무거워진 밤 윤 선생님께 고해 `EVT_CONSCIENCE_CONFESS`(−1). 규칙 `ConscienceRules`, 기록 `ExplorationStats.ZombiesFelled`·`HeavyFelledRuns`·`OwnedRoomRuns`, 헤드리스 무작위 양심(`ConscienceMax`) 폐지 → `OwnedRoomChance` | [PROPOSAL_ENDINGS_EXPANSION](PROPOSAL_ENDINGS_EXPANSION.md) 0.1 |
 | 논문·빌라 102호 (2026-11-26) | 낮 탐험이 황혼까지 가면 밤에만 열리던 방이 열림(102호 녹색 문), 102호에 박 선생님, 102호 논문(의학 수업 2번), 박 선생님 장면 뒤 지역 논문 9종(과목 수업 2번, 낮은 확률) | — |
 
 ---
@@ -191,7 +191,7 @@ M6·M7과 함께 기획 확장(동료·CD·깊은 곳·고양이·동아리·방
 0. **양심의 무게 화면 확인** (2026-11-27 클라우드 세션 구현 — 가져오기·컴파일·EditMode 전체는 2026-11-28에 배치 모드로 통과. 아래 가운데 **화면 줄만 남았다**)
    - 메뉴 `ApoGirl/Content/Import Events`(새 `conscience_events.json`·`Conscience.yarn`, 지역 모델 `OwnedRoomChance`, 선택지·행동 효과) → `ApoGirl/Content/Sync Dialogue Table` → `ApoGirl/Balance/Sync Balance Asset`.
    - 컴파일 확인 후 EditMode 전체(새 `ConscienceTests` 8개 포함). 새 파일 메타 4개는 손으로 만들었다(GUID 새로).
-   - 화면: 교실동 밤 탐험에서 좀비 5마리를 쓰러뜨리고 돌아와 결과 카드 "양심의 무게 +1" → 그날 밤 고해 장면 → 생활기록부 칸이 0으로. 빌라 집 상자 뒤지기도 한 번.
+   - 화면: 교실동 밤 탐험에서 좀비 3마리를 쓰러뜨리고 돌아와 결과 카드 "양심의 무게 +1" → 그날 밤 고해 장면 → 생활기록부 칸이 0으로. 빌라 집 상자 뒤지기도 한 번.
    - 헤드리스 낮 탐험의 옛 무작위 양심 굴림을 없애 난수 순서가 바뀌었다(새 굴림은 따로 뽑은 난수). 다음 봇 돌리기 숫자는 이전과 다를 수 있다.
 
 1. **안드로이드 모듈 지우고 메타 되돌리기**
@@ -568,3 +568,4 @@ M6·M7과 함께 기획 확장(동료·CD·깊은 곳·고양이·동아리·방
 - 2026-12-02 · **스토어 페이지 소개글** (itch.io 등에 테스트 빌드를 올릴 준비): [STORE_PAGE.md](STORE_PAGE.md) — 한 줄 소개·본문(도입·어떤 게임인가·특징 7·테스트 빌드 안내, 의견 받는 곳은 `[링크]` 빈칸)·조작법(허브·탐험, 디버그 키 뺌 — `ExplorationInput` 기준)·콘텐츠 주의(13장)·태그 후보 12·스크린샷 캡션 5. 게임에 이미 있는 것만, 스포일러(재감염·재회·구조 방식·엔딩 내용) 없이. 코드는 고치지 않음.
 - 2026-12-02 · 번역 기획서 [LOCALIZATION_PLAN.md](LOCALIZATION_PLAN.md) 고침(사용자 요청, 작업은 여전히 보류): 분량 다시 셈(화면 문자열 2,000 → 2,880키, 대사 3,850 → 4,360줄, 새로 위키 42쪽·모의고사 50문항·PC통신 — 도구 `code_temp/apogirl/tools/loc_survey.py`), 영어 먼저 판(L6 B, 단계 P1~P6 + 세션 어림), 새 결정 L10 위키·L11 모의고사·L12 온라인 게시판, 개발용 키 120개 제외, 용어집에 새벽시·이제누리·양심의 무게·정보·탐험 실력 등과 화면 글 금지어 · 이 커밋
 - 2026-12-02 · **옥상 텃밭·비닐하우스·스프링클러 그림을 낡게** (사용자 요청 — 폐교 옥상 텃밭치고 너무 깨끗함, 다른 단면도 소품의 녹·때·빛바램에 맞춤): 나무 화분대는 바래고 군데군데 잿빛·물 흘러내린 자국·못 아래 녹물·누렇게 절어 벗겨진 책상 상판·파란 칠 벗겨진 덧댄 판자·이 빠진 테두리, 블록은 그늘·금·이끼, 흙은 마른 자리·돌·흘러넘친 흙, 잎끝이 누렇거나 갈색, 깡통·모종삽 녹, 이름표 때, 비닐은 누렇게 바래고 물때 줄·아래 물이끼·테이프 땜질 더·찢어진 자리, PVC 골조는 누런 때·아치 하나는 녹슨 쇠파이프로 갈아 끼움·철사 묶음, 모래주머니·벽돌 때, 분무 파이프 녹·이음매 테이프, 펌프 녹물, 말통은 햇볕에 바래고 긁힘, 호스 바램·테이프. 크기·자리는 그대로(224×128, 코드·표 안 고침). 원본 `code_temp/apogirl/aseprite_craft/hub_roof_2x_weathered.aseprite`(깨끗한 판은 `hub_roof_2x.aseprite`), 낡게 만드는 스크립트 `aseprite_craft/weather.py`(레이어 PNG `layers/` → `layers_w/`), 비교 `Docs/anim_versions/craft_props/roof_2x_weathered.png` · 이 커밋
+- 2026-12-02 · **양심의 무게: 좀비 문턱 5 → 3** (사용자 요청): `BalanceConfig.ConscienceFelledThreshold` 3 — 한 탐험에 좀비를 3마리 이상 쓰러뜨리면 +1. 헤드리스 '들키지 않은 탐험'도 같은 문턱(3마리 이상이면 0)이고 헤드리스 낮 최댓값 `HeadlessFelledDayMax`가 3이라 이제 낮 탐험도 무게가 오를 수 있다. 위키 몸 상태 9절·`wiki.json`(sync_wiki)·CLAUDE.md·엔딩 기획서 숫자. 봇은 돌리지 않음(맞추기는 마지막에).

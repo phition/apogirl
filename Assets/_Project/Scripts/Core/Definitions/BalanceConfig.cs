@@ -129,10 +129,10 @@ namespace ApoGirl.Core.Definitions
         // ── 양심의 무게 ──
 
         /// <summary>
-        /// 한 탐험에서 좀비를 이만큼 이상 쓰러뜨리면 양심의 무게가 ConscienceFelledAmount 오른다 (사용자 결정 2026-11-27).
+        /// 한 탐험에서 좀비를 이만큼 이상 쓰러뜨리면 양심의 무게가 ConscienceFelledAmount 오른다 (사용자 결정 2026-11-27, 5 → 3은 2026-12-02).
         /// 좀비를 치는 것은 몸을 지키는 일이지만, 그 정당성은 스스로 붙이는 것이라 무게가 남는다. 0이면 끈다.
         /// </summary>
-        public int ConscienceFelledThreshold = 5;
+        public int ConscienceFelledThreshold = 3;
         public int ConscienceFelledAmount = 1;
 
         /// <summary>사람이 살던 방(ConscienceOwnedRooms)의 상자를 뒤진 탐험마다 오르는 양 (탐험 한 번에 한 번).</summary>

@@ -26,10 +26,10 @@
 
 | 항목 | 내용 |
 |---|---|
-| 무거워짐 | 한 탐험에서 좀비를 5마리 이상 쓰러뜨림 +1 (`ConscienceFelledThreshold`·`Amount`) · 사람이 살던 방(빌라의 집·지하철 대피소)의 상자를 뒤짐 +1 (탐험 한 번에 한 번) · 도움을 청한 사람에게서 돌아선 선택 5개(도현 문 앞 거절·선배를 못 본 척·유랑자 거절·다친 준을 쫓아냄·털리는 마트를 두고 봄) +1 |
+| 무거워짐 | 한 탐험에서 좀비를 3마리 이상 쓰러뜨림 +1 (2026-12-02에 5 → 3) (`ConscienceFelledThreshold`·`Amount`) · 사람이 살던 방(빌라의 집·지하철 대피소)의 상자를 뒤짐 +1 (탐험 한 번에 한 번) · 도움을 청한 사람에게서 돌아선 선택 5개(도현 문 앞 거절·선배를 못 본 척·유랑자 거절·다친 준을 쫓아냄·털리는 마트를 두고 봄) +1 |
 | 덜어짐 | 선생님과의 대화 성공 −1 · 방송 사연 읽기 성공 −1 · 고해 장면 −1 (한 번) |
 | 처음 무거워진 밤 | `EVT_CONSCIENCE_CONFESS`: 윤 선생님께 털어놓는다(원인별 대사, 선택 "무서워요"/"살려고 그랬어요"). 무게 −1, 고해 깃발 `CONSCIENCE_CONFESSED`·`CONFESS_AFRAID`/`CONFESS_REASON` |
-| 기록 | `ExplorationStats.ZombiesFelled`(쓰러뜨린 수 합계, 생존자 제외)·`HeavyFelledRuns`(5마리 이상 쓰러뜨린 탐험)·`OwnedRoomRuns`(사람이 살던 방을 뒤진 탐험) |
+| 기록 | `ExplorationStats.ZombiesFelled`(쓰러뜨린 수 합계, 생존자 제외)·`HeavyFelledRuns`(문턱 이상 — 지금 3마리 쓰러뜨린 탐험)·`OwnedRoomRuns`(사람이 살던 방을 뒤진 탐험) |
 | 효과 | 그대로: 1점당 스트레스 +5% (10이면 +50%) |
 | 헤드리스 | 쓰러뜨린 수 낮 0~3·밤 0~7(맨손 ×0.3), 사람이 살던 방 확률 빌라 낮 0.5·지하철 0.1 (`OwnedRoomChance`). 예전의 "낮 탐험 무작위 양심"은 없앴다 — 봇과 사람의 차이를 없앰 |
 
@@ -879,7 +879,7 @@
 | `InjuryCount` 부상당한 횟수 | `InjuryRules`가 `INJURED`를 새로 붙일 때 | 같음 |
 | `TradeCount` 세력 거래 | `FactionRules.Trade` 성사마다 | 봇이 거래하면 같음 |
 | `BbsSessions` PC통신 접속 | `BbsView.Open` → `GameSession.BbsConnected` — **한 주에 한 번만** 센다(`BbsLastWeek`) | 봇은 접속하지 않는다 |
-| `QuietRuns` 들키지 않은 탐험 | 실시간: 좀비(생존자 제외)가 한 번도 추격 상태가 아니었고(`ExpeditionDirector._everChased`) 무사히 돌아옴 → `ExpeditionResult.Undetected` | 무사히 돌아온 탐험에서 확률 = 낮 0.35·밤 0.2 + 민첩 × 0.004 (상한 0.8), 한 탐험 5마리 이상 쓰러뜨렸으면 0 (`HeadlessQuiet*`) |
+| `QuietRuns` 들키지 않은 탐험 | 실시간: 좀비(생존자 제외)가 한 번도 추격 상태가 아니었고(`ExpeditionDirector._everChased`) 무사히 돌아옴 → `ExpeditionResult.Undetected` | 무사히 돌아온 탐험에서 확률 = 낮 0.35·밤 0.2 + 민첩 × 0.004 (상한 0.8), 한 탐험 문턱(3마리) 이상 쓰러뜨렸으면 0 (`HeadlessQuiet*`) |
 | `DeepVisited` 깊은 층에 들어간 지역 | 실시간: 깊은 층에 머문 시간이 있으면 `ExpeditionResult.EnteredDeep` | 헤드리스 깊은 곳 굴림이 성공하면 |
 
 - "1년의 기록" 화면에 들키지 않은 탐험·깊은 곳 지역·세력 거래가 한 줄씩 나온다(있었던 것만).
