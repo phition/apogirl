@@ -1511,6 +1511,13 @@ namespace ApoGirl.Presentation.Screens
                 lines.Add(about);
             }
 
+            // 제작: 만든 것이 무슨 일을 하는지 (착수 칸·"제작 중" 칸 모두)
+            var effect = CraftUi.EffectLine(CraftUi.RecipeAt(_session, slot), _session);
+            if (!string.IsNullOrEmpty(effect))
+            {
+                lines.Add(effect);
+            }
+
             var reason = _session.IsTeacherSlot(slot) ? _session.TeacherReason(slot) : null;
             if (reason != null)
             {
