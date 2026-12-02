@@ -1365,6 +1365,7 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .base-bar .unity-progress-bar__background { background-color: #141d1a; border-color: var(--line); }
 .base-bar-defense .unity-progress-bar__progress { background-color: #6f8f68; }
 .base-bar-threat .unity-progress-bar__progress { background-color: #8f5a54; }
+.base-bar-rumor .unity-progress-bar__progress { background-color: #7d6a8c; }
 .base-power-row { flex-direction: row; align-items: center; margin: 3px 0; }
 .base-power-cells { flex-direction: row; margin-right: 8px; }
 .base-power-cell { width: 18px; height: 14px; margin-right: 3px; border-width: 1px; border-color: var(--line); border-radius: 2px; }

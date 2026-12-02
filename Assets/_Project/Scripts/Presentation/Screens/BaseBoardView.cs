@@ -534,6 +534,11 @@ namespace ApoGirl.Presentation.Screens
 
             Bar(body, Loc.F("base.defense", state.Base.Defense, raid.DefenseMax), state.Base.Defense, raid.DefenseMax, "defense");
             Bar(body, Loc.F("base.threat", state.Base.Threat), state.Base.Threat, balance.ThreatMax, "threat");
+            // 소문 (낮 탐험 노출도): 낮 침입·탐험 중 적대적 생존자를 부른다 — 0이면 줄을 쓰지 않는다
+            if (state.Exploration.DayExposure > 0)
+            {
+                Bar(body, Loc.F("base.rumor", state.Exploration.DayExposure, balance.MaxExposure), state.Exploration.DayExposure, balance.MaxExposure, "rumor");
+            }
             if (!raid.NotYet)
             {
                 // 습격이 얼마나 자주 오는가 (머리의 "밤 습격 ○○"의 까닭)

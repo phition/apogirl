@@ -10267,6 +10267,10 @@ MonoBehaviour:
     m_Key: plan.slot_chance
     m_Metadata:
       m_Items: []
+  - m_Id: 4890837640298496
+    m_Key: base.rumor
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
