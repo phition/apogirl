@@ -166,7 +166,7 @@ namespace ApoGirl.Presentation.Screens
         }
 
         /// <summary>설비 깃발이 하는 일. 문구 craft.effect.{깃발}, 수치는 BalanceConfig. 모르는 깃발이면 문구만 (없으면 null).</summary>
-        private static string FlagEffect(string flag, BalanceConfig b)
+        internal static string FlagEffect(string flag, BalanceConfig b)
         {
             var key = "craft.effect." + flag;
             switch (flag)

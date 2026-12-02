@@ -33,7 +33,6 @@ namespace ApoGirl.Presentation.Screens
         private readonly Button _tab;
         private readonly ScrollView _list;
         private string _shownKey;
-        private bool _expanded;
 
         public StorageView(VisualElement root, GameSession session)
         {
@@ -48,8 +47,9 @@ namespace ApoGirl.Presentation.Screens
             {
                 _tab.clicked += () =>
                 {
-                    _expanded = !_expanded;
+                    Expanded = !Expanded;
                     Sync();
+                    Toggled?.Invoke();
                     Refresh();
                 };
             }
@@ -57,13 +57,29 @@ namespace ApoGirl.Presentation.Screens
             Sync();
         }
 
+        public bool Expanded { get; private set; }
+
+        /// <summary>펼치거나 접었다 (전력 덧판과 한 번에 하나만 펼치는 데 쓴다).</summary>
+        public System.Action Toggled { get; set; }
+
+        public void Collapse()
+        {
+            if (!Expanded)
+            {
+                return;
+            }
+
+            Expanded = false;
+            Sync();
+        }
+
         private void Sync()
         {
-            _sheet?.EnableInClassList("hidden", !_expanded);
-            _addon?.EnableInClassList("expanded", _expanded);
+            _sheet?.EnableInClassList("hidden", !Expanded);
+            _addon?.EnableInClassList("expanded", Expanded);
             if (_tab != null)
             {
-                _tab.text = Loc.T(_expanded ? "storage.close" : "storage.open");
+                _tab.text = Loc.T(Expanded ? "storage.close" : "storage.open");
                 _tab.tooltip = Loc.T("storage.hint");
             }
         }
@@ -72,7 +88,7 @@ namespace ApoGirl.Presentation.Screens
         {
             var state = _session.State;
             // 거점 서랍이 닫혔거나 덧판을 접어 두었으면 그리지 않는다 (펼칠 때 다시 부른다)
-            if (_list == null || state == null || !_expanded || (_drawer != null && _drawer.ClassListContains("closed")))
+            if (_list == null || state == null || !Expanded || (_drawer != null && _drawer.ClassListContains("closed")))
             {
                 return;
             }

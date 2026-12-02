@@ -1325,6 +1325,12 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 /* 펼치면 판이 거점 서랍에 틈 없이 붙고, 접기 탭은 판 왼쪽으로 (자식 순서: 판, 탭 → 거꾸로) */
 .base-storage.expanded { flex-direction: row-reverse; }
 .base-storage.expanded .base-storage-tab { color: var(--text-dim); }
+/* 전력 덧판 (PowerAddonView): 보관함 덧판과 같은 모양, 자리는 보관함 탭 바로 아래 (top은 코드가 맞춘다). 펼친 보관함 판이 덮는 동안은 숨는다 */
+.base-power { top: 300px; }
+.base-power.covered { display: none; }
+.power-row.off .storage-name { color: var(--text-dim); }
+.storage-note.power-effect { margin: -4px 0 4px 0; }
+.storage-note.warn { color: var(--warn); }
 #drawer-right .storage-title, #drawer-right .storage-head { -unity-font-definition: url("Fonts/HakgyoansimEdge.ttf"); }
 .storage-title { -unity-font-style: bold; font-size: 20px; color: var(--accent); margin-bottom: 4px; }
 .storage-list { flex-shrink: 1; }

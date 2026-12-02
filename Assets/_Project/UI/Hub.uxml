@@ -71,6 +71,14 @@
                 </ui:VisualElement>
                 <ui:Button name="base-storage-tab" class="base-storage-tab" />
             </ui:VisualElement>
+            <!-- 전력 덧판: 보관함 탭 바로 아래 (PowerAddonView, 2026-12-02). 보관함 덧판의 모양을 같이 쓴다 -->
+            <ui:VisualElement name="base-power" class="base-storage base-power hidden">
+                <ui:VisualElement name="base-power-sheet" class="base-storage-sheet hidden">
+                    <ui:Label name="power-title" class="storage-title" />
+                    <ui:ScrollView name="power-list" class="storage-list" />
+                </ui:VisualElement>
+                <ui:Button name="base-power-tab" class="base-storage-tab" />
+            </ui:VisualElement>
         </ui:VisualElement>
 
         <ui:VisualElement name="drawer-people" class="drawer drawer-right drawer-people closed">

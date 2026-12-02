@@ -10279,6 +10279,62 @@ MonoBehaviour:
     m_Key: lab.diff.RestockFraction
     m_Metadata:
       m_Items: []
+  - m_Id: 4910769245536256
+    m_Key: power.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450816
+    m_Key: power.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450817
+    m_Key: power.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450818
+    m_Key: power.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645120
+    m_Key: power.head.generator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645121
+    m_Key: power.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645122
+    m_Key: power.broken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645123
+    m_Key: power.head.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645124
+    m_Key: power.head.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645125
+    m_Key: power.head.stopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645126
+    m_Key: power.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645127
+    m_Key: power.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645128
+    m_Key: power.effect.spoil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645129
+    m_Key: power.order
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

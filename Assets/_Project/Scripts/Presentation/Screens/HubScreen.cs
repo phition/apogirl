@@ -66,6 +66,7 @@ namespace ApoGirl.Presentation.Screens
         private CraftTreeView _craftTree;
         private RecordDiaryView _diary;
         private StorageView _storage;
+        private PowerAddonView _power;
         private EventDialoguePlayer _dialoguePlayer;
         private VisualElement _teacherAvatar;
         private HubLayers _layers;
@@ -113,6 +114,17 @@ namespace ApoGirl.Presentation.Screens
             _factionAddon = new FactionAddonView(_root, _session) { FactionClicked = ShowFactionCard };   // 세력: 인물 서랍 왼쪽 덧판
             _diary = new RecordDiaryView(_root, _session);
             _storage = new StorageView(_root, _session);
+            _power = new PowerAddonView(_root, _session);   // 전력 덧판: 보관함 탭 아래, 한 번에 하나만 펼친다
+            _storage.Toggled = () =>
+            {
+                if (_storage.Expanded) _power.Collapse();
+                _power.SetCovered(_storage.Expanded);
+            };
+            _power.Toggled = () =>
+            {
+                if (_power.Expanded) _storage.Collapse();
+                _power.SetCovered(false);
+            };
             _palette = new PaletteView(_root, _session);
             _craftTree = new CraftTreeView(_root, _session) { Picked = id => _palette.Select(id) };
             _palette.OpenTree = _craftTree.Show;
@@ -138,7 +150,7 @@ namespace ApoGirl.Presentation.Screens
             _planner.GhostChanged = ids => _flow.SetGhost(ids);
             _planner.Pins = () => TeacherPins.Parse(_pins);
             _planner.TogglePin = TogglePin;
-            _layers = new HubLayers(_root) { CanPlan = () => _session.IsPlanning, Opened = () => _storage.Refresh() };
+            _layers = new HubLayers(_root) { CanPlan = () => _session.IsPlanning, Opened = () => { _storage.Refresh(); _power.Refresh(); } };
             _layers.BaseOpened = () =>
             {
                 _baseBoard.MarkSeen();
@@ -458,6 +470,7 @@ namespace ApoGirl.Presentation.Screens
             _layers.SetBaseAlert(_baseBoard.HasUnseenAlert);
             _diary.Refresh();
             _storage.Refresh();
+            _power.Refresh();
             _palette.Refresh();
             var warned = _planSide.Refresh();
             _planner.Refresh(warned);

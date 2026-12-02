@@ -10282,6 +10282,62 @@ MonoBehaviour:
     m_Localized: "\uB2E4\uC2DC \uCC38"
     m_Metadata:
       m_Items: []
+  - m_Id: 4910769245536256
+    m_Localized: "\uC804\uB825"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450816
+    m_Localized: "\u25C0 \uC804\uB825"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450817
+    m_Localized: "\u25B6 \uC811\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769308450818
+    m_Localized: "\uBC1C\uC804 \uC6A9\uB7C9\uACFC \uC804\uB825\uC744 \uC4F0\uACE0 \uC788\uB294 \uAE30\uAE30\uB97C \uBCF8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645120
+    m_Localized: "\uBC1C\uC804\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645121
+    m_Localized: "\uC6A9\uB7C9 {0} \xB7 \uC4F0\uB294 \uC911 {1} \xB7 \uC5EC\uC720 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645122
+    m_Localized: "\uBC1C\uC804\uAE30\uAC00 \uACE0\uC7A5 \uB098 \uBAA8\uB4E0 \uAE30\uAE30\uAC00 \uBA48\uCDC4\uB2E4. \uC218\uB9AC\uD574\uC57C \uB2E4\uC2DC \uB3C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645123
+    m_Localized: "\uCF1C\uC9C4 \uAE30\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645124
+    m_Localized: "\uC804\uB825\uC774 \uBAA8\uC790\uB77C \uAEBC\uC9C4 \uAE30\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645125
+    m_Localized: "\uBA48\uCD98 \uAE30\uAE30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645126
+    m_Localized: "\uC544\uC9C1 \uC804\uB825\uC744 \uC4F0\uB294 \uAE30\uAE30\uAC00 \uC5C6\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645127
+    m_Localized: "\uC804\uB825 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645128
+    m_Localized: "\uC2DD\uB7C9\uC774 \uC0C1\uD558\uAE30 \uC2DC\uC791\uD558\uB294 \uBB38\uD131 +{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4910769312645129
+    m_Localized: "\uC6A9\uB7C9\uC774 \uBAA8\uC790\uB77C\uBA74 \uC704\uC5D0 \uC801\uD78C \uAE30\uAE30\uBD80\uD130 \uCC28\uB840\uB85C \uCF1C\uC9C4\uB2E4."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
