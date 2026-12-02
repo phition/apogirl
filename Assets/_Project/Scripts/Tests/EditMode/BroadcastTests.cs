@@ -57,8 +57,9 @@ namespace ApoGirl.Tests.EditMode
             Assert.IsTrue(PlanEditing.IsUnlocked(state, db, song));
 
             state.Base.Resources[ResourceType.Power] = 2;
-            state.Flags.Add("SEARCHED_HOMEEC");   // 냉장고가 1을 쓰면 여유 1
-            Assert.IsFalse(PlanEditing.IsUnlocked(state, db, info), "여유 전력 2가 있어야 방송");
+            state.Flags.Add("SEARCHED_HOMEEC");   // 냉장고 1이 먼저 켜지면 방송 콘솔(2)이 들어갈 자리가 없다
+            Assert.IsFalse(PowerRules.IsPowered(state, db.Balance, "CONSOLE"));
+            Assert.IsFalse(PlanEditing.IsUnlocked(state, db, info), "방송 콘솔이 켜져 있어야 방송");
         }
 
         [Test]

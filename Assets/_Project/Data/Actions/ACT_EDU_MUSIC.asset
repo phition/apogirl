@@ -169,6 +169,7 @@ MonoBehaviour:
     ClubActivity: 
     BroadcastProgram: 
     MinFreePower: 0
+    RequiresAppliance: 
     UpgradesPower: 0
     WeeklyLimitGroup: 
     Craft:

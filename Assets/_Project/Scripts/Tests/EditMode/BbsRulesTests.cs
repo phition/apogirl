@@ -17,16 +17,19 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
-        public void HasPower_NeedsFreePowerForTheComputer()
+        public void HasPower_NeedsTheComputerApplianceOn()
         {
             var balance = new ApoGirl.Core.Definitions.BalanceConfig();
             var state = new GameState();
+            state.Flags.Add(BbsRules.KnownFlag);   // 모뎀 이벤트 뒤에 컴퓨터가 전기 기기가 된다
             Assert.IsFalse(BbsRules.HasPower(state, balance), "발전기가 없으면 컴퓨터가 안 켜진다");
             state.Base.PowerRestored = true;
-            state.Base.SetResource(ResourceType.Power, balance.BbsMinFreePower);
-            Assert.IsTrue(BbsRules.HasPower(state, balance), "여유 전력이 필요한 만큼 있으면 켜진다");
-            state.Base.SetResource(ResourceType.Power, balance.BbsMinFreePower - 1);
-            Assert.IsFalse(BbsRules.HasPower(state, balance));
+            state.Base.SetResource(ResourceType.Power, 2);
+            Assert.IsTrue(BbsRules.HasPower(state, balance), "컴퓨터(전력 2)가 들어갈 자리가 있으면 켜진다");
+            state.Flags.Add("SEARCHED_HOMEEC");   // 냉장고 1이 먼저 켜지면 컴퓨터 자리가 없다
+            Assert.IsFalse(BbsRules.HasPower(state, balance), "앞 차례 기기에 밀려 꺼진다");
+            state.Base.SetResource(ResourceType.Power, 3);
+            Assert.IsTrue(BbsRules.HasPower(state, balance));
         }
 
         [Test]

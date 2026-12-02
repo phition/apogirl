@@ -577,7 +577,7 @@ namespace ApoGirl.Presentation.Screens
             // 전화선은 전력 없이도 살아 있지만, 컴퓨터를 켜려면 여유 전력이 있어야 한다
             if (!Core.Rules.BbsRules.HasPower(_session.State, _session.Definitions.Balance))
             {
-                ShowToast(Loc.F("bbs.no_power", _session.Definitions.Balance.BbsMinFreePower));
+                ShowToast(Loc.F("bbs.no_power", _session.Definitions.Balance.Appliances?.FirstOrDefault(a => a.Id == _session.Definitions.Balance.BbsAppliance)?.Power ?? 0));
                 return;
             }
 

@@ -149,6 +149,9 @@ namespace ApoGirl.Core.Definitions
         /// <summary>쓰려면 여유 전력(용량 − 켜진 기기)이 이만큼 있어야 한다 (PowerRules.Free). 전력을 쓰지는 않는다.</summary>
         public int MinFreePower;
 
+        /// <summary>쓰려면 이 전기 기기가 켜져 있어야 한다 (BalanceConfig.Appliances의 ID, PowerRules.IsPowered — 방송은 CONSOLE).</summary>
+        public string RequiresAppliance = "";
+
         /// <summary>배터리를 써서 발전 용량을 올리는 행동 (PowerRules.Upgrade, 비용은 공학 숙련에 따라).</summary>
         public bool UpgradesPower;
 

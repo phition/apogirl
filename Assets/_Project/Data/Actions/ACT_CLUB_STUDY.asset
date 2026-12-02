@@ -170,6 +170,7 @@ MonoBehaviour:
     ClubActivity: STUDY
     BroadcastProgram: 
     MinFreePower: 0
+    RequiresAppliance: 
     UpgradesPower: 0
     WeeklyLimitGroup: 
     Craft:

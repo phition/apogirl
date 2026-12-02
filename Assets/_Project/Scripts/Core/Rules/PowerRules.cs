@@ -106,7 +106,7 @@ namespace ApoGirl.Core.Rules
             state.Base.PowerRestored && !state.Flags.Contains(FlagBroken) && Capacity(state) < balance.PowerMaxCapacity
             && state.Base.GetResource(ResourceType.Battery) >= UpgradeCost(state, balance);
 
-        /// <summary>행동에 필요한 전력 조건 (계획·실행 모두): 여유 전력, 용량 올리기라면 배터리.</summary>
+        /// <summary>행동에 필요한 전력 조건 (계획·실행 모두): 여유 전력, 켜져 있어야 하는 기기, 용량 올리기라면 배터리.</summary>
         public static bool Allows(GameState state, BalanceConfig balance, ActionDef action)
         {
             if (action == null)
@@ -115,6 +115,11 @@ namespace ApoGirl.Core.Rules
             }
 
             if (action.MinFreePower > 0 && Free(state, balance) < action.MinFreePower)
+            {
+                return false;
+            }
+
+            if (!string.IsNullOrEmpty(action.RequiresAppliance) && !IsPowered(state, balance, action.RequiresAppliance))
             {
                 return false;
             }

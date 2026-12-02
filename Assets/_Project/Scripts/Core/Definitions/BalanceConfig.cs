@@ -816,16 +816,21 @@ namespace ApoGirl.Core.Definitions
         /// <summary>발전 용량 상한.</summary>
         public int PowerMaxCapacity = 6;
 
-        /// <summary>전기 기기. 용량이 모자라면 이 순서대로 켜진다. 전자 편의기기는 여기에 더한다.</summary>
+        /// <summary>
+        /// 전기 기기 (늘 켜 두는 것). 용량이 모자라면 이 순서대로 켜지고, 자리가 없는 기기는 꺼진다. 전자 편의기기는 여기에 더한다.
+        /// 방송 콘솔·컴퓨터는 켜져 있어야 방송(ActionDef.RequiresAppliance)·PC통신(BbsAppliance)을 쓸 수 있다 (사용자 결정 2026-12-02 — 예전에는 여유 전력 2).
+        /// </summary>
         public ApplianceDef[] Appliances =
         {
             new ApplianceDef { Id = "FRIDGE", Power = 1, Flag = "SEARCHED_HOMEEC", FoodSpoilageBonus = 30 },
-            new ApplianceDef { Id = "PURIFIER", Power = 1, Flag = "AUTO_PURIFIER" },   // 자동 정수기 (제작 P5): 냉장고 다음 차례
-            new ApplianceDef { Id = "SPRINKLER", Power = 2, Flag = "SPRINKLER" },      // 스프링클러 (식량 줄 3단계): 자동 정수기 다음 차례
+            new ApplianceDef { Id = "PURIFIER", Power = 1, Flag = "AUTO_PURIFIER" },   // 자동 정수기 (제작 P5)
+            new ApplianceDef { Id = "CONSOLE", Power = 2, Flag = "DJ_CONTACT" },       // 방송 콘솔: DJ와 이어진 뒤부터
+            new ApplianceDef { Id = "COMPUTER", Power = 2, Flag = "BBS_KNOWN" },       // 컴퓨터실 컴퓨터: 모뎀 이벤트 뒤부터
+            new ApplianceDef { Id = "SPRINKLER", Power = 2, Flag = "SPRINKLER" },      // 스프링클러 (식량 줄 3단계)
         };
 
-        /// <summary>PC통신: 컴퓨터실 컴퓨터를 켜는 데 필요한 여유 전력 (전화선·모뎀은 전력 없이도 돌지만 컴퓨터는 아니다).</summary>
-        public int BbsMinFreePower = 2;
+        /// <summary>PC통신: 이 기기(컴퓨터실 컴퓨터)가 켜져 있어야 접속한다 (전화선·모뎀은 전력 없이도 돌지만 컴퓨터는 아니다).</summary>
+        public string BbsAppliance = "COMPUTER";
 
         // ── 방송반 송출 (확장 5) ──
 

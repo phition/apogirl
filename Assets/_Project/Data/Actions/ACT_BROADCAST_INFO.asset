@@ -170,7 +170,8 @@ MonoBehaviour:
     AwayFromBase: 0
     ClubActivity: 
     BroadcastProgram: INFO
-    MinFreePower: 2
+    MinFreePower: 0
+    RequiresAppliance: CONSOLE
     UpgradesPower: 0
     WeeklyLimitGroup: 
     Craft:
