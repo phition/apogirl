@@ -25,7 +25,7 @@ MonoBehaviour:
       BaseRate: 0.6
       StatWeights:
       - Stat: 5
-        Weight: 0.004
+        Weight: 0.002
       UsesProficiency: 1
       Proficiency: 6
       ProficiencyWeight: 0.05

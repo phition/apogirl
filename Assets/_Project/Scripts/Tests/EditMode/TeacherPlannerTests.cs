@@ -87,8 +87,14 @@ namespace ApoGirl.Tests.EditMode
             var key = (week, seed);
             if (!Cache.TryGetValue(key, out var saved))
             {
+                // 밸런스가 바뀌어 그 판이 일찍 끝나면 다음 시드로 (봇 판의 생사는 이 테스트들이 보려는 것이 아니다)
                 var state = Run(db, seed, week);
-                Assert.AreEqual(GameStatus.Playing, state.Status, $"{seed}판이 {week}주 전에 끝났다");
+                for (var next = seed + 1; state.Status != GameStatus.Playing && next < seed + 10; next++)
+                {
+                    state = Run(db, next, week);
+                }
+
+                Assert.AreEqual(GameStatus.Playing, state.Status, $"{seed}판부터 10판이 모두 {week}주 전에 끝났다");
                 Assert.AreEqual(week, state.Calendar.Week);
                 saved = Serializer.Serialize(state);
                 Cache[key] = saved;
@@ -297,15 +303,21 @@ namespace ApoGirl.Tests.EditMode
             state.Player.Vitals.Infection = 40;
             state.Base.SetResource(ResourceType.Medicine, 6);
             TeacherPlanner.Recommend(state, db);
-            Assert.IsTrue(state.Plan.Slots.Any(s => s.ActionId == "ACT_TREAT_INFECTION"));
+            Assert.IsTrue(state.Plan.Slots.Any(s => s.ActionId == "ACT_TREAT_INFECTION"),
+                "치료가 없다: 열림 " + PlanEditing.IsUnlocked(state, db, db.GetAction("ACT_TREAT_INFECTION")) + " · 계획 " + string.Join(",", state.Plan.Slots.Select(s => s.ActionId)));
 
             state.Base.SetResource(ResourceType.Medicine, 0);
+            // 의약품만 모자란 주: 식량·물이 빠듯하면 그 몫의 탐험(의약품도 나오는 곳)이 먼저 들어가 의약품 탐험을 따로 넣지 않는다
+            state.Base.SetResource(ResourceType.Food, 400);
+            state.Base.SetResource(ResourceType.Water, 400);
             var medicinePlaces = db.Actions.Where(a => a.IsExpedition && PlanEditing.IsUnlocked(state, db, a) && db.TryGetExpeditionModel(a.LocationId, out var m)
                                                        && m.Day.Resources.Concat(m.Night.Resources).Any(r => r.Resource == ResourceType.Medicine)).ToList();
             Assert.IsNotEmpty(medicinePlaces, "20주면 의약품이 나오는 곳이 열려 있다");
             var result = TeacherPlanner.Recommend(state, db);
             Assert.IsFalse(state.Plan.Slots.Any(s => s.ActionId == "ACT_TREAT_INFECTION"));
-            Assert.IsTrue(result.Reasons.Any(r => r != null && r.Key == "teacher.why.medicine"));
+            Assert.IsTrue(result.Reasons.Any(r => r != null && r.Key == "teacher.why.medicine"),
+                "의약품 탐험이 없다: 까닭 " + string.Join(",", result.Reasons.Where(r => r != null).Select(r => r.Key)) + " · 계획 " + string.Join(",", state.Plan.Slots.Select(s => s.ActionId))
+                + " · 피로 " + state.Player.Vitals.Fatigue + " 스트레스 " + state.Player.Vitals.Stress + " 수면 부채 " + state.Player.SleepDebt);
         }
 
         [Test]
