@@ -326,7 +326,7 @@ namespace ApoGirl.Core.Simulation
             // 함께한 시간: 이 방에 서 있던 동료·가르친 선생님의 호감 (역할 재기획 4절)
             outcome.Together = TogetherRules.Apply(_state, _db, action, delta);
             outcome.Club = ClubRules.Apply(_state, _db, action, delta);   // 확장 7: 장면보다 먼저 (같이 한 사람 깃발)
-            outcome.Broadcast = BroadcastRules.Apply(_state, _db, action, outcome.Result, _random);   // 확장 5: 습격 판정보다 먼저
+            outcome.Broadcast = BroadcastRules.Apply(_state, _db, action, outcome.Result, _random);   // 확장 5: 이번 주 남은 낮 침입 판정보다 먼저
             return FinishSlot(action, violation, outcome);
         }
 

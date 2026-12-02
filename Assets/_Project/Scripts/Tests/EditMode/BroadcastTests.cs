@@ -62,23 +62,27 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
-        public void Apply_RollsReply_AndRaisesRaidRiskUntilTruceOrNextWeek()
+        public void Apply_RollsReply_AndRaisesIntrusionRiskUntilTruceOrNextWeek()
         {
             var db = ContentDb();
             var balance = db.Balance;
             var state = NewState(db);
             var info = db.GetAction("ACT_BROADCAST_INFO");
-            Assert.AreEqual(1f, BroadcastRules.RaidMultiplier(state, db, balance), "방송 전");
+            Assert.AreEqual(1f, BroadcastRules.IntrusionMultiplier(state, db, balance), "방송 전");
+            state.Calendar.Week = 20;
+            state.Base.Threat = 60;
+            var raidBefore = RaidRules.Chance(state, balance, db);
 
             var outcome = BroadcastRules.Apply(state, db, info, CheckResult.Success, new FixedRandom(balance.BroadcastReplyChance - 0.01));
             Assert.AreEqual("INFO", outcome.Program);
             Assert.IsTrue(outcome.Replied);
             Assert.IsTrue(state.Flags.Contains(BroadcastRules.FlagReply));
             Assert.IsTrue(outcome.Risky, "사거리 파는 처음에 경계 단계");
-            Assert.AreEqual(balance.BroadcastRaidMultiplier, BroadcastRules.RaidMultiplier(state, db, balance), 1e-5);
+            Assert.AreEqual(balance.BroadcastIntrusionMultiplier, BroadcastRules.IntrusionMultiplier(state, db, balance), 1e-5);
+            Assert.AreEqual(raidBefore, RaidRules.Chance(state, balance, db), 1e-6, "밤 습격(감염자 무리)은 방송과 상관없다");
 
             state.Factions["FAC_SAGEORI"].Standing = 0;   // 휴전
-            Assert.AreEqual(1f, BroadcastRules.RaidMultiplier(state, db, balance), 1e-5);
+            Assert.AreEqual(1f, BroadcastRules.IntrusionMultiplier(state, db, balance), 1e-5);
             state.Factions["FAC_SAGEORI"].Standing = -40;
 
             var quiet = BroadcastRules.Apply(state, db, info, CheckResult.Success, new FixedRandom(0.99));
@@ -86,7 +90,7 @@ namespace ApoGirl.Tests.EditMode
             Assert.IsFalse(state.Flags.Contains(BroadcastRules.FlagReply), "새 방송은 지난 응답을 지운다");
 
             BroadcastRules.StartWeek(state);
-            Assert.AreEqual(1f, BroadcastRules.RaidMultiplier(state, db, balance), "다음 주에는 위험이 끝난다");
+            Assert.AreEqual(1f, BroadcastRules.IntrusionMultiplier(state, db, balance), "다음 주에는 위험이 끝난다");
 
             Assert.IsNull(BroadcastRules.Apply(state, db, info, CheckResult.Failure, new FixedRandom()), "전력이 없어 못 내보냈다");
             Assert.IsNull(BroadcastRules.Apply(state, db, db.GetAction("ACT_REST_NIGHT"), CheckResult.Success, new FixedRandom()));

@@ -391,7 +391,7 @@
       "Title": "방송반 송출 (확장 5)",
       "Fields": [
         "BroadcastReplyChance",
-        "BroadcastRaidMultiplier",
+        "BroadcastIntrusionMultiplier",
         "BroadcastRiskFaction"
       ]
     },

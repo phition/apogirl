@@ -49,9 +49,9 @@ namespace ApoGirl.Tests.EditMode
             state.Base.Threat = 60;
             var standard = RaidRules.Chance(state, db.Balance);
             state.Difficulty = DifficultyRules.Story;
-            Assert.AreEqual(standard * 0.7f, RaidRules.Chance(state, db.Balance), 1e-5);
+            Assert.AreEqual(standard, RaidRules.Chance(state, db.Balance), 1e-5, "밤 습격은 감염자 무리 — 적의를 곱하지 않는다");
             state.Difficulty = DifficultyRules.Hard;
-            Assert.AreEqual(standard * 1.3f, RaidRules.Chance(state, db.Balance), 1e-5);
+            Assert.AreEqual(standard, RaidRules.Chance(state, db.Balance), 1e-5);
 
             var request = ExpeditionRequestFactory.Create(state, db.GetAction(TestContent.DayExpedition), 3, false, db);
             Assert.AreEqual(1.4f, request.HarmMultiplier, 1e-5);

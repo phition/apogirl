@@ -92,9 +92,9 @@ namespace ApoGirl.Tests.EditMode
             Assert.AreEqual(1f, FactionRules.RaidChanceMultiplier(state, db), 1e-5, "모르는 세력은 영향 없음");
 
             state.Factions["FAC_SAGEORI"].Known = true;
-            Assert.AreEqual(1.25f, FactionRules.RaidChanceMultiplier(state, db), 1e-5);
+            Assert.AreEqual(1f, FactionRules.RaidChanceMultiplier(state, db), 1e-5, "밤 습격은 감염자 무리 — 사거리 파는 들지 않는다");
             Assert.AreEqual(1.3f, FactionRules.IntrusionMultiplier(state, db), 1e-5);
-            Assert.AreEqual(5, FactionRules.RaidStrengthBonus(state, db));
+            Assert.AreEqual(0, FactionRules.RaidStrengthBonus(state, db));
 
             // 휴전(중립 이상): 침입이 줄고 통행세
             state.Factions["FAC_SAGEORI"].Standing = 0;
@@ -104,7 +104,7 @@ namespace ApoGirl.Tests.EditMode
             Assert.AreEqual(0, state.Base.GetResource(ResourceType.Food), "통행세는 있는 만큼만");
 
             var chanceBase = RaidRules.Chance(state, db.Balance);
-            Assert.AreEqual(chanceBase * 0.9f, RaidRules.Chance(state, db.Balance, db), 1e-5, "습격 확률에 세력 배율");
+            Assert.AreEqual(chanceBase, RaidRules.Chance(state, db.Balance, db), 1e-5, "휴전해도 밤 습격 확률은 그대로");
         }
 
         [Test]

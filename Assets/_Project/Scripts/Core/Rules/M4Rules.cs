@@ -169,8 +169,9 @@ namespace ApoGirl.Core.Rules
             }
 
             var chance = balance.RaidBaseChance + (state.Base.Threat - state.Base.Defense - SpecialRules.DefenseBonus(state, balance)) * balance.RaidChancePerPoint;
-            chance = Math.Min(Math.Max(chance, 0f), balance.RaidMaxChance) * DifficultyRules.Get(state, balance).HumanThreat
-                     * FactionRules.RaidChanceMultiplier(state, db) * BroadcastRules.RaidMultiplier(state, db, balance);
+            // 밤 습격은 감염자 무리 (사용자 결정 2026-12-02 A안): 난이도 적의(HumanThreat)·사거리 파·방송은 곱하지 않는다 —
+            // 사람 쪽 위험은 낮 침입과 탐험 중 생존자에만. 세력 배율은 UBC 경보처럼 무리를 미리 알려 주는 것만 남는다.
+            chance = Math.Min(Math.Max(chance, 0f), balance.RaidMaxChance) * FactionRules.RaidChanceMultiplier(state, db);
             return state.Base.Weather == WeatherType.Rain ? chance * balance.RainRaidMultiplier : chance;
         }
 
@@ -183,7 +184,7 @@ namespace ApoGirl.Core.Rules
                 return null;
             }
 
-            // 세력 영향 (사거리 파가 적대면 더 세게 온다)
+            // 세력 영향 (세기 보너스가 있는 세력 효과만 — 사거리 파는 2026-12-02부터 밤 습격에 안 든다)
             var threat = state.Base.Threat + FactionRules.RaidStrengthBonus(state, db);
             var absence = action == null ? RaidAbsence.None
                 : action.AwayFromBase ? RaidAbsence.Trip

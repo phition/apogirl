@@ -179,7 +179,8 @@ namespace ApoGirl.Core.Rules
 
             // 낮에 자주 나가 눈에 띄었으면 뒤를 밟혀 더 자주 온다
             weekly += state.Exploration.DayExposure * balance.IntrusionChancePerExposure;
-            weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db);
+            weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db)
+                      * BroadcastRules.IntrusionMultiplier(state, db, balance);
 
             if (weekly >= 1f)
             {

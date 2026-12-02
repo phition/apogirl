@@ -63,11 +63,6 @@ namespace ApoGirl.Core.Rules
                 result.Reasons.Add(new BaseReason("rain", 0, true));
             }
 
-            if (BroadcastRules.RaidMultiplier(state, db, balance) > 1f)
-            {
-                result.Reasons.Add(new BaseReason("broadcast", 0, false));
-            }
-
             var faction = FactionRules.RaidChanceMultiplier(state, db);
             if (Math.Abs(faction - 1f) > 0.001f || FactionRules.RaidStrengthBonus(state, db) > 0)
             {
@@ -93,7 +88,8 @@ namespace ApoGirl.Core.Rules
             if (weekly > 0f)
             {
                 weekly += state.Exploration.DayExposure * balance.IntrusionChancePerExposure;
-                weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db);
+                weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db)
+                          * BroadcastRules.IntrusionMultiplier(state, db, balance);
                 var days = DaysLeft(state, DayPhase.Day);
                 result.IntrusionChance = weekly >= 1f ? (days > 0 ? 1f : 0f) : (float)(1.0 - Math.Pow(1.0 - weekly, days / (double)CalendarState.DaysPerWeek));
             }

@@ -860,9 +860,9 @@
           "When": "Now"
         },
         {
-          "Field": "BroadcastRaidMultiplier",
+          "Field": "BroadcastIntrusionMultiplier",
           "Group": "배율",
-          "Name": "방송한 주 습격",
+          "Name": "방송한 주 낮 침입",
           "Unit": "×",
           "When": "NextWeek"
         },

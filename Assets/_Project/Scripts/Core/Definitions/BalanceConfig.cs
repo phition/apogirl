@@ -832,8 +832,8 @@ namespace ApoGirl.Core.Definitions
         /// <summary>방송 한 번에 누군가 응답할 확률 (응답 장면 EVT_BROADCAST_REPLY_*).</summary>
         public float BroadcastReplyChance = 0.3f;
 
-        /// <summary>방송한 주의 밤 습격 확률 배율 (위치가 알려진다).</summary>
-        public float BroadcastRaidMultiplier = 1.2f;
+        /// <summary>방송한 주의 낮 침입 확률 배율 (목소리를 듣고 사람이 찾아온다 — 밤 습격은 감염자 무리라 방송과 상관없다, 2026-12-02).</summary>
+        public float BroadcastIntrusionMultiplier = 1.2f;
 
         /// <summary>방송을 듣고 찾아올 수 있는 세력. 이 세력과 휴전(중립 이상)이거나 사라졌으면 위험이 없다.</summary>
         public string BroadcastRiskFaction = "FAC_SAGEORI";

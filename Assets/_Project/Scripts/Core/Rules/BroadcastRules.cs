@@ -12,7 +12,7 @@ namespace ApoGirl.Core.Rules
         /// <summary>누군가 응답했다 (이어서 응답 장면).</summary>
         public bool Replied;
 
-        /// <summary>이번 주 밤 습격 확률이 오른다 (위치가 알려졌다).</summary>
+        /// <summary>이번 주 낮 침입 확률이 오른다 (목소리를 듣고 사람이 찾아온다).</summary>
         public bool Risky;
     }
 
@@ -42,9 +42,9 @@ namespace ApoGirl.Core.Rules
             return FactionRules.TierOf(standing) < FactionTier.Neutral;
         }
 
-        /// <summary>밤 습격 확률 배율: 이번 주에 방송했고 위험한 세력이 있으면 오른다.</summary>
-        public static float RaidMultiplier(GameState state, IDefinitionDatabase db, BalanceConfig balance) =>
-            state.Flags.Contains(FlagOnAir) && AtRisk(state, db, balance) ? balance.BroadcastRaidMultiplier : 1f;
+        /// <summary>낮 침입 확률 배율: 이번 주에 방송했고 위험한 세력이 있으면 오른다 (목소리를 듣고 사람이 찾아온다, 2026-12-02 밤 습격에서 옮김).</summary>
+        public static float IntrusionMultiplier(GameState state, IDefinitionDatabase db, BalanceConfig balance) =>
+            state.Flags.Contains(FlagOnAir) && AtRisk(state, db, balance) ? balance.BroadcastIntrusionMultiplier : 1f;
 
         public static void StartWeek(GameState state) => state.Flags.Remove(FlagOnAir);
 
