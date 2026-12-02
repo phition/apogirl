@@ -19,7 +19,7 @@ namespace ApoGirl.Core.Definitions
         /// <summary>탐험 피해·쓰러짐 배율 (헤드리스 쓰러짐 확률, 실시간 좀비 피해).</summary>
         public float Harm = 1f;
 
-        /// <summary>사람 위협 배율 (밤 습격·낮 침입·탐험 중 생존자 등장 확률).</summary>
+        /// <summary>적의 배율 (낮 침입·탐험 중 생존자 등장 확률 — 밤 습격은 감염자 무리라 곱하지 않는다, 2026-12-02).</summary>
         public float HumanThreat = 1f;
 
         /// <summary>감염 진행 배율 (주인공·선생님의 주간 진행).</summary>
@@ -35,6 +35,12 @@ namespace ApoGirl.Core.Definitions
         public float FoodYield = 1f;
         public float WaterYield = 1f;
         public float MedicineYield = 1f;
+
+        /// <summary>모든 지역에서 처음부터 빈 상자 비율 (판 시드로 정해지고 복구되지 않는다, ContainerRules.BaselineEmpty — 이야기 10%·표준 20%·하드 30%, 사용자 결정 2026-12-02).</summary>
+        public float EmptyContainerRate = 0.2f;
+
+        /// <summary>매달 첫 주: 복구되는 지역(교실동 제외)에서 뒤진 상자 중 다시 채워지는 비율 (ContainerRules.Restock — 이야기 70%·표준 60%·하드 50%, 2026-12-02).</summary>
+        public float RestockFraction = 0.6f;
 
         /// <summary>주간 되돌리기 (매주 1회, 같은 주는 한 번).</summary>
         public bool WeeklyUndo;

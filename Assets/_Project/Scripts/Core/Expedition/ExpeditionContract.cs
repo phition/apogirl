@@ -111,6 +111,9 @@ namespace ApoGirl.Core.Expedition
         public float HarmMultiplier = 1f;
         public float HumanThreatMultiplier = 1f;
 
+        /// <summary>처음부터 빈 상자 비율 (난이도 DifficultyDef.EmptyContainerRate, 기본은 표준).</summary>
+        public float EmptyContainerRate = 0.2f;
+
         /// <summary>판 시드 (지역마다 처음부터 빈 상자를 정한다).</summary>
         public int WorldSeed;
 
@@ -253,6 +256,7 @@ namespace ApoGirl.Core.Expedition
             {
                 var difficulty = Rules.DifficultyRules.Get(state, db.Balance);
                 request.HarmMultiplier = difficulty.Harm;
+                request.EmptyContainerRate = difficulty.EmptyContainerRate;
                 request.KnowsDeepExits = Rules.SpecialRules.Value(state, db.Balance, SpecialKind.DeepExitKnown) > 0f;
                 request.HumanThreatMultiplier = difficulty.HumanThreat * Rules.FactionRules.HostileMultiplier(state, db);
             }

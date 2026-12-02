@@ -228,7 +228,7 @@ namespace ApoGirl.Tests.EditMode
             Assert.IsNull(ContainerRules.Find(location, Location + "/R9.0"));
             Assert.IsNull(ContainerRules.Find(location, "nonsense"));
 
-            var db = Db(b => b.RestockFraction = 1f);
+            var db = Db(b => { foreach (var d in b.Difficulties) d.RestockFraction = 1f; });
             var state = TestContent.NewGame(db);
             state.Exploration.LootedContainers.Add(onceKey);
             state.Exploration.LootedContainers.Add(HostileRules.RoomKey(Location, 1, 0));

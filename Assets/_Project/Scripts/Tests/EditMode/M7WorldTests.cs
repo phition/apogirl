@@ -28,7 +28,7 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
-        public void Restock_RefillsHalfOfLootedOnce_AMonth_ExceptNonRestockingAreas_AndLeavesTrace()
+        public void Restock_RefillsDifficultyShareOfLootedOnce_AMonth_ExceptNonRestockingAreas_AndLeavesTrace()
         {
             var db = TestContent.CreateDatabase();
             Assert.IsTrue(db.TryGetLocation(TestContent.Location, out var location));
@@ -38,12 +38,12 @@ namespace ApoGirl.Tests.EditMode
 
             var restocked = ContainerRules.Restock(state, db, new SeededRandom(SeededRandom.CreateState(3)), db.Balance);
             CollectionAssert.AreEqual(new[] { TestContent.Location }, restocked);
-            Assert.AreEqual(5, state.Exploration.LootedContainers.Count, "뒤진 10개 중 절반 복구");
+            Assert.AreEqual(4, state.Exploration.LootedContainers.Count, "뒤진 10개 중 표준 난이도 60% 복구");
             Assert.IsTrue(state.Flags.Contains(ContainerRules.RestockFlag(TestContent.Location)));
 
             location.Restocks = false;
             ContainerRules.Restock(state, db, new SeededRandom(SeededRandom.CreateState(4)), db.Balance);
-            Assert.AreEqual(5, state.Exploration.LootedContainers.Count, "교실동처럼 복구 안 하는 지역");
+            Assert.AreEqual(4, state.Exploration.LootedContainers.Count, "교실동처럼 복구 안 하는 지역");
 
             var months = Enumerable.Range(1, 51).Count(w => ContainerRules.MonthStarted(w, w + 1, db.Balance));
             Assert.That(months, Is.InRange(11, 12), "1년에 매달 한 번");

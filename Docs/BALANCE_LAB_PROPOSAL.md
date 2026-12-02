@@ -131,7 +131,7 @@
 
   | 무엇 | 수치 |
   |---|---|
-  | 상자 | `BaseEmptyContainerRate`·`RestockFraction` |
+  | 상자 | (2026-12-02부터 난이도 탭 `EmptyContainerRate`·`RestockFraction`) |
   | 깊은 곳 | `HeadlessDeepChance`·`HeadlessDeepItemChance` |
   | CD·옥상 | `HeadlessCdChance`·`HeadlessRooftopChance` |
   | 동료 외출 | `OutingYieldShare`·`OutingHaul`(종류별 비중) |

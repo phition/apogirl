@@ -266,7 +266,7 @@ namespace ApoGirl.Tests.EditMode
         [Test]
         public void Depleting_HeadlessYieldShrinksAsContainersRunOut_AndWeekRunnerRemembers()
         {
-            var db = TestContent.CreateDatabase(b => b.BaseEmptyContainerRate = 0f);
+            var db = TestContent.CreateDatabase(b => { foreach (var d in b.Difficulties) d.EmptyContainerRate = 0f; });
             var model = db.GetExpeditionModel(TestContent.Location);
             model.Day.BaseDownChance = 0f;
             model.ContainersPerRun = 4;
@@ -276,6 +276,7 @@ namespace ApoGirl.Tests.EditMode
             Assert.AreEqual(10, all.Count, "복도 1 + 방 3 × 3");
 
             var request = DayRequest(1, 3);
+            request.EmptyContainerRate = 0f;
             var fresh = new HeadlessExpeditionRunner(db).Run(request);
             Assert.AreEqual(4, fresh.SearchedContainers.Count);
 

@@ -462,13 +462,6 @@
       ]
     },
     {
-      "Title": "탐험 상자: 기본 빈 상자, 고갈, 매달 복구",
-      "Fields": [
-        "BaseEmptyContainerRate",
-        "RestockFraction"
-      ]
-    },
-    {
       "Title": "낮 침입 (깡패, 3막부터)",
       "Fields": [
         "IntrusionStartWeek",

@@ -10271,6 +10271,14 @@ MonoBehaviour:
     m_Key: base.rumor
     m_Metadata:
       m_Items: []
+  - m_Id: 4900780275679232
+    m_Key: lab.diff.EmptyContainerRate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4900780351176704
+    m_Key: lab.diff.RestockFraction
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -116,7 +116,7 @@ namespace ApoGirl.Core.Expedition
         }
 
         /// <summary>
-        /// 매달 첫 주: 복구되는 지역마다 뒤진 상자의 RestockFraction을 다시 채우고 '흔적' 플래그를 켠다. 반환: 복구된 지역 ID.
+        /// 매달 첫 주: 복구되는 지역마다 뒤진 상자 중 난이도의 RestockFraction만큼 다시 채우고 '흔적' 플래그를 켠다. 반환: 복구된 지역 ID.
         /// </summary>
         public static List<string> Restock(GameState state, IDefinitionDatabase db, IRandomService random, BalanceConfig balance)
         {
@@ -134,7 +134,7 @@ namespace ApoGirl.Core.Expedition
 
                 // 한 번뿐인 상자(ContainerDef.Once)는 다시 채우지 않는다
                 var keys = group.Where(k => !IsOnce(location, k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
-                var count = (int)Math.Round(keys.Count * balance.RestockFraction, MidpointRounding.AwayFromZero);
+                var count = (int)Math.Round(keys.Count * DifficultyRules.Get(state, balance).RestockFraction, MidpointRounding.AwayFromZero);
                 if (count <= 0)
                 {
                     continue;

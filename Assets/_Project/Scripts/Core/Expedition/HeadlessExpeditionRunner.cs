@@ -684,7 +684,7 @@ namespace ApoGirl.Core.Expedition
                 .Where(k => !request.LootedContainers.Contains(k) && !ContainerRules.IsOnce(location, k)).ToList();
             var random = new SeededRandom(SeededRandom.CreateState(request.Seed ^ 0xDE91E7));
             var picked = Math.Min(model.ContainersPerRun, available.Count);
-            var rate = location.Tutorial ? 0f : _db.Balance.BaseEmptyContainerRate;
+            var rate = location.Tutorial ? 0f : request.EmptyContainerRate;
             var filled = 0;
             for (var i = 0; i < picked; i++)
             {

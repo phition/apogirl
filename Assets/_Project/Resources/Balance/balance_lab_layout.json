@@ -231,26 +231,8 @@
       "Id": "expedition_common",
       "Title": "탐험 공통",
       "Kind": "Fields",
-      "Hint": "상자·깊은 곳·CD·동료 외출. 실시간 탐험의 상자 전리품 표는 다음 단계에서 붙인다.",
+      "Hint": "깊은 곳·CD·동료 외출(빈 상자·다시 차는 비율은 난이도 탭). 실시간 탐험의 상자 전리품 표는 다음 단계에서 붙인다.",
       "Rows": [
-        {
-          "Field": "BaseEmptyContainerRate",
-          "Group": "상자",
-          "Name": "처음부터 빈 상자 비율",
-          "Unit": "비율",
-          "When": "NextExpedition",
-          "Min": 0,
-          "Max": 1
-        },
-        {
-          "Field": "RestockFraction",
-          "Group": "상자",
-          "Name": "매달 다시 차는 비율",
-          "Unit": "비율",
-          "When": "NextWeek",
-          "Min": 0,
-          "Max": 1
-        },
         {
           "Field": "HeadlessDeepChance",
           "Group": "헤드리스 탐험",
@@ -1662,7 +1644,7 @@
       "Id": "difficulty",
       "Title": "난이도",
       "Kind": "Difficulty",
-      "Hint": "난이도별 배율. 1 = 그대로. 지금 판의 난이도에만 바로 먹는다."
+      "Hint": "난이도별 배율(1 = 그대로)과 상자 비율(빈 상자·매달 다시 참). 지금 판의 난이도에만 바로 먹는다."
     },
     {
       "Id": "all",

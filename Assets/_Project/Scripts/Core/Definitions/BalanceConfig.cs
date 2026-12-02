@@ -932,16 +932,18 @@ namespace ApoGirl.Core.Definitions
                 Id = "STORY", Stress = 0.8f, Harm = 0.6f, HumanThreat = 0.7f, Infection = 0.6f, Yield = 1.5f,
                 // 식량·물 변환 ×1.5 (통조림·생수 5 → 7.5), 수확·의약품도 넉넉하게 (2026-11-23 밸런스 표)
                 FoodYield = 1.5f, WaterYield = 1.5f, MedicineYield = 1.5f,
+                EmptyContainerRate = 0.1f, RestockFraction = 0.7f,
                 WeeklyUndo = true, Dispatch = true, DispatchYield = 0.7f,
             },
             // 표준: 식량·물·의약품 ×1 (2026-11-23 밸런스 표)
-            new DifficultyDef { Id = "STANDARD", Stress = 1f, FoodYield = 1f, WaterYield = 1f, MedicineYield = 1f },
+            new DifficultyDef { Id = "STANDARD", Stress = 1f, FoodYield = 1f, WaterYield = 1f, MedicineYield = 1f, EmptyContainerRate = 0.2f, RestockFraction = 0.6f },
             // 하드: 가혹해진 세계에 맞춰 소모는 표준과 같게 (2026-11-20 결정, M7-d의 ×1.25에서 수정)
             new DifficultyDef
             {
                 Id = "HARD", Stress = 1.2f, Consumption = 1f, Harm = 1.4f, HumanThreat = 1.3f, Infection = 1.3f, Yield = 0.9f,
                 // 식량·물·의약품 ×0.8 (통조림·생수 5 → 4, 2026-11-23 밸런스 표)
                 FoodYield = 0.8f, WaterYield = 0.8f, MedicineYield = 0.8f,
+                EmptyContainerRate = 0.3f, RestockFraction = 0.5f,
             },
         };
 
@@ -1049,13 +1051,7 @@ namespace ApoGirl.Core.Definitions
         public float HeadlessHostileCaughtPerExtra = 0.1f;
         public float HeadlessHostileCaughtMax = 0.8f;
 
-        // ── 탐험 상자: 기본 빈 상자, 고갈, 매달 복구 ──
-
-        /// <summary>모든 지역에서 처음부터 비어 있는 상자 비율 (판 시드로 정해지고 복구되지 않는다).</summary>
-        public float BaseEmptyContainerRate = 0.3f;
-
-        /// <summary>매달 첫 주: 복구되는 지역(교실동 제외)에서 뒤진 상자 중 다시 채워지는 비율.</summary>
-        public float RestockFraction = 0.5f;
+        // 탐험 상자의 기본 빈 상자 비율·매달 다시 차는 비율은 난이도마다 (DifficultyDef.EmptyContainerRate·RestockFraction, 2026-12-02)
 
         // ── 낮 침입 (깡패, 3막부터) ──
 
