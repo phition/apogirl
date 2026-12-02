@@ -127,8 +127,11 @@ namespace ApoGirl.Core.Events
     {
         public EventChoiceDef Def;
 
-        /// <summary>비용을 낼 수 있음 (false면 비활성으로 표시).</summary>
+        /// <summary>비용을 낼 수 있고 필요한 기기가 켜져 있음 (false면 비활성으로 표시).</summary>
         public bool Enabled;
+
+        /// <summary>필요한 전기 기기(RequiresAppliance)가 꺼져 있어 고를 수 없다.</summary>
+        public bool ApplianceOff;
 
         /// <summary>판정이 있으면 성공 확률, 없으면 1.</summary>
         public float Chance = 1f;
@@ -202,10 +205,17 @@ namespace ApoGirl.Core.Events
                     continue;
                 }
 
+                if (!string.IsNullOrEmpty(choice.ShownWhenApplianceOff) && PowerRules.IsPowered(state, balance, choice.ShownWhenApplianceOff))
+                {
+                    continue;
+                }
+
+                var applianceOff = !string.IsNullOrEmpty(choice.RequiresAppliance) && !PowerRules.IsPowered(state, balance, choice.RequiresAppliance);
                 views.Add(new EventChoiceView
                 {
                     Def = choice,
-                    Enabled = CanAfford(state, choice),
+                    Enabled = CanAfford(state, choice) && !applianceOff,
+                    ApplianceOff = applianceOff,
                     Chance = choice.HasCheck ? CheckResolver.ComputeChance(state, choice.Check, balance) : 1f,
                 });
             }

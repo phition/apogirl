@@ -139,6 +139,12 @@ namespace ApoGirl.Presentation.Dialogue
                     }
 
                     choice.Enabled &= data.Enabled;
+                    if (data.ApplianceOff)
+                    {
+                        // 기기가 꺼져 있어 못 고른다 (DJ에게 응답하기 — 방송 콘솔): 흐리게 보이고 까닭을 붙인다
+                        choice.Text += "  " + Loc.F("dialogue.appliance_off", Loc.T("appliance." + data.Def.RequiresAppliance));
+                    }
+
                     choice.Chance = data.Def.HasCheck ? data.Chance : (float?)null;
                 }
                 else if (!option.IsAvailable)

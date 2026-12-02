@@ -88,8 +88,7 @@ namespace ApoGirl.Core.Rules
             if (weekly > 0f)
             {
                 weekly += state.Exploration.DayExposure * balance.IntrusionChancePerExposure;
-                weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db)
-                          * BroadcastRules.IntrusionMultiplier(state, db, balance);
+                weekly *= DifficultyRules.Get(state, balance).HumanThreat * FactionRules.IntrusionMultiplier(state, db);
                 var days = DaysLeft(state, DayPhase.Day);
                 result.IntrusionChance = weekly >= 1f ? (days > 0 ? 1f : 0f) : (float)(1.0 - Math.Pow(1.0 - weekly, days / (double)CalendarState.DaysPerWeek));
             }

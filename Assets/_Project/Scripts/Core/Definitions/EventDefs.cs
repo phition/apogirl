@@ -80,6 +80,15 @@ namespace ApoGirl.Core.Definitions
         public ConditionDef Condition = new ConditionDef();
         public List<ResourceAmount> Costs = new List<ResourceAmount>();
 
+        /// <summary>
+        /// 이 전기 기기가 켜져 있어야 고를 수 있다 (BalanceConfig.Appliances의 ID, PowerRules.IsPowered — DJ에게 응답하기는 CONSOLE).
+        /// 꺼져 있으면(정전·고장·전력 부족) 비활성으로 보인다. 비어 있으면 없음.
+        /// </summary>
+        public string RequiresAppliance = "";
+
+        /// <summary>이 전기 기기가 꺼져 있을 때만 보인다 (응답 선택지가 모두 막힌 이벤트의 "듣기만 한다" 자리). 비어 있으면 늘 보인다.</summary>
+        public string ShownWhenApplianceOff = "";
+
         /// <summary>판정이 있는 선택지: 성공 시 Effect, 실패 시 OnFailure (문서 9-2 실패도 이야기).</summary>
         public bool HasCheck;
         public CheckDef Check = new CheckDef();

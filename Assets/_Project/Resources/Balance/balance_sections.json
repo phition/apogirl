@@ -388,14 +388,6 @@
       ]
     },
     {
-      "Title": "방송반 송출 (확장 5)",
-      "Fields": [
-        "BroadcastReplyChance",
-        "BroadcastIntrusionMultiplier",
-        "BroadcastRiskFaction"
-      ]
-    },
-    {
       "Title": "고양이 '급식' (확장 2)",
       "Fields": [
         "CatFoodPerWeek",

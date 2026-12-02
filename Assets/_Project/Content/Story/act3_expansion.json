@@ -4,10 +4,11 @@
       "Condition": { "WeekMin": 29, "Phase": "Night", "FlagsAll": [ "DJ_CONTACT" ], "FlagsNone": [ "UBC_CALL" ] },
       "OnShow": { "SetFlags": [ "UBC_CALL" ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": 5, "Reveal": true, "LogKey": "faction.FAC_UBC.log.call" } ] },
       "Choices": [
-        { "Id": "ASK_SUPPLY", "Effect": { "Factions": [ { "FactionId": "FAC_UBC", "Standing": 3 } ], "SetFlags": [ "UBC_SUPPLY_TALK" ] } },
-        { "Id": "OFFER_HELP", "Costs": [ { "Resource": "Materials", "Amount": 2 } ],
+        { "Id": "ASK_SUPPLY", "RequiresAppliance": "CONSOLE", "Effect": { "Factions": [ { "FactionId": "FAC_UBC", "Standing": 3 } ], "SetFlags": [ "UBC_SUPPLY_TALK" ] } },
+        { "Id": "OFFER_HELP", "RequiresAppliance": "CONSOLE", "Costs": [ { "Resource": "Materials", "Amount": 2 } ],
           "Effect": { "Hidden": [ { "Hidden": "Humanity", "Amount": 1 } ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": 8, "LogKey": "faction.FAC_UBC.log.parts" } ] } },
-        { "Id": "JUST_TALK", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -6 } ], "Hidden": [ { "Hidden": "Isolation", "Amount": -2 } ] } }
+        { "Id": "JUST_TALK", "RequiresAppliance": "CONSOLE", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -6 } ], "Hidden": [ { "Hidden": "Isolation", "Amount": -2 } ] } },
+        { "Id": "NO_POWER", "ShownWhenApplianceOff": "CONSOLE", "Effect": { "Hidden": [ { "Hidden": "Isolation", "Amount": 1 } ] } }
       ] },
 
     { "Id": "EVT_A3_UBC_SOS", "Kind": "Night", "Priority": 52,
@@ -15,12 +16,12 @@
         "Checks": [ { "Kind": "FactionStanding", "Key": "FAC_UBC", "Op": "GreaterOrEqual", "Value": 25 } ] },
       "OnShow": { "SetFlags": [ "UBC_SOS" ] },
       "Choices": [
-        { "Id": "SEARCH", "HasCheck": true, "Check": { "BaseRate": 0.5, "StatWeights": [ { "Stat": "Agility", "Weight": 0.005 }, { "Stat": "Stamina", "Weight": 0.003 } ] },
+        { "Id": "SEARCH", "RequiresAppliance": "CONSOLE", "HasCheck": true, "Check": { "BaseRate": 0.5, "StatWeights": [ { "Stat": "Agility", "Weight": 0.005 }, { "Stat": "Stamina", "Weight": 0.003 } ] },
           "Effect": { "Vitals": [ { "Vital": "Fatigue", "Amount": 12 } ], "Resources": [ { "Resource": "Medicine", "Amount": 2 } ], "SetFlags": [ "UBC_RUNNER_SAVED" ],
             "Hidden": [ { "Hidden": "Humanity", "Amount": 2 } ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": 22, "LogKey": "faction.FAC_UBC.log.saved" } ] },
           "OnFailure": { "Vitals": [ { "Vital": "Hp", "Amount": -12 }, { "Vital": "Fatigue", "Amount": 12 } ], "SetFlags": [ "UBC_RUNNER_LOST" ],
             "Factions": [ { "FactionId": "FAC_UBC", "Standing": 8, "LogKey": "faction.FAC_UBC.log.searched" } ] } },
-        { "Id": "ROUTE", "Effect": { "Stats": [ { "Stat": "Intellect", "Amount": 1 } ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": 6, "LogKey": "faction.FAC_UBC.log.route" } ] } },
+        { "Id": "ROUTE", "RequiresAppliance": "CONSOLE", "Effect": { "Stats": [ { "Stat": "Intellect", "Amount": 1 } ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": 6, "LogKey": "faction.FAC_UBC.log.route" } ] } },
         { "Id": "DECLINE", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": 4 } ], "Factions": [ { "FactionId": "FAC_UBC", "Standing": -6, "LogKey": "faction.FAC_UBC.log.decline" } ] } }
       ] },
 

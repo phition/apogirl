@@ -442,7 +442,6 @@ namespace ApoGirl.Tests.EditMode
                         break;
                     case "ENDING_RECORD_SHOP":
                         s.Flags.Add("CD_SHELF_FULL");
-                        s.Exploration.ActionCounts["ACT_BROADCAST_SONG"] = 4;
                         break;
                     case "ENDING_VET":
                         s.Flags.Add("CAT_HOME");
@@ -455,8 +454,6 @@ namespace ApoGirl.Tests.EditMode
                     case "ENDING_RADIO_HOST":
                         p.Stats[StatType.Leadership] = 75;
                         p.Stats[StatType.Empathy] = 105;
-                        s.Exploration.ActionCounts["ACT_BROADCAST_INFO"] = 5;
-                        s.Exploration.ActionCounts["ACT_BROADCAST_LETTER"] = 3;
                         s.Factions["FAC_UBC"] = new FactionState { Known = true, Standing = 35 };
                         break;
                     case "ENDING_ARCHITECT":
@@ -792,10 +789,9 @@ namespace ApoGirl.Tests.EditMode
             {
                 s.Player.Stats[StatType.Leadership] = 75;
                 s.Player.Stats[StatType.Empathy] = 105;
-                s.Exploration.ActionCounts["ACT_BROADCAST_INFO"] = 8;
                 s.Factions["FAC_UBC"] = new FactionState { Known = true, Standing = 35 };
             });
-            CollectionAssert.Contains(EndingResolver.Resolve(host, db).CutKeys, "ending.ENDING_RADIO_HOST.cut3", "CD 없이 방송한 판");
+            CollectionAssert.Contains(EndingResolver.Resolve(host, db).CutKeys, "ending.ENDING_RADIO_HOST.cut3", "CD 없는 판");
             host.CdWeeks["CD_02"] = 20;
             CollectionAssert.Contains(EndingResolver.Resolve(host, db).CutKeys, "ending.ENDING_RADIO_HOST.cd.cut3");
 

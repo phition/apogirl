@@ -165,7 +165,6 @@ MonoBehaviour:
     LockActionId: 
     AwayFromBase: 0
     ClubActivity: BOARDGAME
-    BroadcastProgram: 
     MinFreePower: 0
     RequiresAppliance: 
     UpgradesPower: 0

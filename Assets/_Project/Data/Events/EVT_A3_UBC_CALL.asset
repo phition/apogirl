@@ -100,6 +100,8 @@ MonoBehaviour:
         NpcStatuses: []
         IsBirthday: 0
       Costs: []
+      RequiresAppliance: CONSOLE
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5
@@ -199,6 +201,8 @@ MonoBehaviour:
       Costs:
       - Resource: 5
         Amount: 2
+      RequiresAppliance: CONSOLE
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5
@@ -297,6 +301,8 @@ MonoBehaviour:
         NpcStatuses: []
         IsBirthday: 0
       Costs: []
+      RequiresAppliance: CONSOLE
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5
@@ -314,6 +320,102 @@ MonoBehaviour:
         Hidden:
         - Hidden: 4
           Amount: -2
+        SleepDebt: 0
+        Conscience: 0
+        SetFlags: []
+        ClearFlags: []
+        AddClues: []
+        EndingTags: []
+        Npcs: []
+        Items: []
+        Defense: 0
+        Threat: 0
+        Facilities: []
+        AddTraits: []
+        Proficiencies: []
+        TeacherMobility: 0
+        RestorePower: 0
+        TreatInjury: 0
+        CookDish: 0
+        PurifyWater: 0
+        PurifyRate: 1
+        RaidStrength: 0
+        TeacherReinfect: 0
+        TeacherInfection: 0
+        TraumaCare: 0
+        Traps: 0
+        IntrusionResponse: 
+        Factions: []
+      OnFailure:
+        Stats: []
+        Vitals: []
+        Resources: []
+        Hidden: []
+        SleepDebt: 0
+        Conscience: 0
+        SetFlags: []
+        ClearFlags: []
+        AddClues: []
+        EndingTags: []
+        Npcs: []
+        Items: []
+        Defense: 0
+        Threat: 0
+        Facilities: []
+        AddTraits: []
+        Proficiencies: []
+        TeacherMobility: 0
+        RestorePower: 0
+        TreatInjury: 0
+        CookDish: 0
+        PurifyWater: 0
+        PurifyRate: 1
+        RaidStrength: 0
+        TeacherReinfect: 0
+        TeacherInfection: 0
+        TraumaCare: 0
+        Traps: 0
+        IntrusionResponse: 
+        Factions: []
+      NextEventId: 
+    - Id: NO_POWER
+      TextKey: 
+      Condition:
+        WeekMin: 0
+        WeekMax: 0
+        Days: 
+        Phase: 0
+        Seasons: 
+        Month: 0
+        DayOfMonth: 0
+        ActionCategories: 
+        ActionIds: []
+        FlagsAll: []
+        FlagsAny: []
+        FlagsNone: []
+        CluesAll: []
+        Checks: []
+        AnyChecks: []
+        NpcStatuses: []
+        IsBirthday: 0
+      Costs: []
+      RequiresAppliance: 
+      ShownWhenApplianceOff: CONSOLE
+      HasCheck: 0
+      Check:
+        BaseRate: 0.5
+        StatWeights: []
+        UsesProficiency: 0
+        Proficiency: 0
+        ProficiencyWeight: 0.05
+        UsesHope: 0
+      Effect:
+        Stats: []
+        Vitals: []
+        Resources: []
+        Hidden:
+        - Hidden: 4
+          Amount: 1
         SleepDebt: 0
         Conscience: 0
         SetFlags: []

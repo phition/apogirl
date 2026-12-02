@@ -103,6 +103,8 @@ MonoBehaviour:
       Costs:
       - Resource: 5
         Amount: 2
+      RequiresAppliance: 
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5
@@ -197,6 +199,8 @@ MonoBehaviour:
       Costs:
       - Resource: 0
         Amount: 3
+      RequiresAppliance: 
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5
@@ -294,6 +298,8 @@ MonoBehaviour:
         NpcStatuses: []
         IsBirthday: 0
       Costs: []
+      RequiresAppliance: 
+      ShownWhenApplianceOff: 
       HasCheck: 0
       Check:
         BaseRate: 0.5

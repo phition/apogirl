@@ -161,7 +161,6 @@ MonoBehaviour:
     LockActionId: ACT_TRIP_NIGHT
     AwayFromBase: 0
     ClubActivity: 
-    BroadcastProgram: 
     MinFreePower: 0
     RequiresAppliance: 
     UpgradesPower: 0

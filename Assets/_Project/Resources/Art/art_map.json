@@ -983,26 +983,6 @@
       "Image": "Events/evt_club_bond_wanderer"
     },
     {
-      "Event": "EVT_BROADCAST_FIRST",
-      "Image": "Events/evt_bc_first"
-    },
-    {
-      "Event": "EVT_BROADCAST_REPLY_FAMILY",
-      "Image": "Events/evt_bc_reply"
-    },
-    {
-      "Event": "EVT_BROADCAST_REPLY_KID",
-      "Image": "Events/evt_bc_reply"
-    },
-    {
-      "Event": "EVT_BROADCAST_REPLY_MART",
-      "Image": "Events/evt_bc_reply_mart"
-    },
-    {
-      "Event": "EVT_BROADCAST_REPLY_GIFT",
-      "Image": "Events/evt_bc_found"
-    },
-    {
       "Event": "EVT_A1_TUTORIAL_DONE",
       "Image": "Events/evt_a1_tutorial_done"
     },
@@ -1181,18 +1161,6 @@
     {
       "Event": "EVT_BOND_TEACHER_2",
       "Image": "Events/evt_bond_teacher_2"
-    },
-    {
-      "Event": "EVT_BROADCAST_SONG",
-      "Image": "Events/evt_bc_first"
-    },
-    {
-      "Event": "EVT_BROADCAST_INFO",
-      "Image": "Events/evt_bc_first"
-    },
-    {
-      "Event": "EVT_BROADCAST_LETTER",
-      "Image": "Events/evt_bc_first"
     },
     {
       "Event": "EVT_A1_REVIEW",
@@ -2011,18 +1979,6 @@
     {
       "Key": "act.ACT_NIGHT_TALK",
       "Image": "icon_act_talk"
-    },
-    {
-      "Key": "act.ACT_BROADCAST_SONG",
-      "Image": "icon_act_broadcast_send"
-    },
-    {
-      "Key": "act.ACT_BROADCAST_INFO",
-      "Image": "icon_act_broadcast_send"
-    },
-    {
-      "Key": "act.ACT_BROADCAST_LETTER",
-      "Image": "icon_act_broadcast_send"
     },
     {
       "Key": "act.ACT_CLUB_BOARDGAME",

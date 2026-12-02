@@ -1569,22 +1569,9 @@
       "Condition": {
         "FlagsAll": [
           "CD_SHELF_FULL"
-        ],
-        "Checks": [
-          {
-            "Kind": "ActionCount",
-            "Key": "ACT_BROADCAST_SONG",
-            "Op": "GreaterOrEqual",
-            "Value": 4
-          }
         ]
       },
       "Score": [
-        {
-          "Kind": "ActionCount",
-          "Key": "ACT_BROADCAST_SONG",
-          "Weight": 5
-        },
         {
           "Kind": "Stat",
           "Key": "Empathy",
@@ -1662,12 +1649,6 @@
             "Value": 100
           },
           {
-            "Kind": "ActionCountPrefix",
-            "Key": "ACT_BROADCAST_",
-            "Op": "GreaterOrEqual",
-            "Value": 8
-          },
-          {
             "Kind": "FactionKnown",
             "Key": "FAC_UBC",
             "Op": "GreaterOrEqual",
@@ -1682,11 +1663,6 @@
         ]
       },
       "Score": [
-        {
-          "Kind": "ActionCountPrefix",
-          "Key": "ACT_BROADCAST_",
-          "Weight": 5
-        },
         {
           "Kind": "Stat",
           "Key": "Leadership",

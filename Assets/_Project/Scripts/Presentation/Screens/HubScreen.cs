@@ -1581,16 +1581,6 @@ namespace ApoGirl.Presentation.Screens
                 {
                     home.Add(Loc.T("result.sprinkler_stopped"));
                 }
-
-                if (outcome.Broadcast != null && outcome.Broadcast.Replied)
-                {
-                    home.Add(Loc.T("result.broadcast_reply"));
-                }
-
-                if (outcome.Broadcast != null && outcome.Broadcast.Risky)
-                {
-                    home.Add(Loc.T("result.broadcast_risk"));
-                }
             }
 
             // ── 달라진 것 (하루 합계) ──
@@ -1675,19 +1665,6 @@ namespace ApoGirl.Presentation.Screens
             foreach (var club in PeopleUi.ClubLines(outcome.Club))
             {
                 detail += "  · " + club;
-            }
-
-            if (outcome.Broadcast != null)
-            {
-                if (outcome.Broadcast.Replied)
-                {
-                    detail += "  · " + Loc.T("result.broadcast_reply");
-                }
-
-                if (outcome.Broadcast.Risky)
-                {
-                    detail += "  · " + Loc.T("result.broadcast_risk");
-                }
             }
 
             var outings = PeopleUi.OutingLines(outcome.OutingDepartures, outcome.OutingReturns);

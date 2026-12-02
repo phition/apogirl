@@ -824,24 +824,13 @@ namespace ApoGirl.Core.Definitions
         {
             new ApplianceDef { Id = "FRIDGE", Power = 1, Flag = "SEARCHED_HOMEEC", FoodSpoilageBonus = 30 },
             new ApplianceDef { Id = "PURIFIER", Power = 1, Flag = "AUTO_PURIFIER" },   // 자동 정수기 (제작 P5)
-            new ApplianceDef { Id = "CONSOLE", Power = 2, Flag = "DJ_CONTACT" },       // 방송 콘솔: DJ와 이어진 뒤부터
+            new ApplianceDef { Id = "CONSOLE", Power = 2, Flag = "POWER_RESTORED" },   // 방송 콘솔: 전력 복구 뒤부터 (무전 청취·DJ에게 응답하기, 사용자 결정 2026-12-03)
             new ApplianceDef { Id = "COMPUTER", Power = 2, Flag = "BBS_KNOWN" },       // 컴퓨터실 컴퓨터: 모뎀 이벤트 뒤부터
             new ApplianceDef { Id = "SPRINKLER", Power = 2, Flag = "SPRINKLER" },      // 스프링클러 (식량 줄 3단계)
         };
 
         /// <summary>PC통신: 이 기기(컴퓨터실 컴퓨터)가 켜져 있어야 접속한다 (전화선·모뎀은 전력 없이도 돌지만 컴퓨터는 아니다).</summary>
         public string BbsAppliance = "COMPUTER";
-
-        // ── 방송반 송출 (확장 5) ──
-
-        /// <summary>방송 한 번에 누군가 응답할 확률 (응답 장면 EVT_BROADCAST_REPLY_*).</summary>
-        public float BroadcastReplyChance = 0.3f;
-
-        /// <summary>방송한 주의 낮 침입 확률 배율 (목소리를 듣고 사람이 찾아온다 — 밤 습격은 감염자 무리라 방송과 상관없다, 2026-12-02).</summary>
-        public float BroadcastIntrusionMultiplier = 1.2f;
-
-        /// <summary>방송을 듣고 찾아올 수 있는 세력. 이 세력과 휴전(중립 이상)이거나 사라졌으면 위험이 없다.</summary>
-        public string BroadcastRiskFaction = "FAC_SAGEORI";
 
         // ── 고양이 '급식' (확장 2) ──
 

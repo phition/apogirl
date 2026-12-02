@@ -20,6 +20,7 @@
       "Choices": [
         {
           "Id": "ANSWER",
+          "RequiresAppliance": "CONSOLE",
           "Effect": {
             "Hidden": [
               {
@@ -1725,6 +1726,7 @@
       "Choices": [
         {
           "Id": "REQUEST",
+          "RequiresAppliance": "CONSOLE",
           "Effect": {
             "Hidden": [
               {

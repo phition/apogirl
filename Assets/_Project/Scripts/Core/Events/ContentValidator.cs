@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using ApoGirl.Core.Definitions;
 using ApoGirl.Core.Effects;
@@ -87,7 +88,16 @@ namespace ApoGirl.Core.Events
                         Add(issues, IssueSeverity.Error, where, "연쇄 이벤트 없음: " + choice.NextEventId);
                     }
 
-                    if (choice.Costs.Count == 0 && IsEmpty(choice.Condition))
+                    foreach (var appliance in new[] { choice.RequiresAppliance, choice.ShownWhenApplianceOff })
+                    {
+                        if (!string.IsNullOrEmpty(appliance) && (db.Balance?.Appliances == null || !db.Balance.Appliances.Any(a => a.Id == appliance)))
+                        {
+                            Add(issues, IssueSeverity.Error, where, "전기 기기 없음: " + appliance);
+                        }
+                    }
+
+                    // 기기가 꺼지면 막히는 선택지는 '늘 고를 수 있는' 선택지가 아니다 (ShownWhenApplianceOff는 그 빈자리를 채운다)
+                    if (choice.Costs.Count == 0 && IsEmpty(choice.Condition) && string.IsNullOrEmpty(choice.RequiresAppliance))
                     {
                         hasFreeChoice = true;
                     }

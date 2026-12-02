@@ -64,7 +64,7 @@
       "OnShow": { "SetFlags": [ "UBC_RELAY" ], "Hidden": [ { "Hidden": "Hope", "Amount": 2 } ],
         "Factions": [ { "FactionId": "FAC_UBC", "Standing": 5, "LogKey": "faction.FAC_UBC.log.relay" } ] },
       "Choices": [
-        { "Id": "SEND_NAMES", "Effect": { "SetFlags": [ "RESCUE_NAMES_SENT", "FAMILY_ON_LIST" ], "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 1 } ] } },
+        { "Id": "SEND_NAMES", "RequiresAppliance": "CONSOLE", "Effect": { "SetFlags": [ "RESCUE_NAMES_SENT", "FAMILY_ON_LIST" ], "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 1 } ] } },
         { "Id": "THANK", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -6 } ] } }
       ] },
     { "Id": "EVT_A4_DH_MOTHER", "Kind": "Night", "Priority": 58,

@@ -842,13 +842,6 @@
           "When": "Now"
         },
         {
-          "Field": "BroadcastIntrusionMultiplier",
-          "Group": "배율",
-          "Name": "방송한 주 낮 침입",
-          "Unit": "×",
-          "When": "NextWeek"
-        },
-        {
           "Field": "RainRaidMultiplier",
           "Group": "배율",
           "Name": "비 오는 주 습격",
@@ -991,15 +984,6 @@
           "Name": "좋아하는 동아리 호감",
           "Unit": "점",
           "When": "Now"
-        },
-        {
-          "Field": "BroadcastReplyChance",
-          "Group": "호감",
-          "Name": "방송 응답 확률",
-          "Unit": "확률",
-          "When": "Now",
-          "Min": 0,
-          "Max": 1
         },
         {
           "Field": "CrisisLeaveBelowAffinity",

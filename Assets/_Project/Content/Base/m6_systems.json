@@ -98,7 +98,7 @@
       "SlotTag": "NightOnly",
       "FatigueCost": 4,
       "StressCost": 1,
-      "MinFreePower": 1,
+      "RequiresAppliance": "CONSOLE",
       "HasProficiency": true,
       "Proficiency": "Engineering",
       "ProficiencyXp": 1,

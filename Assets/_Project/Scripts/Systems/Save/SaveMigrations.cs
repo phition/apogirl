@@ -27,6 +27,7 @@ namespace ApoGirl.Systems.Save
                 yield return new V14ToV15();
                 yield return new V15ToV16();
                 yield return new V16ToV17();
+                yield return new V17ToV18();
             }
         }
 
@@ -307,6 +308,62 @@ namespace ApoGirl.Systems.Save
                 if (root["Records"] == null)
                 {
                     root["Records"] = new JObject();
+                }
+            }
+        }
+
+        /// <summary>
+        /// v18: 방송 송출 카드(ACT_BROADCAST_*)를 없앴다 (사용자 결정 2026-12-03). 이번 주 계획·지난주 계획·계획 프리셋에 남은 칸은
+        /// 밤 휴식(ACT_REST_NIGHT)으로 바꾸고, 방송 깃발(BROADCAST_ON_AIR·BROADCAST_REPLY)을 지운다. 지난 실행 횟수는 기록으로 남겨 둔다.
+        /// </summary>
+        private sealed class V17ToV18 : ISaveMigration
+        {
+            private const string RemovedPrefix = "ACT_BROADCAST_";
+            private const string Replacement = "ACT_REST_NIGHT";
+            private static readonly string[] RemovedFlags = { "BROADCAST_ON_AIR", "BROADCAST_REPLY" };
+
+            public int FromVersion => 17;
+
+            public void Migrate(JObject root)
+            {
+                ReplaceInPlan(root["Plan"] as JObject);
+                ReplaceInPlan(root["LastWeekPlan"] as JObject);
+                if (root["PlanPresets"] is JArray presets)
+                {
+                    foreach (var preset in presets.OfType<JObject>())
+                    {
+                        if (preset["ActionIds"] is JArray ids)
+                        {
+                            for (var i = 0; i < ids.Count; i++)
+                            {
+                                if (Removed(ids[i])) ids[i] = Replacement;
+                            }
+                        }
+                    }
+                }
+
+                if (root["Flags"] is JArray flags)
+                {
+                    foreach (var flag in flags.Where(f => f.Type == JTokenType.String && RemovedFlags.Contains(f.Value<string>())).ToList())
+                    {
+                        flag.Remove();
+                    }
+                }
+            }
+
+            private static bool Removed(JToken token) =>
+                token != null && token.Type == JTokenType.String && token.Value<string>().StartsWith(RemovedPrefix, System.StringComparison.Ordinal);
+
+            private static void ReplaceInPlan(JObject plan)
+            {
+                if (plan?["Slots"] is not JArray slots)
+                {
+                    return;
+                }
+
+                foreach (var slot in slots.OfType<JObject>())
+                {
+                    if (Removed(slot["ActionId"])) slot["ActionId"] = Replacement;
                 }
             }
         }

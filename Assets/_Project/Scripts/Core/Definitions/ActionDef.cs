@@ -141,15 +141,10 @@ namespace ApoGirl.Core.Definitions
 
         public bool IsClub => !string.IsNullOrEmpty(ClubActivity);
 
-        /// <summary>방송반 송출 (확장 5): SONG·INFO·LETTER. 비어 있으면 방송이 아니다. 한 주에 하나만.</summary>
-        public string BroadcastProgram = "";
-
-        public bool IsBroadcast => !string.IsNullOrEmpty(BroadcastProgram);
-
         /// <summary>쓰려면 여유 전력(용량 − 켜진 기기)이 이만큼 있어야 한다 (PowerRules.Free). 전력을 쓰지는 않는다.</summary>
         public int MinFreePower;
 
-        /// <summary>쓰려면 이 전기 기기가 켜져 있어야 한다 (BalanceConfig.Appliances의 ID, PowerRules.IsPowered — 방송은 CONSOLE).</summary>
+        /// <summary>쓰려면 이 전기 기기가 켜져 있어야 한다 (BalanceConfig.Appliances의 ID, PowerRules.IsPowered — 무전 청취는 CONSOLE).</summary>
         public string RequiresAppliance = "";
 
         /// <summary>배터리를 써서 발전 용량을 올리는 행동 (PowerRules.Upgrade, 비용은 공학 숙련에 따라).</summary>
@@ -158,8 +153,8 @@ namespace ApoGirl.Core.Definitions
         /// <summary>데이터로 정하는 한 주 한 번 묶음 (특별 휴식 — 소풍·수학여행 "OUTING"). 비어 있으면 없음.</summary>
         public string WeeklyLimitGroup = "";
 
-        /// <summary>한 주 계획에 하나만 놓이는 묶음 (동아리·방송·특별 휴식). 비어 있으면 제한 없음.</summary>
-        public string WeeklyGroup => IsClub ? "CLUB" : IsBroadcast ? "BROADCAST" : WeeklyLimitGroup ?? "";
+        /// <summary>한 주 계획에 하나만 놓이는 묶음 (동아리·특별 휴식). 비어 있으면 제한 없음.</summary>
+        public string WeeklyGroup => IsClub ? "CLUB" : WeeklyLimitGroup ?? "";
 
         /// <summary>제작 레시피 (Docs/CRAFTING_PROPOSAL.md 4.2절). Work가 0이면 제작이 아니다 (Unity 직렬화는 null을 두지 않는다).</summary>
         public CraftDef Craft = new CraftDef();

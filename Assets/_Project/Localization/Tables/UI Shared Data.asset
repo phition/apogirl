@@ -10351,6 +10351,10 @@ MonoBehaviour:
     m_Key: appliance.COMPUTER
     m_Metadata:
       m_Items: []
+  - m_Id: 4918701551009792
+    m_Key: dialogue.appliance_off
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

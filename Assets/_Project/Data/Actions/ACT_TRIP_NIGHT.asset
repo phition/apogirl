@@ -160,7 +160,6 @@ MonoBehaviour:
     LockActionId: 
     AwayFromBase: 1
     ClubActivity: 
-    BroadcastProgram: 
     MinFreePower: 0
     RequiresAppliance: 
     UpgradesPower: 0

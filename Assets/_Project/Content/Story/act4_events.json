@@ -1545,6 +1545,7 @@
       "Choices": [
         {
           "Id": "SEND",
+          "RequiresAppliance": "CONSOLE",
           "Effect": {
             "Hidden": [
               {
