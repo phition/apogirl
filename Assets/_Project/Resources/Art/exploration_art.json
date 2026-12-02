@@ -379,7 +379,7 @@
   {
    "Location": "LOC_PHARMACY",
    "Open": "prop_exit_glass",
-   "Locked": "prop_exit_glass_locked"
+   "Locked": "prop_exit_pharmacy_locked"
   },
   {
    "Location": "LOC_MART",
