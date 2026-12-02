@@ -56,7 +56,10 @@ namespace ApoGirl.Core.Planning
                 Category = action.Category,
                 HasCheck = action.HasCheck,
                 FatigueCost = action.FatigueCost,
-                StressCost = StressRules.HitAction(state, balance, action.StressCost),
+                // 실제 해결과 같게: 피로 비용을 먼저 더한 뒤의 보정, 좋아하는 과목은 덜 든다
+                StressCost = StressRules.HitActionAt(state, balance, action.StressCost,
+                    EchoRules.IsFavorite(state, balance, action) ? balance.FavoriteSubjectStressRelief : 0,
+                    Math.Min(balance.VitalMax, player.Vitals.Fatigue + action.FatigueCost), player.SleepDebt),
                 IsExpedition = action.IsExpedition,
                 ExpeditionTime = action.ExpeditionTime,
                 LocationId = action.LocationId,
@@ -77,16 +80,16 @@ namespace ApoGirl.Core.Planning
                 // 실제 해결 순서와 같게: 피로·스트레스 비용을 먼저 반영한 뒤 확률 계산
                 var fatigue = Math.Min(balance.VitalMax, player.Vitals.Fatigue + preview.FatigueCost);
                 var stress = Math.Min(balance.VitalMax, player.Vitals.Stress + preview.StressCost);
-                var key = action.Check.UsesProficiency ? action.Check.Proficiency.ToString() : "";
-                var chance = CheckResolver.ComputeChance(state, action.Check, balance, fatigue, stress) + TraitRules.Sum(state, db, TraitModifierKind.CheckBonus, key);
+                // 실제 판정(ActionResolver.CheckChance)과 같은 보정: 특성·시설·선생님 호감 구간·끓임 정수대, 제작은 작업대 Ⅱ
+                var chance = ActionResolver.CheckChanceAt(state, action, db, fatigue, stress);
                 if (action.IsCraft)
                 {
                     chance += Rules.CraftRules.WorkshopBonus(state, balance);
                 }
 
-                chance += Rules.PurifyRules.CheckBonus(state, balance, action);
                 preview.SuccessChance = Math.Min(Math.Max(chance, balance.CheckMinChance), balance.CheckMaxChance);
-                preview.GreatSuccessChance = preview.SuccessChance * (balance.GreatSuccessRatio + TraitRules.Sum(state, db, TraitModifierKind.GreatSuccessBonus));
+                preview.GreatSuccessChance = preview.SuccessChance * (balance.GreatSuccessRatio + TraitRules.Sum(state, db, TraitModifierKind.GreatSuccessBonus)
+                                                                      + MentorBondRules.GreatSuccessBonus(state, action, balance));
             }
 
             if (action.IsCraft)

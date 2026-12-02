@@ -502,6 +502,7 @@
     "plan.slot_title": "{0}요일 {1} · {2}",
     "plan.slot_empty_rest": "빈 칸 (쉬는 것으로 봄)",
     "plan.slot_teacher": "선생님: {0}",
+    "plan.slot_chance": "이 칸의 성공 확률 {0}% (대성공 {1}%)",
     "plan.slot_flow": "피로 {0}→{1} · 스트레스 {2}→{3} · 수면 부채 {4}",
     "plan.slot_flow_rough": "피로 {0}→{1} · 스트레스 {2}→{3} · 수면 부채 {4} (탐험은 대략)",
     "plan.memo_where": "{0}요일 {1} · ",

@@ -119,9 +119,48 @@ namespace ApoGirl.Tests.EditMode
             var preview = ActionPreviewer.Preview(_state, _db, TestContent.Humanities);
 
             var action = _db.GetAction(TestContent.Humanities);
-            var expected = CheckResolver.ComputeChance(_state, action.Check, _db.Balance, action.FatigueCost, 30 + ApoGirl.Core.Rules.StressRules.HitAction(_state, _db.Balance, action.StressCost));
+            // 실제 해결 순서: 피로 비용 → (오른 피로로 보정한) 스트레스 비용 → 판정
+            var stress = 30 + StressRules.HitActionAt(_state, _db.Balance, action.StressCost, 0, action.FatigueCost, _state.Player.SleepDebt);
+            var expected = CheckResolver.ComputeChance(_state, action.Check, _db.Balance, action.FatigueCost, stress);
             Assert.AreEqual(expected, preview.SuccessChance, 1e-6f);
             Assert.AreEqual(expected * _db.Balance.GreatSuccessRatio, preview.GreatSuccessChance, 1e-6f);
+        }
+
+        [Test]
+        public void Preview_IncludesTeacherBondBonus()
+        {
+            // 선생님이 가르치는 수업: 호감 구간의 판정 보너스가 카드 확률에도 들어간다 (실제 판정과 같게)
+            _state.Teacher.Affinity = 0;
+            var low = ActionPreviewer.Preview(_state, _db, TestContent.Humanities).SuccessChance;
+            _state.Teacher.Affinity = 80;
+            var high = ActionPreviewer.Preview(_state, _db, TestContent.Humanities);
+            var action = _db.GetAction(TestContent.Humanities);
+            var bonus = MentorBondRules.CheckBonus(_state, action, _db.Balance);
+            Assert.Greater(bonus, 0f);
+            Assert.AreEqual(Math.Min(low + bonus, _db.Balance.CheckMaxChance), high.SuccessChance, 1e-5f);
+            var great = _db.Balance.GreatSuccessRatio + MentorBondRules.GreatSuccessBonus(_state, action, _db.Balance);
+            Assert.AreEqual(high.SuccessChance * great, high.GreatSuccessChance, 1e-5f);
+        }
+
+        [Test]
+        public void Forecast_SlotChance_FollowsAccumulatedFatigue()
+        {
+            // 낮 칸마다 같은 수업: 첫 칸은 카드 확률과 같고, 뒤 칸은 앞 칸까지 쌓인 피로·스트레스·수면 부채로 계산한다
+            var dayHumanities = Enumerable.Range(0, WeekPlan.SlotCount)
+                .Select(i => CalendarRules.PhaseOf(i) == DayPhase.Day ? TestContent.Humanities : "").ToList();
+            var forecast = WeekForecast.Project(_state, _db, dayHumanities);
+            var first = forecast.Slots[0];
+            var preview = ActionPreviewer.Preview(_state, _db, TestContent.Humanities);
+            Assert.AreEqual(preview.SuccessChance, first.Chance, 1e-5f);
+            Assert.Greater(first.GreatChance, 0f);
+            Assert.AreEqual(-1f, forecast.Slots[1].Chance); // 밤 휴식: 판정 없음
+
+            var action = _db.GetAction(TestContent.Humanities);
+            var k = Enumerable.Range(1, WeekPlan.SlotCount - 1).First(i => CalendarRules.PhaseOf(i) == DayPhase.Day);
+            var before = forecast.Slots[k - 1];
+            var fatigue = Math.Min(_db.Balance.VitalMax, before.Fatigue + action.FatigueCost);
+            var stress = Math.Min(_db.Balance.VitalMax, before.Stress + StressRules.HitActionAt(_state, _db.Balance, action.StressCost, 0, fatigue, before.SleepDebt));
+            Assert.AreEqual(ActionResolver.CheckChanceAt(_state, action, _db, fatigue, stress), forecast.Slots[k].Chance, 1e-5f);
         }
 
         [Test]

@@ -10263,6 +10263,10 @@ MonoBehaviour:
     m_Key: craft.effect.SCARECROW_BELL
     m_Metadata:
       m_Items: []
+  - m_Id: 4870007048912896
+    m_Key: plan.slot_chance
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

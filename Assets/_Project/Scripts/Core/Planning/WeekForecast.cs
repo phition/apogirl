@@ -22,6 +22,12 @@ namespace ApoGirl.Core.Planning
         /// <summary>탐험처럼 무작위가 커서 "대략"인 칸.</summary>
         public bool Uncertain;
 
+        /// <summary>이 칸의 판정 성공 확률 (앞 칸들에서 쌓인 피로·스트레스로 계산). 판정이 없거나 제작이면 −1.</summary>
+        public float Chance = -1f;
+
+        /// <summary>그중 대성공 확률.</summary>
+        public float GreatChance;
+
         /// <summary>이 칸에서 오를 능력치 기대값 (StatType 순서).</summary>
         public readonly float[] Gains = new float[WeekForecast.StatCount];
     }
@@ -212,6 +218,8 @@ namespace ApoGirl.Core.Planning
                 chance = affordable ? Chance(state, db, action, fatigue, stress) : 0f;
                 great = balance.GreatSuccessRatio + TraitRules.Sum(state, db, TraitModifierKind.GreatSuccessBonus)
                                                   + MentorBondRules.GreatSuccessBonus(state, action, balance);
+                slot.Chance = chance;
+                slot.GreatChance = chance * great;
             }
 
             if (action.IsCraft && CraftRules.CheckStart(state, db, action) != CraftBlock.None)
@@ -262,16 +270,8 @@ namespace ApoGirl.Core.Planning
         }
 
         /// <summary>판정 확률 (ActionResolver.CheckChance와 같은 보정, 피로·스트레스는 예측값).</summary>
-        private static float Chance(GameState state, IDefinitionDatabase db, ActionDef action, int fatigue, int stress)
-        {
-            var balance = db.Balance;
-            var key = action.Check.UsesProficiency ? action.Check.Proficiency.ToString() : "";
-            var chance = CheckResolver.ComputeChance(state, action.Check, balance, fatigue, stress)
-                         + TraitRules.Sum(state, db, TraitModifierKind.CheckBonus, key)
-                         + MentorBondRules.CheckBonus(state, action, balance)
-                         + PurifyRules.CheckBonus(state, balance, action);
-            return Math.Min(Math.Max(chance, balance.CheckMinChance), balance.CheckMaxChance);
-        }
+        private static float Chance(GameState state, IDefinitionDatabase db, ActionDef action, int fatigue, int stress) =>
+            ActionResolver.CheckChanceAt(state, action, db, fatigue, stress);
 
         private static float VitalOf(GameEffect effect, VitalType vital, float recovery)
         {

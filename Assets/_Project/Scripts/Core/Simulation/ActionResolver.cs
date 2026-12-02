@@ -150,10 +150,14 @@ namespace ApoGirl.Core.Simulation
         }
 
         /// <summary>판정 확률: 기본 공식 + 특성 보정 (M4).</summary>
-        public static float CheckChance(GameState state, ActionDef action, IDefinitionDatabase db)
+        public static float CheckChance(GameState state, ActionDef action, IDefinitionDatabase db) =>
+            CheckChanceAt(state, action, db, state.Player.Vitals.Fatigue, state.Player.Vitals.Stress);
+
+        /// <summary>피로·스트레스를 따로 준 판정 확률 (팔레트 카드·흐름 예측이 실제 판정과 같은 보정을 쓰도록).</summary>
+        public static float CheckChanceAt(GameState state, ActionDef action, IDefinitionDatabase db, int fatigue, int stress)
         {
             var balance = db.Balance;
-            var chance = CheckResolver.ComputeChance(state, action.Check, balance);
+            var chance = CheckResolver.ComputeChance(state, action.Check, balance, fatigue, stress);
             var key = action.Check.UsesProficiency ? action.Check.Proficiency.ToString() : "";
             chance += TraitRules.Sum(state, db, TraitModifierKind.CheckBonus, key);
             chance += MentorBondRules.CheckBonus(state, action, balance); // 기획 C.1: 선생님 호감 구간

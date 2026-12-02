@@ -1524,6 +1524,12 @@ namespace ApoGirl.Presentation.Screens
                 lines.Add(Loc.F("plan.slot_teacher", TeacherText.Note(reason, balance)));
             }
 
+            // 이 칸의 판정 확률: 앞 칸들에서 쌓인 피로·스트레스로 (팔레트 카드는 지금 상태 기준)
+            if (p.Chance >= 0f)
+            {
+                lines.Add(Loc.F("plan.slot_chance", Math.Round(p.Chance * 100f), Math.Round(p.GreatChance * 100f)));
+            }
+
             lines.Add(Loc.F(p.Uncertain ? "plan.slot_flow_rough" : "plan.slot_flow", beforeFatigue, p.Fatigue, beforeStress, p.Stress, p.SleepDebt));
             var gains = Enumerable.Range(0, WeekForecast.StatCount).Where(s => p.Gains[s] >= 0.05f)
                 .Select(s => UiText.Stat((StatType)s) + " +" + p.Gains[s].ToString("0.#")).ToList();
