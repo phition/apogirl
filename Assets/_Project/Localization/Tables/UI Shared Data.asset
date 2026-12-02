@@ -10175,6 +10175,94 @@ MonoBehaviour:
     m_Key: teacher.why.tidy_music
     m_Metadata:
       m_Items: []
+  - m_Id: 4846720382156800
+    m_Key: craft.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071360
+    m_Key: craft.effect.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071361
+    m_Key: craft.effect.bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071362
+    m_Key: craft.effect.weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071363
+    m_Key: craft.effect.armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071364
+    m_Key: craft.effect.wear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071365
+    m_Key: craft.effect.slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071366
+    m_Key: craft.effect.noisy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071367
+    m_Key: craft.effect.decoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071368
+    m_Key: craft.effect.decoy_delay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071369
+    m_Key: craft.effect.maintain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071370
+    m_Key: craft.effect.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071371
+    m_Key: craft.effect.WORKBENCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071372
+    m_Key: craft.effect.WORKBENCH_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071373
+    m_Key: craft.effect.SAND_FILTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071374
+    m_Key: craft.effect.BOIL_STATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071375
+    m_Key: craft.effect.AUTO_PURIFIER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071376
+    m_Key: craft.effect.ROOF_GARDEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071377
+    m_Key: craft.effect.GREENHOUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071378
+    m_Key: craft.effect.SPRINKLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071379
+    m_Key: craft.effect.SCARECROW_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4846720445071380
+    m_Key: craft.effect.SCARECROW_BELL
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
