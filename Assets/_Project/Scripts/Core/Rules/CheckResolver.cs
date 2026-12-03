@@ -43,6 +43,7 @@ namespace ApoGirl.Core.Rules
             chance -= stress * balance.StressCheckPenaltyPerPoint;
             chance -= fatigue * balance.FatigueCheckPenaltyPerPoint;
             chance -= StatRules.StageValue(balance.SleepDebtCheckPenalty, player.SleepDebt);
+            chance -= IllnessRules.CheckPenalty(state, balance); // 병 (Docs/PROPOSAL_ILLNESS.md 4.2)
 
             return (float)Math.Min(Math.Max(chance, balance.CheckMinChance), balance.CheckMaxChance);
         }

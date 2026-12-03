@@ -265,7 +265,7 @@ namespace ApoGirl.Core.Planning
                                                           + VitalOf(action.OnFailure, VitalType.Fatigue, recovery) * (1f - hit)), balance);
                 stress = Clamp(stress + (int)Math.Round(VitalOf(action.OnSuccess, VitalType.Stress, recovery) * hit
                                                         + VitalOf(action.OnFailure, VitalType.Stress, recovery) * (1f - hit)), balance);
-                stress = Clamp(stress - (int)Math.Round(StressRules.RestRelief(balance, action) * recovery, MidpointRounding.AwayFromZero), balance);
+                stress = Clamp(stress - (int)Math.Round(StressRules.RestRelief(state, balance, action) * recovery, MidpointRounding.AwayFromZero), balance);
             }
         }
 

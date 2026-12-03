@@ -49,6 +49,12 @@ namespace ApoGirl.Core.Definitions
         /// <summary>부상 중이면 의약품을 써서 치유한다 (응급처치 수업 성공 등, 의약품이 없으면 그대로).</summary>
         public bool TreatInjury;
 
+        /// <summary>
+        /// 앓는 병을 의약품으로 고친다 (치료 행동 ACT_TREAT_ILLNESS): "Cure" 낫게 / "CureCheap" 낫게 하고 의학 숙련이 높으면 약 1 덜 /
+        /// "Ease" 약은 쓰고 한 단계만 내린다. 빈 칸이면 안 함. 약이 모자라면 그대로 (IllnessRules.Treat).
+        /// </summary>
+        public string TreatIllness = "";
+
         /// <summary>요리를 만든다 (0 = 안 함, 1 = 숙련에 맞는 요리, 2 = 한 단계 위). CookingRules.</summary>
         public int CookDish;
 
@@ -115,6 +121,7 @@ namespace ApoGirl.Core.Definitions
             Traps += other.Traps;
             Factions.AddRange(other.Factions);
             if (!string.IsNullOrEmpty(other.IntrusionResponse)) IntrusionResponse = other.IntrusionResponse;
+            if (!string.IsNullOrEmpty(other.TreatIllness)) TreatIllness = other.TreatIllness;
             return this;
         }
     }

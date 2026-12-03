@@ -108,6 +108,13 @@ namespace ApoGirl.Core.State
         Cold,
     }
 
+    /// <summary>병의 단계 (Docs/PROPOSAL_ILLNESS.md 4.3). 가벼움에서 시작해 심해지고, 심함은 며칠 뒤 가벼움으로 내려온다.</summary>
+    public enum IllnessStage
+    {
+        Mild,
+        Severe,
+    }
+
     /// <summary>게임 진행 상태.</summary>
     public enum GameStatus
     {

@@ -123,7 +123,7 @@ namespace ApoGirl.Core.Planning
                 }
             }
 
-            preview.StressRelief += (int)Math.Round(StressRules.RestRelief(balance, action) * recovery, MidpointRounding.AwayFromZero);
+            preview.StressRelief += (int)Math.Round(StressRules.RestRelief(state, balance, action) * recovery, MidpointRounding.AwayFromZero);
 
             if (!preview.Affordable)
             {

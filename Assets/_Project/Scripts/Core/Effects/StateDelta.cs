@@ -37,6 +37,10 @@ namespace ApoGirl.Core.Effects
         public int SleepDebt;
         public int Conscience;
 
+        /// <summary>약(또는 쉬기)으로 고치거나 내린 병 ID, 약이 모자라 못 고쳤을 때 모자란 수 (IllnessRules.Treat).</summary>
+        public string IllnessTreated = "";
+        public int IllnessMedicineShort;
+
         public void AddStat(StatType type, int amount) => Add(Stats, type, amount);
 
         public void AddVital(VitalType type, int amount) => Add(Vitals, type, amount);
@@ -80,6 +84,8 @@ namespace ApoGirl.Core.Effects
             PowerRestored |= other.PowerRestored;
             SleepDebt += other.SleepDebt;
             Conscience += other.Conscience;
+            if (!string.IsNullOrEmpty(other.IllnessTreated)) IllnessTreated = other.IllnessTreated;
+            IllnessMedicineShort = System.Math.Max(IllnessMedicineShort, other.IllnessMedicineShort);
         }
 
         private static void Add<TKey>(Dictionary<TKey, int> map, TKey key, int amount)

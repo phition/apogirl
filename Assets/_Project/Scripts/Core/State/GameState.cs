@@ -9,7 +9,7 @@ namespace ApoGirl.Core.State
     public sealed class GameState
     {
         /// <summary>현재 세이브 포맷 버전. 마이그레이션 시 증가시킨다.</summary>
-        public const int CurrentSaveVersion = 18;
+        public const int CurrentSaveVersion = 19;
 
         public int SaveVersion { get; set; } = CurrentSaveVersion;
         public GameStatus Status { get; set; } = GameStatus.Playing;
@@ -216,6 +216,42 @@ namespace ApoGirl.Core.State
 
         /// <summary>트라우마 회복 진행 (주). TraumaRecoveryWeeks에 닿으면 1단계 회복. 다시 맞으면 0.</summary>
         public int TraumaCareProgress { get; set; }
+
+        /// <summary>병 (부상과 따로, Docs/PROPOSAL_ILLNESS.md). 세는 곳은 IllnessRules. v18에서 추가.</summary>
+        public IllnessState Illness { get; set; } = new IllnessState();
+    }
+
+    /// <summary>
+    /// 병 하나의 상태 (한 번에 하나, 결정 I2). 앓는 동안 깃발 BalanceConfig.IllFlag가 함께 켜진다 (치료 행동 해금·대본).
+    /// 예고(Pending)는 걸리기 전날 아침의 조짐으로, 다음 아침에 병이 된다 (그 밤에 쉬면 반쯤 피한다).
+    /// </summary>
+    public sealed class IllnessState
+    {
+        /// <summary>앓는 병 ID (BalanceConfig.Illnesses), 없으면 빈 칸.</summary>
+        public string Id { get; set; } = "";
+
+        public IllnessStage Stage { get; set; }
+
+        /// <summary>가벼움이 저절로 낫기까지 남은 날.</summary>
+        public int DaysLeft { get; set; }
+
+        /// <summary>심함으로 지낸 날 (IllSevereEaseDays에 닿으면 가벼움으로 내려온다).</summary>
+        public int SevereDays { get; set; }
+
+        /// <summary>이번 병으로 앓은 날 (결과 한 줄·결산).</summary>
+        public int DaysIll { get; set; }
+
+        /// <summary>내일 아침 걸릴 병 (오늘 조짐만 보인 것), 없으면 빈 칸.</summary>
+        public string Pending { get; set; } = "";
+
+        /// <summary>오늘 무리했는가 (탐험·피로 큰 행동·제작). 다음 아침 심해짐 판정에 쓰고 지운다.</summary>
+        public bool Strained { get; set; }
+
+        /// <summary>지난밤 칸이 휴식이었는가 (밤 칸이 끝날 때 적는다).</summary>
+        public bool RestedLastNight { get; set; }
+
+        /// <summary>병 ID → 이 주차까지는 다시 걸리지 않는다 (나은 뒤 짧은 면역).</summary>
+        public Dictionary<string, int> ImmuneUntil { get; set; } = new Dictionary<string, int>();
     }
 
     /// <summary>0막 프롤로그에서 정해지는 인적 사항 (문서 7.1).</summary>
@@ -323,6 +359,12 @@ namespace ApoGirl.Core.State
 
         /// <summary>식량 줄: 이번 주 아무도 거두지 못한 밭 식량 (주간 정산 때 GardenUnpickedRate만큼 거둔다). v16에서 추가.</summary>
         public float GardenUnpicked { get; set; }
+
+        /// <summary>지난 주간 정산에서 상한 식량 (다음 주 식중독 배율). v18에서 추가.</summary>
+        public int LastSpoiled { get; set; }
+
+        /// <summary>지난 주간 정산에서 겨울 난방 연료가 모자랐는가 (다음 주 독감 배율). v18에서 추가.</summary>
+        public bool LastNoHeat { get; set; }
     }
 
     public sealed class ItemStack
@@ -418,6 +460,11 @@ namespace ApoGirl.Core.State
 
         /// <summary>깊은 층에 들어가 본 지역 ID.</summary>
         public HashSet<string> DeepVisited { get; set; } = new HashSet<string>();
+
+        /// <summary>병에 걸린 횟수, 앓은 날, 병에 쓴 의약품 (v18, 엔딩 조건에는 쓰지 않는다).</summary>
+        public int IllCount { get; set; }
+        public int IllDays { get; set; }
+        public int MedicineOnIllness { get; set; }
     }
 
     public sealed class ExplorationStats

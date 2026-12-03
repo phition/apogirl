@@ -92,6 +92,9 @@ namespace ApoGirl.Core.Simulation
         /// <summary>이번 슬롯(또는 이벤트)에서 새로 부상을 입었으면 상처 감염량 (아니면 0).</summary>
         public int WoundInfection;
 
+        /// <summary>이 칸 아침의 병 소식 (낮 칸만, Docs/PROPOSAL_ILLNESS.md). 밤 칸은 null.</summary>
+        public IllnessMorning Illness;
+
         /// <summary>탐험에서 다쳤지만 응급 치료로 마무리했다 (응급처치 숙련, 부상까지는 아님).</summary>
         public bool FirstAidPatched;
 
@@ -238,6 +241,8 @@ namespace ApoGirl.Core.Simulation
                 var savingStep = (calendar.Week - 1) * (CalendarState.DaysPerWeek / 2) + calendar.Day / 2;
                 outcome.DietShort = UpkeepRules.ApplyMorning(
                     _state, Balance, delta, _random, TraitRules.Spread(TraitRules.Sum(_state, _db, TraitModifierKind.FoodSaving), savingStep));
+                // 병: 아침 식사 뒤 — 앓으면 진행, 어제 조짐이 있었으면 발병, 아니면 내일의 병을 굴린다 (따로 뽑은 난수)
+                outcome.Illness = IllnessRules.Morning(_state, Balance, delta);
             }
 
             // 동료 탐험: 낮 칸 시작에 나가고, 그날 밤 칸 시작에 돌아온다
@@ -248,6 +253,7 @@ namespace ApoGirl.Core.Simulation
             {
                 // 밤이 시작되기 전: 포만·수분이 하루치 빠진다
                 UpkeepRules.ApplyEvening(_state, Balance, delta);
+                IllnessRules.Evening(_state, Balance, delta);   // 병이 심한 날 밤
             }
 
             outcome.HpBefore = player.Vitals.Hp;
@@ -356,6 +362,7 @@ namespace ApoGirl.Core.Simulation
             }
 
             player.LastSlotWasExpedition = action.IsExpedition;
+            IllnessRules.OnSlotResolved(_state, Balance, action, calendar.Phase);   // 무리했는가·지난밤에 쉬었는가 (병 진행·굴림)
 
             // M4: 실행 횟수, 위협도, 밤 습격
             _state.Exploration.ActionCounts.TryGetValue(action.Id, out var count);
