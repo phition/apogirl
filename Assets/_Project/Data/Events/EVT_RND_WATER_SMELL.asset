@@ -64,6 +64,7 @@ MonoBehaviour:
       TeacherMobility: 0
       RestorePower: 0
       TreatInjury: 0
+      TreatIllness: 
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1
@@ -132,6 +133,7 @@ MonoBehaviour:
         TeacherMobility: 0
         RestorePower: 0
         TreatInjury: 0
+        TreatIllness: 
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -163,6 +165,7 @@ MonoBehaviour:
         TeacherMobility: 0
         RestorePower: 0
         TreatInjury: 0
+        TreatIllness: 
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -228,6 +231,7 @@ MonoBehaviour:
         TeacherMobility: 0
         RestorePower: 0
         TreatInjury: 0
+        TreatIllness: 
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -259,6 +263,7 @@ MonoBehaviour:
         TeacherMobility: 0
         RestorePower: 0
         TreatInjury: 0
+        TreatIllness: 
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
