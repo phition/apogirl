@@ -530,7 +530,7 @@ namespace ApoGirl.Presentation.Screens
                 var teacherIll = PeopleUi.IllnessLine(state, balance, id);
                 if (teacherIll.Length > 0)
                 {
-                    yield return new Flag(teacherIll, "status.ill", FlagKind.Bad);
+                    yield return new Flag(teacherIll, IllnessText.IconKey(CompanionIllnessRules.Of(state, id)?.Id), FlagKind.Bad);
                 }
 
                 yield break;
@@ -557,7 +557,7 @@ namespace ApoGirl.Presentation.Screens
             var ill = PeopleUi.IllnessLine(state, balance, id);
             if (ill.Length > 0)
             {
-                yield return new Flag(ill, "status.ill", FlagKind.Bad);
+                yield return new Flag(ill, IllnessText.IconKey(CompanionIllnessRules.Of(state, id)?.Id), FlagKind.Bad);
             }
 
             if (npc.Isolated)

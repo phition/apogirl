@@ -167,6 +167,12 @@ namespace ApoGirl.Core.Simulation.Bots
         public readonly Dictionary<string, int> CraftCounts = new Dictionary<string, int>();
         public int Crafts;
 
+        /// <summary>질병 P5: 병 기록 (BotIllness.Track).</summary>
+        public readonly BotIllnessStats Illness = new BotIllnessStats();
+
+        /// <summary>질병 P5: 이 판 전략의 약 쓰기 (BotStrategyDef.TreatIllness).</summary>
+        public string TreatIllness = BotIllness.Always;
+
         public bool Survived => Status == GameStatus.Rescued;
     }
 
@@ -218,12 +224,17 @@ namespace ApoGirl.Core.Simulation.Bots
             var result = new BotRunResult
             {
                 StrategyId = strategy.Id, Seed = seed, BloodType = profile.BloodType, Personality = profile.PersonalityType,
+                TreatIllness = BotIllness.ModeOf(strategy),
             };
 
             var expeditions = new HeadlessExpeditionRunner(db, new BotEncounterChooser(strategy.EncounterFirstChoiceWeight));
             var chooser = new BotEventChooser(config.CommonChoiceBias.Concat(strategy.ChoiceBias), botRandom);
             var runner = new WeekRunner(state, db, new SeededRandom(state.Rng), expeditions, chooser) { AutoIntel = true };
-            runner.SlotResolved += outcome => Record(result, outcome);
+            runner.SlotResolved += outcome =>
+            {
+                Record(result, outcome);
+                BotIllness.Track(result.Illness, outcome, state, db.Balance);
+            };
 
             var intro = db.Balance.IntroEventId;
             if (!string.IsNullOrEmpty(intro) && db.TryGetEvent(intro, out _))
@@ -243,9 +254,11 @@ namespace ApoGirl.Core.Simulation.Bots
                 else
                 {
                     BotPlanner.Plan(state, db, config, strategy, botRandom);
+                    BotIllness.Plan(state, db, config, strategy, botRandom);
                 }
 
                 ChooseDiet(state, db, strategy);
+                result.Illness.MedicineGiven += BotIllness.Care(state, db, strategy);   // 배분 화면: 약 아끼기·앓는 동료에게 약
 
                 var shownAtStart = EventsShown(state);
                 runner.PrepareWeek();
@@ -503,6 +516,7 @@ namespace ApoGirl.Core.Simulation.Bots
             result.TeacherCured = flags.Contains(InfectionRules.FlagTeacherCured);
             result.FinalChoice = string.Join("+", FinalChoiceFlags.Where(flags.Contains));
             result.Cds = CdRules.Count(state);
+            result.Illness.Medicine = state.Records.MedicineOnIllness;
             result.ClubSessions = state.Npcs.Values.Sum(n => n.ClubCounts.Values.Sum());
             result.ClubScenes = state.Flags.Count(f => f.StartsWith("CLUB_BOND_", StringComparison.Ordinal));
 

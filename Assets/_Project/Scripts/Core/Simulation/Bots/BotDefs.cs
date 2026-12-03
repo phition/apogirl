@@ -91,6 +91,9 @@ namespace ApoGirl.Core.Simulation.Bots
         /// <summary>밤 칸에 창고의 휴대 허수아비 하나를 챙긴다 (제작 P7, BotCraft.ChooseCarry → 헤드리스 HeadlessDecoyNightDown).</summary>
         public bool UseDecoyAtNight = true;
 
+        /// <summary>질병 P5 (BotIllness): 병을 약으로 고치는가 — "Always"(기본: 밤 휴식·치료 행동·동료 배분 모두), "SevereOnly"(심할 때만), "Never"(약을 아낀다).</summary>
+        public string TreatIllness = BotIllness.Always;
+
         /// <summary>선생님 추천 편성 그대로 계획한다 (TeacherPlanner, 고정 시간표 기본값). 선생님이 없는 주는 Day·Night 칸과 규칙.</summary>
         public bool TeacherPlan;
     }

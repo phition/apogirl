@@ -2241,6 +2241,22 @@
       "Image": "icon_status_minor_wound"
     },
     {
+      "Key": "status.ill",
+      "Image": "icon_status_ill"
+    },
+    {
+      "Key": "status.ill_FLU",
+      "Image": "icon_status_ill"
+    },
+    {
+      "Key": "status.ill_FOOD_POISON",
+      "Image": "icon_status_ill_food_poison"
+    },
+    {
+      "Key": "status.ill_ACHE",
+      "Image": "icon_status_ill_ache"
+    },
+    {
       "Key": "ctl.stay_home",
       "Image": "icon_stay_home"
     },

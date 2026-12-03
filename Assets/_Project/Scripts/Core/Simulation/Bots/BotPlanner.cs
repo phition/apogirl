@@ -283,6 +283,11 @@ namespace ApoGirl.Core.Simulation.Bots
                     errors.Add($"{strategy.Id}: 낮·밤 칸은 각각 {CalendarState.DaysPerWeek}개여야 함");
                 }
 
+                if (!BotIllness.Modes.Contains(BotIllness.ModeOf(strategy)))
+                {
+                    errors.Add($"{strategy.Id}: TreatIllness '{strategy.TreatIllness}'는 {string.Join("·", BotIllness.Modes)} 중 하나여야 함");
+                }
+
                 for (var i = 0; i < strategy.Day.Count; i++) CheckCandidates($"{strategy.Id} D{i + 1}", strategy.Day[i]);
                 for (var i = 0; i < strategy.Night.Count; i++) CheckCandidates($"{strategy.Id} N{i + 1}", strategy.Night[i]);
                 CheckRules(strategy.Id, strategy.Rules);

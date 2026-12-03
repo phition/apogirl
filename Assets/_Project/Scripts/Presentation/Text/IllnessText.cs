@@ -96,6 +96,20 @@ namespace ApoGirl.Presentation.Text
         }
 
         /// <summary>미니 상태판·생활기록부의 한 줄: 앓는 병(단계·며칠째) 또는 조짐. 없으면 "". severe는 붉게, 아니면 주의 색.</summary>
+        /// <summary>병 아이콘 키 (질병 P5): 병마다 그림이 있으면 status.ill_{병}, 없으면(몸살 등·조짐) 공통 status.ill.</summary>
+        public static string IconKey(string illnessId)
+        {
+            var key = "status.ill_" + illnessId;
+            return !string.IsNullOrEmpty(illnessId) && Art.StoryArt.Icon(key) != null ? key : "status.ill";
+        }
+
+        /// <summary>주인공의 지금 병 아이콘 키 (앓지 않으면 조짐의 병, 그것도 없으면 공통).</summary>
+        public static string IconKey(GameState state)
+        {
+            var illness = state?.Player?.Illness;
+            return IconKey(IllnessRules.IsIll(state) ? illness.Id : illness?.Pending);
+        }
+
         public static string Flag(GameState state, out bool severe)
         {
             severe = false;

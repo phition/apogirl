@@ -316,6 +316,7 @@ namespace ApoGirl.Presentation.Screens
             _illness.text = ill;
             _illness.EnableInClassList("hidden", ill.Length == 0);
             _illness.EnableInClassList("warn", !severe);
+            StoryArt.SetIcon(_illness, ill.Length == 0 ? null : StoryArt.Icon(IllnessText.IconKey(state)), 16f);   // 질병 P5: 병마다 아이콘
             var symptom = InfectionRules.SymptomLevel(state);
             _symptom.text = Loc.T("symptom." + symptom);
             _symptom.EnableInClassList("hidden", symptom == 0);

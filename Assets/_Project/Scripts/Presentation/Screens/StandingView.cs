@@ -241,6 +241,9 @@ namespace ApoGirl.Presentation.Screens
     /// <summary>입상 조각 고르기 (규칙은 표의 수치를 따른다).</summary>
     public static class StandingRules
     {
+        /// <summary>입상 조각 그림이 있는가 (Standing/stand_{name}).</summary>
+        private static bool HasPiece(StandingConfig config, string name) => StoryArt.Load(config.Folder + "/stand_" + name) != null;
+
         public static StandingLook Choose(GameState state, BalanceConfig balance, StandingConfig config, bool hasWarnings)
         {
             var look = new StandingLook();
@@ -265,8 +268,8 @@ namespace ApoGirl.Presentation.Screens
             var stress = player.Vitals.GetVital(VitalType.Stress);
             var threshold = DerivedStats.StressThreshold(state, balance);
             if (threshold > 0 && stress >= threshold * face.BlankStressRatio) look.Face = "blank";
-            else if (player.SleepDebt >= face.TiredSleepDebt || player.Vitals.GetVital(VitalType.Fatigue) >= face.TiredFatigue
-                     || IllnessRules.IsIll(state)) look.Face = "tired";   // 앓는 동안: 아픈 얼굴 그림이 올 때까지 지친 얼굴을 빌린다
+            else if (IllnessRules.IsIll(state)) look.Face = HasPiece(config, "face_sick") ? "sick" : "tired";   // 앓는 동안: 아픈 얼굴(질병 P5), 그림이 없으면 지친 얼굴을 빌린다
+            else if (player.SleepDebt >= face.TiredSleepDebt || player.Vitals.GetVital(VitalType.Fatigue) >= face.TiredFatigue) look.Face = "tired";
             else if (stress >= face.SadStress) look.Face = "sad";
             else if (hasWarnings) look.Face = "worried";
             else if (stress < face.SmileStressBelow) look.Face = "smile";

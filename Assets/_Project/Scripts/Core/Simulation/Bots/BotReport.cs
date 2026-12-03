@@ -80,6 +80,7 @@ namespace ApoGirl.Core.Simulation.Bots
             var sb = new StringBuilder();
             sb.AppendLine("strategy,seed,blood,personality,status,end_week,end_cause,ending,category,day_exp,night_exp,downs,raids,raids_repelled,companions,events," +
                           "teacher_reinfected,teacher_alive,blood_known,need_pack,got_pack,cure_attempted,cured,final_choice,avg_sleep_debt,max_sleep_debt,final_food,final_water," +
+                          "ill_onsets,ill_days,ill_overlap_days,companion_ill_days,ill_medicine," +
                           "eligible_endings,flags," + string.Join(",", ValueNames));
             foreach (var r in runs)
             {
@@ -91,6 +92,7 @@ namespace ApoGirl.Core.Simulation.Bots
                     B(r.TeacherReinfected), B(r.TeacherAlive), B(r.TeacherBloodKnown), B(r.NeededBloodPack), B(r.GotBloodPack), B(r.CureAttempted), B(r.TeacherCured),
                     r.FinalChoice, F(r.Weeks.Count == 0 ? 0 : r.Weeks.Average(w => w.SleepDebt)), r.Weeks.Count == 0 ? 0 : r.Weeks.Max(w => w.SleepDebt),
                     last?.Food ?? 0, last?.Water ?? 0,
+                    r.Illness.PlayerOnsets.Values.Sum(), r.Illness.PlayerDays.Values.Sum(), r.Illness.OverlapDays, r.Illness.CompanionDays.Values.Sum(), r.Illness.Medicine,
                     string.Join(";", r.EligibleEndings), string.Join(";", r.TrackedFlags.OrderBy(f => f)),
                     string.Join(",", ValueNames.Select(n => r.FinalValues.TryGetValue(n, out var v) ? v.ToString(Inv) : ""))));
             }
@@ -410,6 +412,7 @@ namespace ApoGirl.Core.Simulation.Bots
 
             // 막 끝 자원 (13·26·39·52주)
             AppendCraft(sb, runs);
+            AppendIllness(sb, runs);
             AppendStress(sb, runs);
             AppendEvents(sb, runs);
 
@@ -664,6 +667,44 @@ namespace ApoGirl.Core.Simulation.Bots
             sb.AppendLine();
             sb.AppendLine("칸: 완성한 판 비율 (처음 완성한 주의 중앙값) · 판당 완성 횟수.");
             sb.AppendLine();
+        }
+
+        /// <summary>질병 P5: 전략별 병 (판 평균) — 주인공 발병·앓은 날·심한 날·부상과 겹친 날, 동료 발병·앓은 날, 병에 쓴 약.</summary>
+        private static void AppendIllness(StringBuilder sb, IReadOnlyList<BotRunResult> runs)
+        {
+            var ids = runs.SelectMany(r => r.Illness.PlayerOnsets.Keys.Concat(r.Illness.CompanionOnsets.Keys)).Distinct().OrderBy(k => k, StringComparer.Ordinal).ToList();
+            sb.AppendLine("## 질병 (질병 P5)");
+            sb.AppendLine();
+            sb.AppendLine("| 전략 | 약 쓰기 | 주인공 발병 | 앓은 날 | 심한 날 | 부상과 겹친 날 | 조짐 피함 | 동료 발병 | 동료 앓은 날 | 병에 쓴 약 (동료에게) |");
+            sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
+            foreach (var g in runs.GroupBy(r => r.StrategyId))
+            {
+                var list = g.Select(r => r.Illness).ToList();
+                sb.AppendLine($"| {g.Key} | {g.First().TreatIllness} | {F(list.Average(i => i.PlayerOnsets.Values.Sum()))} | {F(list.Average(i => i.PlayerDays.Values.Sum()))} " +
+                              $"| {F(list.Average(i => i.SevereDays))} | {F(list.Average(i => i.OverlapDays))} | {F(list.Average(i => i.OmensAvoided))} " +
+                              $"| {F(list.Average(i => i.CompanionOnsets.Values.Sum()))} | {F(list.Average(i => i.CompanionDays.Values.Sum()))} " +
+                              $"| {F(list.Average(i => i.Medicine))} ({F(list.Average(i => i.MedicineGiven))}) |");
+            }
+
+            sb.AppendLine();
+            if (ids.Count > 0)
+            {
+                sb.AppendLine("| 전략 | " + string.Join(" | ", ids) + " |");
+                sb.AppendLine("|---|" + string.Concat(ids.Select(_ => "---|")));
+                foreach (var g in runs.GroupBy(r => r.StrategyId))
+                {
+                    var list = g.Select(r => r.Illness).ToList();
+                    var cells = ids.Select(id =>
+                        $"{F(list.Average(i => BotIllnessStats.Get(i.PlayerOnsets, id)))}회 · {F(list.Average(i => BotIllnessStats.Get(i.PlayerDays, id)))}일 " +
+                        $"(심해짐 {F(list.Average(i => BotIllnessStats.Get(i.PlayerWorsened, id)))}) / 동료 {F(list.Average(i => BotIllnessStats.Get(i.CompanionOnsets, id)))}회 · " +
+                        $"{F(list.Average(i => BotIllnessStats.Get(i.CompanionDays, id)))}일");
+                    sb.AppendLine($"| {g.Key} | " + string.Join(" | ", cells) + " |");
+                }
+
+                sb.AppendLine();
+                sb.AppendLine("칸: 주인공 걸린 횟수 · 앓은 날 (심해진 횟수) / 동료·선생님 걸린 횟수 · 앓은 날(사람 × 날), 모두 판 평균.");
+                sb.AppendLine();
+            }
         }
 
         private static string Rate(IReadOnlyCollection<BotExpeditionSample> list)
