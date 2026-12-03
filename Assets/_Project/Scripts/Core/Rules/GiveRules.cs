@@ -16,6 +16,22 @@ namespace ApoGirl.Core.Rules
     {
         public const string TeacherId = EffectApplier.TeacherNpcId;
 
+        /// <summary>의약품을 무엇에 쓰는가 (Give·Blocker의 itemId, 질병 P3): 병 / 다친 데. 비우면 병만 있을 때 병, 아니면 다친 데.</summary>
+        public const string MedicineForIllness = "illness";
+        public const string MedicineForInjury = "injury";
+
+        /// <summary>다친 데가 있는 동료인가 (부상·가벼운 상처).</summary>
+        public static bool HasWound(GameState state, string id) =>
+            id != TeacherId && state.Npcs.TryGetValue(id ?? "", out var npc) && (npc.InjuredWeeks > 0 || npc.MinorWoundWeeks > 0);
+
+        /// <summary>이 의약품이 병을 고치는가.</summary>
+        public static bool MedicineTreatsIllness(GameState state, string id, string itemId) =>
+            CompanionIllnessRules.IsIll(state, id) && (itemId == MedicineForIllness || (itemId != MedicineForInjury && !HasWound(state, id)));
+
+        /// <summary>이번 의약품 주기의 값: 병이면 병값(최소 1), 아니면 1.</summary>
+        public static int MedicineCost(GameState state, BalanceConfig balance, string id, string itemId) =>
+            MedicineTreatsIllness(state, id, itemId) ? CompanionIllnessRules.MedicineCost(state, balance, id) : 1;
+
         /// <summary>배분 받을 수 있는 사람: 선생님(창고 문을 연 뒤, 살아 있을 때) + 합류한 동료.</summary>
         public static List<string> Recipients(GameState state, BalanceConfig balance)
         {
@@ -91,7 +107,7 @@ namespace ApoGirl.Core.Rules
                 case GiveKind.Water:
                     return state.Base.GetResource(ResourceType.Water) > 0 ? null : "give.blocked.no_water";
                 case GiveKind.Medicine:
-                    return state.Base.GetResource(ResourceType.Medicine) > 0 ? null : "give.blocked.no_medicine";
+                    return state.Base.GetResource(ResourceType.Medicine) >= MedicineCost(state, balance, id, itemId) ? null : "give.blocked.no_medicine";
                 default:
                     return !string.IsNullOrEmpty(itemId) && GiftCandidates(state, balance).Contains(itemId) ? null : "give.blocked.no_item";
             }
@@ -122,8 +138,16 @@ namespace ApoGirl.Core.Rules
                     body.Stress = ClampStress(body.Stress + balance.GiveWaterStress, balance);
                     break;
                 case GiveKind.Medicine:
-                    EffectApplier.ChangeResource(state, ResourceType.Medicine, -1, delta);
                     body.Stress = ClampStress(body.Stress + balance.GiveMedicineStress, balance);
+                    if (MedicineTreatsIllness(state, id, itemId))
+                    {
+                        // 질병 P3: 병값만큼 써서 병을 고친다 (다친 데는 다음 주에)
+                        CompanionIllnessRules.Treat(state, balance, id, delta);
+                        affinity = balance.GiveAffinityMedicineInjured;
+                        break;
+                    }
+
+                    EffectApplier.ChangeResource(state, ResourceType.Medicine, -1, delta);
                     if (id != TeacherId && state.Npcs[id].MinorWoundWeeks > 0)
                     {
                         state.Npcs[id].MinorWoundWeeks = 0;   // 동료 탐험의 가벼운 상처는 의약품이면 바로 낫는다
@@ -200,6 +224,8 @@ namespace ApoGirl.Core.Rules
                 {
                     stress += balance.ColdDailyStress;
                 }
+
+                stress += CompanionIllnessRules.DailyStress(state, balance, id);   // 질병 P3: 앓는 날
 
                 // 성격 F (프롤로그의 메아리): 호감이 높은 동료일수록 덜 오른다
                 body.Stress = ClampStress(body.Stress + EchoRules.CompanionStressRise(state, balance, id, stress), balance);

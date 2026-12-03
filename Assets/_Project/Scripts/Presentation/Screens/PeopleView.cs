@@ -38,6 +38,19 @@ namespace ApoGirl.Presentation.Screens
 
         public static string Name(string id) => Loc.T("npc." + id);
 
+        /// <summary>앓는 사람의 한 줄 "독감 앓는 중 (가벼움) · 2일째" (질병 P3). 앓지 않으면 "".</summary>
+        public static string IllnessLine(GameState state, BalanceConfig balance, string id)
+        {
+            var def = CompanionIllnessRules.Current(state, balance, id);
+            if (def == null)
+            {
+                return "";
+            }
+
+            var stage = CompanionIllnessRules.IsSevere(state, id) ? "Severe" : "Mild";
+            return Loc.F("people.ill", IllnessText.Name(def.Id), IllnessText.Stage(stage), CompanionIllnessRules.DaysIll(state, id));
+        }
+
         /// <summary>동아리 결과 한 줄들 (확장 7): 누구와, 좋아하는 활동이었는지, 개인 장면이 열렸는지.</summary>
         public static List<string> ClubLines(ClubOutcome club)
         {
@@ -352,6 +365,29 @@ namespace ApoGirl.Presentation.Screens
                 card.Add(club);
             }
 
+            // 질병 P3 격리: 앓는 동료를 따로 쉬게 한다 (옮음에서 빠지고 역할·함께한 시간이 없다). 끄기는 언제나
+            if (id != GiveRules.TeacherId && _session.IsPlanning && state.Npcs.TryGetValue(id, out var sick)
+                && (sick.Isolated || CompanionIllnessRules.IsIll(sick)))
+            {
+                var isolated = sick.Isolated;
+                var rest = new Button(() =>
+                {
+                    _session.SetIsolated(id, !isolated);
+                    Changed?.Invoke();
+                    if (Changed == null)
+                    {
+                        Refresh();
+                    }
+                })
+                {
+                    text = Loc.T(isolated ? "people.isolate_off" : "people.isolate_on"),
+                    tooltip = Loc.T("people.isolate_tip"),
+                };
+                rest.AddToClassList("person-stay");
+                rest.EnableInClassList("on", isolated);
+                card.Add(rest);
+            }
+
             // 동료 탐험: 계획 중에만 붙잡을 수 있다 (한 주만, 2주 연속이면 답답해한다)
             if (id != GiveRules.TeacherId && _session.IsPlanning && OutingRules.WantsOut(state, _session.Definitions, id))
             {
@@ -491,6 +527,12 @@ namespace ApoGirl.Presentation.Screens
                     yield return new Flag(Loc.T("teacher.stage." + Math.Min(stage, 4)), FlagKind.Bad);
                 }
 
+                var teacherIll = PeopleUi.IllnessLine(state, balance, id);
+                if (teacherIll.Length > 0)
+                {
+                    yield return new Flag(teacherIll, "status.ill", FlagKind.Bad);
+                }
+
                 yield break;
             }
 
@@ -511,6 +553,18 @@ namespace ApoGirl.Presentation.Screens
                 yield return new Flag(Loc.T("people.minor_wound"), "status.minor_wound", FlagKind.Bad);
             }
 
+            // 질병 P3: 앓는 중 (n일째), 따로 쉬는 중
+            var ill = PeopleUi.IllnessLine(state, balance, id);
+            if (ill.Length > 0)
+            {
+                yield return new Flag(ill, "status.ill", FlagKind.Bad);
+            }
+
+            if (npc.Isolated)
+            {
+                yield return new Flag(Loc.T("people.isolated"), FlagKind.Info);
+            }
+
             // 동아리 (확장 7): 한 번이라도 같이 해 봤으면 좋아하는 활동을 느낌 문구로
             var liked = ClubRules.LikedActivity(balance, id);
             if (liked.Length > 0 && npc.ClubCounts.Values.Sum() > 0)
@@ -528,7 +582,7 @@ namespace ApoGirl.Presentation.Screens
             // 역할 재기획: 적성은 느낌 문구로만, 정원을 넘었거나 방이 아직 없으면 그 사실만
             var db = _session.Definitions;
             var role = RoleRules.Find(db, npc.Role);
-            if (role != null)
+            if (role != null && !npc.Isolated)
             {
                 if (!RoleRules.IsActive(state, id, balance))
                 {
@@ -573,7 +627,7 @@ namespace ApoGirl.Presentation.Screens
     /// </summary>
     internal sealed class GiveSheetView
     {
-        private static readonly GiveKind[] BasicKinds = { GiveKind.Food, GiveKind.Water, GiveKind.Medicine };
+        private static readonly GiveKind[] BasicKinds = { GiveKind.Food, GiveKind.Water };
 
         private readonly GameSession _session;
         private readonly VisualElement _sheet;
@@ -674,6 +728,22 @@ namespace ApoGirl.Presentation.Screens
                 balance.DietShortStressMin, balance.DietShortStressMax));
             note.AddToClassList("give-diet-note");
             _diet.Add(note);
+
+            // 질병 P3: 약 아끼기 — 밤 휴식이 주인공의 병에 약을 자동으로 쓰지 않는다 (동료 몫으로 남긴다)
+            var save = new Button(() =>
+            {
+                _session.SetSaveMedicine(!state.SaveMedicine);
+                Build();
+            })
+            {
+                text = Loc.T(state.SaveMedicine ? "give.save_medicine.on" : "give.save_medicine.off"),
+                tooltip = Loc.T("give.save_medicine.tip"),
+            };
+            save.AddToClassList("give-choice");
+            save.AddToClassList("give-save-medicine");
+            save.EnableInClassList("selected", state.SaveMedicine);
+            StoryArt.SetIcon(save, StoryArt.Icon("res.Medicine"), 22f);
+            _diet.Add(save);
         }
 
         private VisualElement DietRow(GameState state, BalanceConfig balance, ResourceType resource, DietLevel current)
@@ -726,8 +796,10 @@ namespace ApoGirl.Presentation.Screens
             bond.AddToClassList("person-bond");
             info.Add(bond);
             var body = GiveRules.Body(state, id) ?? new BodyState();
+            var ill = PeopleUi.IllnessLine(state, balance, id);
             var condition = new Label(Loc.F("give.condition", body.Stress, UiText.Signed(body.Satiety), UiText.Signed(body.Hydration))
-                                      + (id != GiveRules.TeacherId && state.Npcs[id].InjuredWeeks > 0 ? "  " + Loc.F("people.injured", state.Npcs[id].InjuredWeeks) : ""));
+                                      + (id != GiveRules.TeacherId && state.Npcs[id].InjuredWeeks > 0 ? "  " + Loc.F("people.injured", state.Npcs[id].InjuredWeeks) : "")
+                                      + (ill.Length > 0 ? "  " + ill : ""));
             condition.AddToClassList("give-condition");
             info.Add(condition);
             row.Add(info);
@@ -739,6 +811,17 @@ namespace ApoGirl.Presentation.Screens
             foreach (var kind in BasicKinds)
             {
                 basics.Add(Choice(id, kind, ""));
+            }
+
+            // 의약품 (질병 P3): 병과 다친 데가 다 있으면 어느 쪽에 쓸지 고른다. 병에는 병값만큼
+            if (CompanionIllnessRules.IsIll(state, id) && GiveRules.HasWound(state, id))
+            {
+                basics.Add(Choice(id, GiveKind.Medicine, GiveRules.MedicineForInjury));
+                basics.Add(Choice(id, GiveKind.Medicine, GiveRules.MedicineForIllness));
+            }
+            else
+            {
+                basics.Add(Choice(id, GiveKind.Medicine, ""));
             }
 
             choices.Add(basics);
@@ -767,11 +850,12 @@ namespace ApoGirl.Presentation.Screens
         private Button Choice(string id, GiveKind kind, string itemId)
         {
             var key = (id, kind);
-            var selected = _picked.TryGetValue(key, out var pickedItem) && (kind != GiveKind.Gift || pickedItem == itemId);
+            var selected = _picked.TryGetValue(key, out var pickedItem) && (kind == GiveKind.Food || kind == GiveKind.Water || pickedItem == itemId);
             var blocker = selected ? null : Blocker(id, kind, itemId);
             var liked = kind == GiveKind.Gift && GiveRules.Likes(_session.Definitions.Balance, id, itemId);
             var text = kind == GiveKind.Gift
                 ? (liked ? "♥ " : "") + Loc.Item(itemId) + " " + Loc.F("give.have", ItemRemaining(itemId))
+                : kind == GiveKind.Medicine ? MedicineText(id, itemId)
                 : Loc.T("give.kind." + kind);
             var button = new Button(() =>
             {
@@ -788,7 +872,9 @@ namespace ApoGirl.Presentation.Screens
             })
             {
                 text = text,
-                tooltip = blocker != null ? Loc.T(blocker) : Loc.T("give.kind." + kind + ".desc"),
+                tooltip = blocker != null ? Loc.T(blocker)
+                    : kind == GiveKind.Medicine && GiveRules.MedicineTreatsIllness(_session.State, id, itemId) ? Loc.T("give.kind.Medicine.ill_desc")
+                    : Loc.T("give.kind." + kind + ".desc"),
             };
             button.AddToClassList("give-choice");
             button.EnableInClassList("selected", selected);
@@ -798,12 +884,24 @@ namespace ApoGirl.Presentation.Screens
             return button;
         }
 
+        /// <summary>의약품 칸 이름: 병에 쓰면 "약 · 병 (2개)", 고르는 칸이면 "약 · 부상".</summary>
+        private string MedicineText(string id, string itemId)
+        {
+            var state = _session.State;
+            if (!GiveRules.MedicineTreatsIllness(state, id, itemId))
+            {
+                return itemId == GiveRules.MedicineForInjury ? Loc.T("give.kind.Medicine.injury") : Loc.T("give.kind.Medicine");
+            }
+
+            return Loc.F("give.kind.Medicine.ill", GiveRules.MedicineCost(state, _session.Definitions.Balance, id, itemId));
+        }
+
         private static string KindIcon(GiveKind kind) => kind == GiveKind.Food ? "res.Food" : kind == GiveKind.Water ? "res.Water" : "res.Medicine";
 
         /// <summary>세션의 막힘 이유 + 이미 고른 몫을 뺀 재고로 다시 본다.</summary>
         private string Blocker(string id, GiveKind kind, string itemId)
         {
-            var blocker = _session.GiveBlocker(id, kind, kind == GiveKind.Gift ? itemId : null);
+            var blocker = _session.GiveBlocker(id, kind, kind == GiveKind.Gift || kind == GiveKind.Medicine ? itemId : null);
             if (blocker != null)
             {
                 return blocker;
@@ -813,13 +911,24 @@ namespace ApoGirl.Presentation.Screens
             {
                 case GiveKind.Food: return Remaining(ResourceType.Food, kind) > 0 ? null : "give.blocked.no_food";
                 case GiveKind.Water: return Remaining(ResourceType.Water, kind) > 0 ? null : "give.blocked.no_water";
-                case GiveKind.Medicine: return Remaining(ResourceType.Medicine, kind) > 0 ? null : "give.blocked.no_medicine";
+                case GiveKind.Medicine:
+                    // 같은 사람의 다른 약 칸(부상 ↔ 병)을 고른 몫은 바꾸면 돌아오니 되돌려 센다
+                    var own = _picked.TryGetValue((id, kind), out var ownItem) ? GiveRules.MedicineCost(_session.State, _session.Definitions.Balance, id, ownItem) : 0;
+                    return Remaining(ResourceType.Medicine, kind) + own >= GiveRules.MedicineCost(_session.State, _session.Definitions.Balance, id, itemId)
+                        ? null : "give.blocked.no_medicine";
                 default: return ItemRemaining(itemId) > 0 ? null : "give.blocked.no_item";
             }
         }
 
-        private int Remaining(ResourceType resource, GiveKind kind) =>
-            _session.State.Base.GetResource(resource) - _picked.Keys.Count(k => k.Kind == kind);
+        /// <summary>창고에서 이미 고른 몫을 뺀 수 (의약품은 병값만큼).</summary>
+        private int Remaining(ResourceType resource, GiveKind kind)
+        {
+            var state = _session.State;
+            var balance = _session.Definitions.Balance;
+            var used = _picked.Where(p => p.Key.Kind == kind)
+                .Sum(p => kind == GiveKind.Medicine ? GiveRules.MedicineCost(state, balance, p.Key.Id, p.Value) : 1);
+            return state.Base.GetResource(resource) - used;
+        }
 
         private int ItemRemaining(string itemId) =>
             LoadoutRules.CountInStorage(_session.State, itemId) - _picked.Count(p => p.Key.Kind == GiveKind.Gift && p.Value == itemId);
@@ -831,7 +940,7 @@ namespace ApoGirl.Presentation.Screens
             {
                 foreach (var pair in _picked.OrderBy(p => p.Key.Id, StringComparer.Ordinal).ThenBy(p => p.Key.Kind))
                 {
-                    var itemId = pair.Key.Kind == GiveKind.Gift ? pair.Value : null;
+                    var itemId = pair.Key.Kind == GiveKind.Gift || pair.Key.Kind == GiveKind.Medicine ? pair.Value : null;
                     if (!_session.Give(pair.Key.Id, pair.Key.Kind, itemId, out var liked))
                     {
                         continue;

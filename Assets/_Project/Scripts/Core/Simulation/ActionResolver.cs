@@ -109,7 +109,11 @@ namespace ApoGirl.Core.Simulation
                 if (action.Id == balance.NightRestActionId)
                 {
                     InjuryRules.TreatWithMedicine(state, balance, delta);
-                    IllnessRules.TreatWithMedicine(state, balance, delta);
+                    if (!state.SaveMedicine || IllnessRules.MedicineCost(state, balance) == 0)
+                    {
+                        // 약 아끼기(배분 화면)를 켜면 병에는 약을 쓰지 않는다 — 약값 0인 병(몸살 가벼움)은 쉬기만 해도 그대로
+                        IllnessRules.TreatWithMedicine(state, balance, delta);
+                    }
                 }
             }
 
@@ -294,7 +298,8 @@ namespace ApoGirl.Core.Simulation
             }
 
             // M6: 재감염 병세 단계마다 멘토 기능이 약해진다 (문서 5.3.1)
-            var decay = Math.Min(1f, InfectionRules.TeacherStage(state, balance) * balance.MentorDecayPerStage);
+            // 질병 P3: 선생님이 앓는 동안 한 단계 더
+            var decay = Math.Min(1f, (InfectionRules.TeacherStage(state, balance) + CompanionIllnessRules.MentorStageBonus(state, balance)) * balance.MentorDecayPerStage);
             return 1f + (multiplier - 1f) * (1f - decay);
         }
 

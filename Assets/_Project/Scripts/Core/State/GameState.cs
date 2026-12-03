@@ -9,7 +9,7 @@ namespace ApoGirl.Core.State
     public sealed class GameState
     {
         /// <summary>현재 세이브 포맷 버전. 마이그레이션 시 증가시킨다.</summary>
-        public const int CurrentSaveVersion = 19;
+        public const int CurrentSaveVersion = 20;
 
         public int SaveVersion { get; set; } = CurrentSaveVersion;
         public GameStatus Status { get; set; } = GameStatus.Playing;
@@ -72,6 +72,9 @@ namespace ApoGirl.Core.State
         /// <summary>이번 주 식단 (식량·물 따로, 배분 화면에서 고르고 다음 주에도 남는다). v12에서 추가.</summary>
         public DietLevel FoodDiet { get; set; } = DietLevel.Care;
         public DietLevel WaterDiet { get; set; } = DietLevel.Care;
+
+        /// <summary>약 아끼기 (배분 화면, 질병 P3): 켜면 밤 휴식이 주인공의 병에 약을 자동으로 쓰지 않는다 (부상은 그대로). v20에서 추가.</summary>
+        public bool SaveMedicine { get; set; }
 
         /// <summary>진행 중인 제작 (Docs/CRAFTING_PROPOSAL.md C1). 주 안에서만 쓰고 주가 끝나면 늘 비어 있다. v14에서 추가.</summary>
         public CraftingState Crafting { get; set; } = new CraftingState();
@@ -528,6 +531,9 @@ namespace ApoGirl.Core.State
         public bool Away { get; set; }
         public int StayStreak { get; set; }
 
+        /// <summary>따로 쉬게 함 (질병 P3 격리, 결정 I6): 앓는 동안만. 옮음에서 빠지고 역할·함께한 시간이 없다. 나으면 풀린다. v20에서 추가.</summary>
+        public bool Isolated { get; set; }
+
         /// <summary>동료의 몸 상태 (스트레스·포만·수분). v7에서 추가 (기획 D-1).</summary>
         public BodyState Body { get; set; } = new BodyState();
 
@@ -544,6 +550,9 @@ namespace ApoGirl.Core.State
         public int Stress { get; set; }
         public int Satiety { get; set; }
         public int Hydration { get; set; }
+
+        /// <summary>병 (질병 P3, 주인공과 같은 꼴 — 조짐은 쓰지 않는다). 세는 곳은 CompanionIllnessRules. v20에서 추가.</summary>
+        public IllnessState Illness { get; set; } = new IllnessState();
     }
 
     public sealed class EventLogState

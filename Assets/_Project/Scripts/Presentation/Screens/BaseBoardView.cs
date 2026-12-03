@@ -89,7 +89,9 @@ namespace ApoGirl.Presentation.Screens
                 band.AddToClassList("base-alerts");
                 foreach (var key in alerts)
                 {
-                    var line = new Label(Loc.T("base.alert." + key));
+                    var dot = key.IndexOf('.');
+                    var line = new Label(dot < 0 ? Loc.T("base.alert." + key)   // "ill_npc.{ID}": 이름을 넣는 알림 (질병 P3)
+                        : Loc.F("base.alert." + key.Substring(0, dot), ApoGirl.Core.Text.KoreanJosa.Attach(Loc.T("npc." + key.Substring(dot + 1)), "이/가")));
                     line.AddToClassList("base-alert");
                     band.Add(line);
                 }

@@ -10763,6 +10763,174 @@ MonoBehaviour:
     m_Key: base.alert.ill_omen
     m_Metadata:
       m_Items: []
+  - m_Id: 5247920843800576
+    m_Key: give.kind.Medicine.injury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920906715136
+    m_Key: give.kind.Medicine.ill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920906715137
+    m_Key: give.kind.Medicine.ill_desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920906715138
+    m_Key: give.save_medicine.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920906715139
+    m_Key: give.save_medicine.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920906715140
+    m_Key: give.save_medicine.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909440
+    m_Key: lab.ill.SpreadPerPerson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909441
+    m_Key: lab.ill.TeacherInfectionWeekly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909442
+    m_Key: people.ill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909443
+    m_Key: people.isolated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909444
+    m_Key: people.isolate_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909445
+    m_Key: people.isolate_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909446
+    m_Key: people.isolate_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909447
+    m_Key: illness.npc.onset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909448
+    m_Key: illness.npc.worse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909449
+    m_Key: illness.npc.eased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909450
+    m_Key: illness.npc.recovered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909451
+    m_Key: illness.npc.week
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909452
+    m_Key: base.alert.ill_npc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909453
+    m_Key: base.alert.ill_npc_severe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909454
+    m_Key: ill.bubble.NPC_TEACHER.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909455
+    m_Key: ill.bubble.NPC_TEACHER.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909456
+    m_Key: ill.bubble.NPC_TEACHER.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909457
+    m_Key: ill.bubble.NPC_DOHYEON.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909458
+    m_Key: ill.bubble.NPC_DOHYEON.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909459
+    m_Key: ill.bubble.NPC_DOHYEON.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909460
+    m_Key: ill.bubble.NPC_NURSE.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909461
+    m_Key: ill.bubble.NPC_NURSE.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909462
+    m_Key: ill.bubble.NPC_NURSE.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909463
+    m_Key: ill.bubble.NPC_BYSTANDER.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909464
+    m_Key: ill.bubble.NPC_BYSTANDER.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909465
+    m_Key: ill.bubble.NPC_BYSTANDER.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909466
+    m_Key: ill.bubble.NPC_RINGLEADER.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909467
+    m_Key: ill.bubble.NPC_RINGLEADER.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909468
+    m_Key: ill.bubble.NPC_RINGLEADER.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909469
+    m_Key: ill.bubble.NPC_SURVIVOR_A.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909470
+    m_Key: ill.bubble.NPC_SURVIVOR_A.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909471
+    m_Key: ill.bubble.NPC_SURVIVOR_A.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909472
+    m_Key: ill.bubble.NPC_WANDERER.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909473
+    m_Key: ill.bubble.NPC_WANDERER.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909474
+    m_Key: ill.bubble.NPC_WANDERER.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5247920910909475
+    m_Key: ill.bubble.cat
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

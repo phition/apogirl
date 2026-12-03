@@ -107,7 +107,8 @@ namespace ApoGirl.Core.Rules
             var growth = balance.TeacherInfectionWeekly
                          - state.Player.ProficiencyLevel(ProficiencyType.Medicine) * balance.TeacherInfectionReducePerMedicineLevel
                          - TraitRules.Spread(TraitRules.Sum(state, db, TraitModifierKind.TeacherCare), state.Calendar.Week)
-                         + (state.Base.Weather == WeatherType.Cold ? balance.TeacherInfectionColdBonus : 0);
+                         + (state.Base.Weather == WeatherType.Cold ? balance.TeacherInfectionColdBonus : 0)
+                         + CompanionIllnessRules.TeacherInfectionBonus(state, balance);   // 질병 P3: 그 몸에 독감까지
             ChangeTeacherInfection(state, DifficultyRules.Scale(Math.Max(balance.TeacherInfectionMinWeekly, growth), DifficultyRules.Get(state, balance).Infection), balance);
         }
 
@@ -255,9 +256,9 @@ namespace ApoGirl.Core.Rules
         /// <summary>정원 안에 들어 역할 효과를 받는가 (다침·자리 비움은 따로 본다).</summary>
         public static bool IsActive(GameState state, string npcId, BalanceConfig balance)
         {
-            if (!state.Npcs.TryGetValue(npcId ?? "", out var npc) || string.IsNullOrEmpty(npc.Role))
+            if (!state.Npcs.TryGetValue(npcId ?? "", out var npc) || string.IsNullOrEmpty(npc.Role) || npc.Isolated)
             {
-                return false;
+                return false;   // 따로 쉬는 동료(질병 P3 격리)는 역할을 하지 않는다
             }
 
             var index = Holders(state, npc.Role).IndexOf(npcId);
@@ -285,9 +286,9 @@ namespace ApoGirl.Core.Rules
         /// </summary>
         public static string RoomFor(GameState state, IDefinitionDatabase db, string npcId)
         {
-            if (!state.Npcs.TryGetValue(npcId ?? "", out var npc))
+            if (!state.Npcs.TryGetValue(npcId ?? "", out var npc) || npc.Isolated)
             {
-                return null;
+                return null;   // 따로 쉬는 동료는 거처에 (함께한 시간도 없다)
             }
 
             var role = Find(db, npc.Role);

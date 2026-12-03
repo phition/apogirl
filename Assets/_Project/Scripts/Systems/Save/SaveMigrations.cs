@@ -29,6 +29,7 @@ namespace ApoGirl.Systems.Save
                 yield return new V16ToV17();
                 yield return new V17ToV18();
                 yield return new V18ToV19();
+                yield return new V19ToV20();
             }
         }
 
@@ -333,6 +334,18 @@ namespace ApoGirl.Systems.Save
                 {
                     root["Records"] = new JObject();
                 }
+            }
+        }
+
+        /// <summary>
+        /// v20 (질병 P3): 동료·선생님의 병 BodyState.Illness, 격리 NpcState.Isolated, 약 아끼기 SaveMedicine. 모두 기본값(앓지 않음·꺼짐)이라 옮길 것이 없다.
+        /// </summary>
+        private sealed class V19ToV20 : ISaveMigration
+        {
+            public int FromVersion => 19;
+
+            public void Migrate(JObject root)
+            {
             }
         }
 

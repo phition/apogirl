@@ -74,7 +74,7 @@ namespace ApoGirl.Core.Rules
 
         /// <summary>병세 단계만큼 멘토 기능이 약해진다 (TeachingMultiplier와 같은 비율).</summary>
         private static float Strength(GameState state, BalanceConfig balance) =>
-            1f - Math.Min(1f, InfectionRules.TeacherStage(state, balance) * balance.MentorDecayPerStage);
+            1f - Math.Min(1f, (InfectionRules.TeacherStage(state, balance) + CompanionIllnessRules.MentorStageBonus(state, balance)) * balance.MentorDecayPerStage);
 
         public static float CheckBonus(GameState state, ActionDef action, BalanceConfig balance) =>
             (Band(state, action, balance)?.CheckBonus ?? 0f) * Strength(state, balance);

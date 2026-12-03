@@ -5,6 +5,7 @@ using ApoGirl.Core.Effects;
 using ApoGirl.Core.Rules;
 using ApoGirl.Core.Simulation;
 using ApoGirl.Core.State;
+using ApoGirl.Core.Text;
 
 namespace ApoGirl.Presentation.Text
 {
@@ -59,11 +60,30 @@ namespace ApoGirl.Presentation.Text
             return lines;
         }
 
-        /// <summary>한 칸의 병 줄 전부 (아침 소식 + 약).</summary>
+        /// <summary>한 칸의 병 줄 전부 (주인공 아침 소식 + 약 + 동료·선생님 소식).</summary>
         public static List<string> SlotLines(SlotOutcome outcome, GameState state)
         {
             var lines = MorningLines(outcome?.Illness);
             lines.AddRange(TreatLines(outcome?.Delta, state));
+            lines.AddRange(PeopleLines(outcome));
+            return lines;
+        }
+
+        /// <summary>동료·선생님의 아침 소식 (질병 P3): 걸림·심해짐·고비 넘김·나음. 앓는 중인 날은 적지 않는다.</summary>
+        public static List<string> PeopleLines(SlotOutcome outcome)
+        {
+            var lines = new List<string>();
+            foreach (var person in outcome?.PeopleIllness ?? Enumerable.Empty<PersonIllnessMorning>())
+            {
+                var morning = person.Report;
+                var who = KoreanJosa.Attach(Loc.T("npc." + person.Id), "이/가");
+                var whose = Loc.T("npc." + person.Id);
+                if (!string.IsNullOrEmpty(morning.Onset)) lines.Add(Loc.F("illness.npc.onset", who, Name(morning.Onset)));
+                if (morning.Worsened && !string.IsNullOrEmpty(morning.Ongoing)) lines.Add(Loc.F("illness.npc.worse", whose, KoreanJosa.Attach(Name(morning.Ongoing), "이/가")));
+                if (morning.Eased && !string.IsNullOrEmpty(morning.Ongoing)) lines.Add(Loc.F("illness.npc.eased", whose, Name(morning.Ongoing)));
+                if (!string.IsNullOrEmpty(morning.Recovered)) lines.Add(Loc.F("illness.npc.recovered", who, KoreanJosa.Attach(Name(morning.Recovered), "을/를")));
+            }
+
             return lines;
         }
 
@@ -130,6 +150,37 @@ namespace ApoGirl.Presentation.Text
             }
 
             return days.Select(p => Loc.F("illness.week." + p.Key, p.Value)).ToList();
+        }
+
+        /// <summary>주간 결산 '사람들': 이번 주 앓은 동료·선생님 (사람마다 한 줄, 앓은 날 수와 병).</summary>
+        public static List<string> WeekPeopleLines(WeekSummary summary)
+        {
+            var days = new Dictionary<string, KeyValuePair<string, int>>();
+            var order = new List<string>();
+            foreach (var slot in summary?.Slots ?? Enumerable.Empty<SlotOutcome>())
+            {
+                foreach (var person in slot.PeopleIllness)
+                {
+                    var morning = person.Report;
+                    var id = !string.IsNullOrEmpty(morning.Onset) ? morning.Onset
+                        : !string.IsNullOrEmpty(morning.Ongoing) && string.IsNullOrEmpty(morning.Recovered) ? morning.Ongoing
+                        : "";
+                    if (id.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    if (!days.TryGetValue(person.Id, out var entry))
+                    {
+                        order.Add(person.Id);
+                        entry = new KeyValuePair<string, int>(id, 0);
+                    }
+
+                    days[person.Id] = new KeyValuePair<string, int>(id, entry.Value + 1);
+                }
+            }
+
+            return order.Select(p => Loc.F("illness.npc.week", KoreanJosa.Attach(Loc.T("npc." + p), "은/는"), days[p].Value, Name(days[p].Key))).ToList();
         }
     }
 }

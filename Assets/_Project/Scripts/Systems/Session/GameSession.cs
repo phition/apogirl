@@ -530,6 +530,30 @@ namespace ApoGirl.Systems.Session
             StateChanged?.Invoke();
         }
 
+        /// <summary>약 아끼기 (배분 화면, 질병 P3, 계획 단계에서만). 다음 주에도 남는다.</summary>
+        public void SetSaveMedicine(bool save)
+        {
+            if (!IsPlanning || State.SaveMedicine == save)
+            {
+                return;
+            }
+
+            State.SaveMedicine = save;
+            StateChanged?.Invoke();
+        }
+
+        /// <summary>앓는 동료를 따로 쉬게 한다 / 돌아오게 한다 (인물 서랍, 질병 P3 격리, 계획 단계에서만).</summary>
+        public bool SetIsolated(string npcId, bool isolated)
+        {
+            if (!IsPlanning || !CompanionIllnessRules.SetIsolated(State, npcId, isolated))
+            {
+                return false;
+            }
+
+            StateChanged?.Invoke();
+            return true;
+        }
+
         /// <summary>1주차 창고에 갇힌 주: 배분·식단 화면 없이 바로 실행한다 (식단은 챙겨 먹는다).</summary>
         public bool IsConfinedWeek => OutingRules.IsConfinedWeek(State, _db);
 

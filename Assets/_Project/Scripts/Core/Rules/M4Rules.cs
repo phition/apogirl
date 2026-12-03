@@ -75,7 +75,8 @@ namespace ApoGirl.Core.Rules
                     {
                         // 기획 D-1: 스트레스가 높은 동료는 역할 효과가 준다. C.2 ①: 관계 단계에 따라 역할 효율이 달라진다.
                         // 역할 재기획: 정원·열린 방 수·적성 배율 (RoleRules.EffectScale)
-                        var scale = (GiveRules.IsStressed(npc, db.Balance) ? db.Balance.CompanionStressedRoleMultiplier : 1f)
+                        // 질병 P3: 앓는 동료도 스트레스 높은 동료와 같은 배율 (겹쳐도 한 번만)
+                        var scale = (GiveRules.IsStressed(npc, db.Balance) || CompanionIllnessRules.IsIll(npc) ? db.Balance.CompanionStressedRoleMultiplier : 1f)
                                     * BondRules.RoleMultiplier(npc, db.Balance)
                                     * RoleRules.EffectScale(state, db, pair.Key, role)
                                     * away;

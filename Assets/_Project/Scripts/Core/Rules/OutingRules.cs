@@ -148,6 +148,7 @@ namespace ApoGirl.Core.Rules
         public static bool CanGoOut(NpcState npc, string id, BalanceConfig balance)
         {
             return npc.Status == NpcStatus.Joined && npc.InjuredWeeks <= 0 && npc.MinorWoundWeeks <= 0 && npc.Affinity >= 0
+                   && !CompanionIllnessRules.KeepsIn(npc)
                    && (npc.Body?.Stress ?? 0) < balance.CompanionStressRoleThreshold
                    && (balance.OutingExcludedNpcs == null || Array.IndexOf(balance.OutingExcludedNpcs, id) < 0);
         }
@@ -192,8 +193,15 @@ namespace ApoGirl.Core.Rules
             }
 
             foreach (var pair in state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && n.Value.OutingDays.Contains(state.Calendar.Day))
-                         .OrderBy(n => n.Key, StringComparer.Ordinal))
+                         .OrderBy(n => n.Key, StringComparer.Ordinal).ToList())
             {
+                if (CompanionIllnessRules.KeepsIn(pair.Value))
+                {
+                    // 질병 P3: 주 중에 앓기 시작한 동료는 그날 외출을 쉰다
+                    Cancel(pair.Value, state.Calendar.Day);
+                    continue;
+                }
+
                 pair.Value.Away = true;
                 var body = pair.Value.Body ?? (pair.Value.Body = new BodyState());
                 body.Stress = Clamp(body.Stress + EchoRules.CompanionStressRise(state, balance, pair.Key, balance.OutingStress, 1), 0, balance.VitalMax);
@@ -203,6 +211,22 @@ namespace ApoGirl.Core.Rules
             }
 
             return result;
+        }
+
+        /// <summary>그날 외출을 지운다 (일정과 갈 곳을 함께).</summary>
+        private static void Cancel(NpcState npc, int day)
+        {
+            var index = npc.OutingDays.IndexOf(day);
+            if (index < 0)
+            {
+                return;
+            }
+
+            npc.OutingDays.RemoveAt(index);
+            if (index < npc.OutingLocations.Count)
+            {
+                npc.OutingLocations.RemoveAt(index);
+            }
         }
 
         /// <summary>밤 슬롯 시작: 오늘 나갔던 동료가 돌아온다 (물자·기호품·다침).</summary>
@@ -226,6 +250,7 @@ namespace ApoGirl.Core.Rules
                 var random = Random(state, id, 100 + state.Calendar.Day);
                 var back = new OutingReturn { NpcId = id, LocationId = locationId };
                 npc.Away = false;
+                CompanionIllnessRules.OnOutingReturn(state, id);   // 질병 P3: 다음 아침 몸살 굴림
 
                 // 물자: 한 종류를 비중대로 뽑고 (나머지는 빈손), 양은 주인공 낮 산출의 일부 (정찰 적성이면 더) × 난이도, 뽑혔으면 최소 1
                 var haul = PickHaul(balance, random);

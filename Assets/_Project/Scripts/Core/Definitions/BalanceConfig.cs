@@ -149,6 +149,29 @@ namespace ApoGirl.Core.Definitions
         public float IllRiskCautionWeekly = 0.08f;
         public float IllRiskDangerWeekly = 0.25f;
 
+        // 동료·선생님 (P3, 6절). 동료는 조짐 없이 그 아침부터 앓고, 체력 피해는 없다.
+
+        /// <summary>앓는 동료·선생님의 하루 스트레스 (밤이 시작되기 전): 가벼움·심함.</summary>
+        public int IllCompanionDailyStress = 1;
+        public int IllCompanionSevereDailyStress = 2;
+
+        /// <summary>동료에게는 피로가 없어 몸살은 동료 탐험에서 돌아온 다음 아침에만 이 확률로 (스트레스가 문턱 이상이면 배율).</summary>
+        public float IllCompanionAcheBase = 0.08f;
+        public int IllCompanionAcheStressAt = 70;
+        public float IllCompanionAcheStressMultiplier = 2f;
+
+        /// <summary>간호 역할: 앓기 시작한 첫 아침에 기간을 이만큼 더 줄이고(주인공도), 옮음을 이 배율로. 간호하는 사람이 앓거나 쉬고 있으면 없음.</summary>
+        public string IllNurseRoleId = "MEDIC";
+        public int IllNurseDays = 1;
+        public float IllNurseSpreadMultiplier = 0.5f;
+
+        /// <summary>이만큼 넘게 앓는데 그 주에 약을 못 받으면 (창고에 약이 있을 때) 주 결산에 그 사람 호감이 준다.</summary>
+        public int IllUntreatedDays = 3;
+        public int IllUntreatedAffinity = 4;
+
+        /// <summary>윤 선생님이 앓는 동안 지도 보정에서 병세 단계를 이만큼 더 친다 (MentorDecayPerStage를 한 번 더).</summary>
+        public int IllTeacherMentorStages = 1;
+
         /// <summary>병 표 (초안 값 — 실제 플레이와 밸런스 표로 맞춘 뒤 봇, 결정 I7).</summary>
         public IllnessDef[] Illnesses =
         {
@@ -177,7 +200,7 @@ namespace ApoGirl.Core.Definitions
                     new IllnessSeasonDef { FromWeek = 37, ToWeek = 39, Base = 0.005f },
                     new IllnessSeasonDef { FromWeek = 40, ToWeek = 52, Base = 0.01f },
                 },
-                ColdMultiplier = 2f,
+                ColdMultiplier = 2f, SpreadPerPerson = 0.04f, TeacherInfectionWeekly = 2,
                 Disasters = new[] { new IllnessDisasterDef { DisasterId = "SNOWSTORM", Multiplier = 1.5f } },
                 DirtWeight = 1f, MaxChance = 0.25f,
                 HighFatigueAt = 70, HighFatigueMultiplier = 1.3f, NoHeatMultiplier = 1.5f,

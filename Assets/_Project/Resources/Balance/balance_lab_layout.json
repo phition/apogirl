@@ -784,6 +784,85 @@
           "Min": 0,
           "Max": 1,
           "Step": 0.01
+        },
+        {
+          "Field": "IllCompanionDailyStress",
+          "Group": "앓는 동료",
+          "Name": "앓는 동료 하루 스트레스 (가벼움)",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllCompanionSevereDailyStress",
+          "Group": "앓는 동료",
+          "Name": "앓는 동료 하루 스트레스 (심함)",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllCompanionAcheBase",
+          "Group": "앓는 동료",
+          "Name": "외출 다음 날 몸살 확률",
+          "Unit": "확률",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1,
+          "Step": 0.01
+        },
+        {
+          "Field": "IllCompanionAcheStressAt",
+          "Group": "앓는 동료",
+          "Name": "몸살 배로 오는 스트레스",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllCompanionAcheStressMultiplier",
+          "Group": "앓는 동료",
+          "Name": "스트레스 높을 때 몸살 ×",
+          "Unit": "배",
+          "When": "Now",
+          "Min": 0,
+          "Max": 5,
+          "Step": 0.1
+        },
+        {
+          "Field": "IllNurseDays",
+          "Group": "앓는 동료",
+          "Name": "간호: 첫 아침 기간 줄임",
+          "Unit": "일",
+          "When": "Now"
+        },
+        {
+          "Field": "IllNurseSpreadMultiplier",
+          "Group": "앓는 동료",
+          "Name": "간호: 옮음 ×",
+          "Unit": "배",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1,
+          "Step": 0.05
+        },
+        {
+          "Field": "IllUntreatedDays",
+          "Group": "앓는 동료",
+          "Name": "약 못 받고 앓은 날 (넘으면)",
+          "Unit": "일",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "IllUntreatedAffinity",
+          "Group": "앓는 동료",
+          "Name": "약 못 받음 호감 −",
+          "Unit": "점",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "IllTeacherMentorStages",
+          "Group": "앓는 동료",
+          "Name": "선생님이 앓을 때 지도 단계 +",
+          "Unit": "단계",
+          "When": "Now"
         }
       ]
     },

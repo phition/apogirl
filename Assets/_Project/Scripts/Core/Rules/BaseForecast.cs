@@ -312,6 +312,12 @@ namespace ApoGirl.Core.Rules
                 alerts.Add("ill_omen");
             }
 
+            // 질병 P3: 앓는 동료·선생님 (사람마다, "ill_npc.{ID}" — 화면이 이름을 넣는다)
+            foreach (var id in CompanionIllnessRules.Sick(state, db.Balance))
+            {
+                alerts.Add((CompanionIllnessRules.IsSevere(state, id) ? "ill_npc_severe." : "ill_npc.") + id);
+            }
+
             if (state.Npcs.Any(n => n.Value.Status == NpcStatus.Joined && n.Value.InjuredWeeks > 0 && !CatRules.IsCat(n.Key)))
             {
                 alerts.Add("injured");

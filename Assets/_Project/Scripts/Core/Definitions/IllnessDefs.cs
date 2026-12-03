@@ -13,6 +13,15 @@ namespace ApoGirl.Core.Definitions
     {
         public string Id = "";
 
+        /// <summary>
+        /// 옮음 (질병 P3, 6.2절): 거점에서 이 병을 앓는 사람(외출·격리 제외) 한 명마다 모두의 이 병 하루 확률에 더한다. 0이면 옮지 않는다.
+        /// 간호 역할이 차 있으면 BalanceConfig.IllNurseSpreadMultiplier만큼.
+        /// </summary>
+        public float SpreadPerPerson;
+
+        /// <summary>재감염된 윤 선생님이 이 병을 앓는 채로 주를 넘기면 병세(물림 감염 진행)에 더하는 값 (6.3절).</summary>
+        public int TeacherInfectionWeekly;
+
         // ── 걸리는 확률 ──
 
         /// <summary>철마다 하루 기본 확률 (먼저 맞는 구간 하나). 어느 구간에도 들지 않으면 OffSeasonBase.</summary>

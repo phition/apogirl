@@ -48,11 +48,12 @@ namespace ApoGirl.Core.Rules
                 }
             }
 
-            // 박 선생님: 의약품이 있는데 다친 사람을 그 주에 치료하지 않고 넘김
+            // 박 선생님: 의약품이 있는데 다친 사람을 그 주에 치료하지 않고 넘김 (질병 P3: 오래 앓는 사람도)
             if (IsJoined(state, NurseId) && state.Base.GetResource(ResourceType.Medicine) > 0)
             {
                 var untreated = state.Npcs.Any(n => n.Value.Status == NpcStatus.Joined && n.Value.InjuredWeeks > 0
-                                                     && !(GiveRules.Log(state, n.Key).TryGetValue("kind:" + GiveKind.Medicine, out var w) && w == week));
+                                                     && !(GiveRules.Log(state, n.Key).TryGetValue("kind:" + GiveKind.Medicine, out var w) && w == week))
+                                || CompanionIllnessRules.People(state, balance).Any(id => id != NurseId && CompanionIllnessRules.Untreated(state, balance, id));
                 if (untreated)
                 {
                     Drop(state, NurseId, -balance.NurseUntreatedAffinity, balance, delta);
@@ -107,7 +108,7 @@ namespace ApoGirl.Core.Rules
             return affinity * 2;
         }
 
-        private static void Drop(GameState state, string id, int amount, BalanceConfig balance, StateDelta delta)
+        internal static void Drop(GameState state, string id, int amount, BalanceConfig balance, StateDelta delta)
         {
             if (amount >= 0)
             {

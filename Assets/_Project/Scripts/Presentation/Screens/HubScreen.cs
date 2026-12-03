@@ -1534,8 +1534,10 @@ namespace ApoGirl.Presentation.Screens
                 row.Add(mark);
                 box.Add(row);
 
-                // 몸: 병 (아침 소식·약)
-                body.AddRange(IllnessText.SlotLines(outcome, _session.State));
+                // 몸: 병 (아침 소식·약) — 동료·선생님의 병은 '사람들'에
+                body.AddRange(IllnessText.MorningLines(outcome.Illness));
+                body.AddRange(IllnessText.TreatLines(outcome.Delta, _session.State));
+                people.AddRange(IllnessText.PeopleLines(outcome));
 
                 // 사람들
                 var together = PeopleUi.TogetherLine(outcome.Together);

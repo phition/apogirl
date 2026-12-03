@@ -484,7 +484,8 @@ namespace ApoGirl.Presentation.Screens
                 var state = _session.State;
                 if (phase == DayPhase.Day && state != null)
                 {
-                    foreach (var pair in state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && n.Value.OutingDays.Contains(state.Calendar.Day)))
+                    foreach (var pair in state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && n.Value.OutingDays.Contains(state.Calendar.Day)
+                                                                && !ApoGirl.Core.Rules.CompanionIllnessRules.KeepsIn(n.Value)))
                     {
                         _outToday.Add(pair.Key);
                     }
@@ -1538,6 +1539,23 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>고양이가 이번 칸에 있을 방: 열린 방 가운데 (주·날·낮밤)로 정한 하나. 같은 칸이면 늘 같다.</summary>
         private RoomView CatRoom(GameState state, DayPhase phase)
         {
+            // 질병 P3: 앓는 동료가 있으면 그 사람이 있는 방으로 (따로 쉬는 동료는 지내는 곳)
+            foreach (var pair in state.Npcs.Where(n => n.Value.Status == NpcStatus.Joined && !Core.Rules.CatRules.IsCat(n.Key)
+                                                       && Core.Rules.CompanionIllnessRules.IsIll(n.Value) && !n.Value.Away)
+                         .OrderBy(n => n.Key, StringComparer.Ordinal))
+            {
+                var sickRoom = ApoGirl.Core.Rules.RoleRules.RoomFor(state, _session.Definitions, pair.Key);
+                if (sickRoom != null && _rooms.TryGetValue(sickRoom, out var sick) && sick.Open)
+                {
+                    return sick;
+                }
+
+                if (sickRoom == null)
+                {
+                    return null;   // 거처 (부른 쪽이 home으로)
+                }
+            }
+
             var open = _rooms.Values.Where(r => r.Open).OrderBy(r => r.Def.Id, StringComparer.Ordinal).ToList();
             if (open.Count == 0)
             {
@@ -1742,7 +1760,7 @@ namespace ApoGirl.Presentation.Screens
             }
 
             var talker = ready[UnityEngine.Random.Range(0, ready.Count)];
-            var line = ChatterLine(state, chatter, talker.Id);
+            var line = IllLine(state, talker, visible) ?? ChatterLine(state, chatter, talker.Id);
             if (line != null && ShowBubble(talker.Id, line, 0f, chatter.BubbleSeconds))
             {
                 _lastTalker = talker.Id;
@@ -1810,6 +1828,45 @@ namespace ApoGirl.Presentation.Screens
 
             return false;
         }
+
+        /// <summary>
+        /// 질병 P3 말풍선: 앓는 사람은 ill.bubble.{ID}.{1~3}, 고양이는 앓는 사람과 같은 방이면 ill.bubble.cat (곁에 몸을 말고 눕는다).
+        /// 반쯤만 — 나머지는 평소 말. 없으면 null.
+        /// </summary>
+        private string IllLine(GameState state, Actor talker, List<Actor> visible)
+        {
+            if (UnityEngine.Random.value >= IllBubbleChance)
+            {
+                return null;
+            }
+
+            if (Core.Rules.CatRules.IsCat(talker.Id))
+            {
+                var nearSick = visible.Any(o => o != talker && !string.IsNullOrEmpty(o.Id) && SameRoom(talker, o)
+                                                && Core.Rules.CompanionIllnessRules.IsIll(state, o.Id));
+                return nearSick ? Loc.T("ill.bubble.cat") : null;
+            }
+
+            if (!Core.Rules.CompanionIllnessRules.IsIll(state, talker.Id))
+            {
+                return null;
+            }
+
+            var lines = new List<string>();
+            for (var n = 1; n <= 3; n++)
+            {
+                var key = "ill.bubble." + talker.Id + "." + n;
+                var text = Loc.T(key);
+                if (text != key)
+                {
+                    lines.Add(text);
+                }
+            }
+
+            return lines.Count > 0 ? lines[UnityEngine.Random.Range(0, lines.Count)] : null;
+        }
+
+        private const float IllBubbleChance = 0.5f;
 
         private bool SameRoom(Actor a, Actor b)
         {

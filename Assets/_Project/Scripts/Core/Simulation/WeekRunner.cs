@@ -95,6 +95,9 @@ namespace ApoGirl.Core.Simulation
         /// <summary>이 칸 아침의 병 소식 (낮 칸만, Docs/PROPOSAL_ILLNESS.md). 밤 칸은 null.</summary>
         public IllnessMorning Illness;
 
+        /// <summary>이 칸 아침 동료·선생님의 병 소식 (질병 P3, 낮 칸만). 아무 일 없는 사람은 빠진다.</summary>
+        public readonly List<PersonIllnessMorning> PeopleIllness = new List<PersonIllnessMorning>();
+
         /// <summary>탐험에서 다쳤지만 응급 치료로 마무리했다 (응급처치 숙련, 부상까지는 아님).</summary>
         public bool FirstAidPatched;
 
@@ -243,6 +246,7 @@ namespace ApoGirl.Core.Simulation
                     _state, Balance, delta, _random, TraitRules.Spread(TraitRules.Sum(_state, _db, TraitModifierKind.FoodSaving), savingStep));
                 // 병: 아침 식사 뒤 — 앓으면 진행, 어제 조짐이 있었으면 발병, 아니면 내일의 병을 굴린다 (따로 뽑은 난수)
                 outcome.Illness = IllnessRules.Morning(_state, Balance, delta);
+                outcome.PeopleIllness.AddRange(CompanionIllnessRules.Morning(_state, _db, delta));   // 동료·선생님 (P3)
             }
 
             // 동료 탐험: 낮 칸 시작에 나가고, 그날 밤 칸 시작에 돌아온다
@@ -649,6 +653,7 @@ namespace ApoGirl.Core.Simulation
             CraftRules.Abort(_state, _db, summary.Delta);   // 제작은 주를 넘기지 않는다 (끊긴 제작은 실패처럼 돌려준다)
             UpkeepRules.ApplyWeekly(_state, Balance, summary.Delta);
             BondDecayRules.ApplyWeekly(_state, _db, summary.Delta); // 기획 C.5
+            CompanionIllnessRules.ApplyWeekly(_state, _db, summary.Delta); // 질병 P3: 오래 앓는데 약을 못 받음
             var relief = (int)System.Math.Round(SpecialRules.Value(_state, Balance, SpecialKind.WeeklyStressRelief));
             if (relief > 0)
             {

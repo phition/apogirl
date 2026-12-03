@@ -42,6 +42,17 @@
         "IllTreatDiscountLevel",
         "IllRiskCautionWeekly",
         "IllRiskDangerWeekly",
+        "IllCompanionDailyStress",
+        "IllCompanionSevereDailyStress",
+        "IllCompanionAcheBase",
+        "IllCompanionAcheStressAt",
+        "IllCompanionAcheStressMultiplier",
+        "IllNurseRoleId",
+        "IllNurseDays",
+        "IllNurseSpreadMultiplier",
+        "IllUntreatedDays",
+        "IllUntreatedAffinity",
+        "IllTeacherMentorStages",
         "Illnesses",
         "InitialResources"
       ]

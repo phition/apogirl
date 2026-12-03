@@ -73,14 +73,28 @@ namespace ApoGirl.Core.Rules
                 return 0f;
             }
 
+            // 옮음 (P3, 독감): 거점에서 앓는 사람 수만큼 더한다 — 철이 아니어도
+            var spread = CompanionIllnessRules.Spread(state, balance, def, CompanionIllnessRules.PlayerId);
             var vitals = state.Player.Vitals;
             var chance = SeasonBase(def, week) + FatigueBase(def, vitals.Fatigue);
             if (chance <= 0f)
             {
-                return 0f;
+                return spread;
             }
 
-            chance *= WeatherMultiplier(def, state.Base.Weather);
+            chance *= SharedMultiplier(state, balance, def);
+            if (def.HighFatigueAt > 0 && vitals.Fatigue >= def.HighFatigueAt) chance *= def.HighFatigueMultiplier;
+            if (def.SleepDebtStage > 0 && state.Player.SleepDebt >= def.SleepDebtStage) chance *= def.SleepDebtMultiplier;
+            if (illness.RestedLastNight) chance *= def.RestedMultiplier;
+            if (state.Player.LastSlotWasExpedition) chance *= def.ExpeditionMultiplier;
+            chance *= DifficultyRules.Get(state, balance).Illness;
+            return Math.Max(0f, Math.Min(def.MaxChance, chance)) + spread;
+        }
+
+        /// <summary>거점 모두가 같이 받는 배율: 날씨·재해·더러움·상한 식량·난방·기기·요리 숙련·식단 (주인공과 동료가 같은 밥과 방을 쓴다).</summary>
+        internal static float SharedMultiplier(GameState state, BalanceConfig balance, IllnessDef def)
+        {
+            var multiplier = WeatherMultiplier(def, state.Base.Weather);
             var disaster = DisasterRules.Active(state, balance);
             if (disaster != null)
             {
@@ -88,37 +102,36 @@ namespace ApoGirl.Core.Rules
                 {
                     if (entry != null && entry.DisasterId == disaster.Id)
                     {
-                        chance *= entry.Multiplier;
+                        multiplier *= entry.Multiplier;
                     }
                 }
             }
 
-            chance *= 1f + def.DirtWeight * InjuryRules.Dirt(state, balance);
-            if (def.HighFatigueAt > 0 && vitals.Fatigue >= def.HighFatigueAt) chance *= def.HighFatigueMultiplier;
-            if (def.SleepDebtStage > 0 && state.Player.SleepDebt >= def.SleepDebtStage) chance *= def.SleepDebtMultiplier;
-            if (illness.RestedLastNight) chance *= def.RestedMultiplier;
-            if (state.Player.LastSlotWasExpedition) chance *= def.ExpeditionMultiplier;
-            if (state.Base.LastSpoiled > 0) chance *= def.SpoiledMultiplier;
-            if (state.Base.LastNoHeat) chance *= def.NoHeatMultiplier;
-            if (!string.IsNullOrEmpty(def.ApplianceId) && PowerRules.IsPowered(state, balance, def.ApplianceId)) chance *= def.ApplianceMultiplier;
+            multiplier *= 1f + def.DirtWeight * InjuryRules.Dirt(state, balance);
+            if (state.Base.LastSpoiled > 0) multiplier *= def.SpoiledMultiplier;
+            if (state.Base.LastNoHeat) multiplier *= def.NoHeatMultiplier;
+            if (!string.IsNullOrEmpty(def.ApplianceId) && PowerRules.IsPowered(state, balance, def.ApplianceId)) multiplier *= def.ApplianceMultiplier;
             if (def.ReducePerLevel > 0f)
             {
-                chance *= Math.Max(0f, 1f - state.Player.ProficiencyLevel(def.ReduceProficiency) * def.ReducePerLevel);
+                multiplier *= Math.Max(0f, 1f - state.Player.ProficiencyLevel(def.ReduceProficiency) * def.ReducePerLevel);
             }
 
-            if (state.FoodDiet == DietLevel.Well) chance *= def.WellDietMultiplier;
-            chance *= DifficultyRules.Get(state, balance).Illness;
-            return Math.Max(0f, Math.Min(def.MaxChance, chance));
+            if (state.FoodDiet == DietLevel.Well) multiplier *= def.WellDietMultiplier;
+            return multiplier;
         }
 
         /// <summary>병마다 오늘 확률 (합이 IllnessDailyMax를 넘으면 비율대로 줄인 값). 계획 예보·디버그도 이것을 읽는다.</summary>
-        public static List<KeyValuePair<IllnessDef, float>> Chances(GameState state, BalanceConfig balance)
+        public static List<KeyValuePair<IllnessDef, float>> Chances(GameState state, BalanceConfig balance) =>
+            CappedChances(balance, def => Chance(state, balance, def));
+
+        /// <summary>병마다 확률을 구해 합 상한(IllnessDailyMax)으로 비율대로 줄인다 (주인공·동료 공용).</summary>
+        internal static List<KeyValuePair<IllnessDef, float>> CappedChances(BalanceConfig balance, Func<IllnessDef, float> chanceOf)
         {
             var list = new List<KeyValuePair<IllnessDef, float>>();
             var total = 0f;
             foreach (var def in balance?.Illnesses ?? Array.Empty<IllnessDef>())
             {
-                var chance = Chance(state, balance, def);
+                var chance = chanceOf(def);
                 if (chance > 0f)
                 {
                     list.Add(new KeyValuePair<IllnessDef, float>(def, chance));
@@ -277,9 +290,11 @@ namespace ApoGirl.Core.Rules
         }
 
         /// <summary>오늘의 굴림 하나로 병 하나를 고른다 (병마다 따로 굴리지 않아 앞 병이 유리하지 않다). 없으면 null.</summary>
-        public static IllnessDef Roll(GameState state, BalanceConfig balance, IRandomService random)
+        public static IllnessDef Roll(GameState state, BalanceConfig balance, IRandomService random) => Pick(Chances(state, balance), random);
+
+        /// <summary>확률 표에서 굴림 하나로 고른다.</summary>
+        internal static IllnessDef Pick(List<KeyValuePair<IllnessDef, float>> chances, IRandomService random)
         {
-            var chances = Chances(state, balance);
             if (chances.Count == 0)
             {
                 return null;
@@ -310,9 +325,7 @@ namespace ApoGirl.Core.Rules
                 return;
             }
 
-            illness.DaysIll++;
             state.Records.IllDays++;
-            report.Ongoing = def.Id;
             if (def.DailyHydration != 0)
             {
                 EffectApplier.ChangeVital(state, VitalType.Hydration, def.DailyHydration, balance, delta);
@@ -321,6 +334,29 @@ namespace ApoGirl.Core.Rules
             if (illness.Stage == IllnessStage.Severe)
             {
                 report.HpLost = Hurt(state, balance, def.SevereDailyHp, delta);
+            }
+
+            if (Advance(state, balance, illness, def, CompanionIllnessRules.NurseActive(state, balance), report, random))
+            {
+                Clear(state, balance, delta, immune: true);
+            }
+        }
+
+        /// <summary>
+        /// 하루 진행 (주인공·동료 공용, 4.3절): 앓은 날 +1, 간호가 있으면 첫 아침에 기간을 더 줄이고, 심함은 IllSevereEaseDays 뒤 가벼움으로,
+        /// 가벼움은 남은 날을 줄여 0이면 낫는다(true — 부른 쪽이 지운다), 아니면 심해짐을 굴린다.
+        /// </summary>
+        internal static bool Advance(GameState state, BalanceConfig balance, IllnessState illness, IllnessDef def, bool nursed, IllnessMorning report, IRandomService random)
+        {
+            illness.DaysIll++;
+            report.Ongoing = def.Id;
+            if (nursed && illness.DaysIll == 1 && balance.IllNurseDays > 0)
+            {
+                illness.DaysLeft -= balance.IllNurseDays;
+            }
+
+            if (illness.Stage == IllnessStage.Severe)
+            {
                 illness.SevereDays += illness.RestedLastNight ? 2 : 1;
                 if (illness.SevereDays >= Math.Max(1, balance.IllSevereEaseDays))
                 {
@@ -330,15 +366,14 @@ namespace ApoGirl.Core.Rules
                     report.Eased = true;
                 }
 
-                return;
+                return false;
             }
 
             illness.DaysLeft -= 1 + (illness.RestedLastNight ? Math.Max(0, def.RestExtraDays) : 0);
             if (illness.DaysLeft <= 0)
             {
-                Clear(state, balance, delta, immune: true);
                 report.Recovered = def.Id;
-                return;
+                return true;
             }
 
             var worsen = def.WorsenChance * (illness.Strained ? def.StrainedWorsenMultiplier : 1f)
@@ -350,6 +385,8 @@ namespace ApoGirl.Core.Rules
                 illness.DaysLeft += Math.Max(0, def.SevereExtraDays);
                 report.Worsened = true;
             }
+
+            return false;
         }
 
         /// <summary>병을 시작한다 (가벼움, 아침 굴림·디버그·이벤트). 이미 앓으면 그대로 (한 번에 하나).</summary>
@@ -361,13 +398,7 @@ namespace ApoGirl.Core.Rules
                 return false;
             }
 
-            var illness = Of(state);
-            illness.Id = def.Id;
-            illness.Stage = severe ? IllnessStage.Severe : IllnessStage.Mild;
-            illness.DaysLeft = Math.Max(1, def.Days) + (severe ? Math.Max(0, def.SevereExtraDays) : 0);
-            illness.SevereDays = 0;
-            illness.DaysIll = 0;
-            illness.Pending = "";
+            StartOn(Of(state), def, severe);
             state.Records.IllCount++;
             if (!string.IsNullOrEmpty(balance.IllFlag) && state.Flags.Add(balance.IllFlag))
             {
@@ -377,13 +408,34 @@ namespace ApoGirl.Core.Rules
             return true;
         }
 
+        /// <summary>병 상태를 처음부터 (주인공·동료 공용).</summary>
+        internal static void StartOn(IllnessState illness, IllnessDef def, bool severe)
+        {
+            illness.Id = def.Id;
+            illness.Stage = severe ? IllnessStage.Severe : IllnessStage.Mild;
+            illness.DaysLeft = Math.Max(1, def.Days) + (severe ? Math.Max(0, def.SevereExtraDays) : 0);
+            illness.SevereDays = 0;
+            illness.DaysIll = 0;
+            illness.Pending = "";
+        }
+
         /// <summary>병이 낫는다 (immune이면 그 병의 면역 주를 적는다).</summary>
         public static void Clear(GameState state, BalanceConfig balance, StateDelta delta, bool immune)
         {
-            var illness = Of(state);
+            ClearOn(state, balance, Of(state), immune);
+            if (!string.IsNullOrEmpty(balance.IllFlag) && state.Flags.Remove(balance.IllFlag))
+            {
+                delta?.FlagsCleared.Add(balance.IllFlag);
+            }
+        }
+
+        /// <summary>병 상태를 비운다 (주인공·동료 공용).</summary>
+        internal static void ClearOn(GameState state, BalanceConfig balance, IllnessState illness, bool immune)
+        {
             var def = Find(balance, illness.Id);
             if (immune && def != null && def.ImmuneWeeks > 0)
             {
+                illness.ImmuneUntil = illness.ImmuneUntil ?? new Dictionary<string, int>();
                 illness.ImmuneUntil[def.Id] = state.Calendar.Week + def.ImmuneWeeks;
             }
 
@@ -391,10 +443,6 @@ namespace ApoGirl.Core.Rules
             illness.Stage = IllnessStage.Mild;
             illness.DaysLeft = 0;
             illness.SevereDays = 0;
-            if (!string.IsNullOrEmpty(balance.IllFlag) && state.Flags.Remove(balance.IllFlag))
-            {
-                delta?.FlagsCleared.Add(balance.IllFlag);
-            }
         }
 
         /// <summary>병의 체력 피해: IllnessHpFloor 밑으로는 깎지 않는다 (결정 I3). 실제로 잃은 양.</summary>
@@ -446,13 +494,19 @@ namespace ApoGirl.Core.Rules
         /// <summary>지금 병을 고치는 약값 (박 선생님 특기 반영, discount만큼 덜, 약값이 있으면 최소 1). 앓지 않으면 0.</summary>
         public static int MedicineCost(GameState state, BalanceConfig balance, int discount = 0)
         {
-            var def = Current(state, balance);
+            return IsIll(state) ? CostFor(state, balance, state.Player.Illness, discount) : 0;
+        }
+
+        /// <summary>이 병 상태를 고치는 약값 (주인공·동료 공용). 앓지 않으면 0.</summary>
+        internal static int CostFor(GameState state, BalanceConfig balance, IllnessState illness, int discount = 0)
+        {
+            var def = Find(balance, illness?.Id);
             if (def == null)
             {
                 return 0;
             }
 
-            var raw = state.Player.Illness.Stage == IllnessStage.Severe ? def.MedicineSevere : def.MedicineMild;
+            var raw = illness.Stage == IllnessStage.Severe ? def.MedicineSevere : def.MedicineMild;
             if (raw <= 0)
             {
                 return 0;

@@ -121,6 +121,11 @@ namespace ApoGirl.Presentation.Screens
                 Add(_right, line, "settle-line");   // 병: 이번 주 앓은 날 (Docs/PROPOSAL_ILLNESS.md P2)
             }
 
+            foreach (var line in IllnessText.WeekPeopleLines(summary))
+            {
+                Add(_right, line, "settle-line");   // 동료·선생님이 앓은 날 (P3)
+            }
+
             // 선생님의 빨간 펜 (만난 뒤부터)
             if (_session.HasMetTeacher)
             {
