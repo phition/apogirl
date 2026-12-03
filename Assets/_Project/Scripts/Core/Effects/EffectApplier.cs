@@ -11,7 +11,9 @@ namespace ApoGirl.Core.Effects
     public static class EffectApplier
     {
         /// <param name="recoveryMultiplier">피로·스트레스 감소(회복)량에 곱하는 배율. 새벽 귀환 후 휴식 등.</param>
-        public static void Apply(GameState state, GameEffect effect, BalanceConfig balance, StateDelta delta, float recoveryMultiplier = 1f)
+        /// <param name="fatigueRecoveryMultiplier">피로 감소에만 더 곱하는 배율 (몸살을 앓는 동안의 휴식).</param>
+        public static void Apply(GameState state, GameEffect effect, BalanceConfig balance, StateDelta delta, float recoveryMultiplier = 1f,
+            float fatigueRecoveryMultiplier = 1f)
         {
             if (effect == null)
             {
@@ -29,6 +31,12 @@ namespace ApoGirl.Core.Effects
                 Rules.InjuryRules.TreatWithMedicine(state, balance, delta);
             }
 
+            // 병 치료 (치료 행동): 약값은 병·단계에 따라 (IllnessRules.Treat)
+            if (!string.IsNullOrEmpty(effect.TreatIllness))
+            {
+                Rules.IllnessRules.Treat(state, balance, effect.TreatIllness, delta);
+            }
+
             // 플래그 해제를 먼저: 부상 치료(INJURED 해제)와 같은 효과의 체력 회복이 막히지 않게
             foreach (var flag in effect.ClearFlags)
             {
@@ -43,7 +51,8 @@ namespace ApoGirl.Core.Effects
                 var amount = vital.Amount;
                 if (amount < 0 && (vital.Vital == VitalType.Fatigue || vital.Vital == VitalType.Stress))
                 {
-                    amount = (int)Math.Round(amount * recoveryMultiplier, MidpointRounding.AwayFromZero);
+                    var multiplier = recoveryMultiplier * (vital.Vital == VitalType.Fatigue ? fatigueRecoveryMultiplier : 1f);
+                    amount = (int)Math.Round(amount * multiplier, MidpointRounding.AwayFromZero);
                 }
 
                 ChangeVital(state, vital.Vital, amount, balance, delta);

@@ -51,8 +51,10 @@ namespace ApoGirl.Core.Rules
             var waterShare = Eat(state, ResourceType.Water, water, delta);
             var satiety = (int)Math.Round(foodUnits * balance.FoodSatietyPerUnit * foodShare, MidpointRounding.AwayFromZero);
             var hydration = (int)Math.Round(waterUnits * balance.WaterHydrationPerUnit * waterShare, MidpointRounding.AwayFromZero);
-            EffectApplier.ChangeVital(state, VitalType.Satiety, satiety, balance, delta);
-            EffectApplier.ChangeVital(state, VitalType.Hydration, hydration, balance, delta);
+            // 식중독을 앓으면 주인공은 먹어도 반만 들어간다 (동료는 그대로, IllnessRules.MealFactor)
+            var mealFactor = IllnessRules.MealFactor(state, balance);
+            EffectApplier.ChangeVital(state, VitalType.Satiety, (int)Math.Round(satiety * mealFactor, MidpointRounding.AwayFromZero), balance, delta);
+            EffectApplier.ChangeVital(state, VitalType.Hydration, (int)Math.Round(hydration * mealFactor, MidpointRounding.AwayFromZero), balance, delta);
             var shortage = foodShare < 1.0 || waterShare < 1.0;
             if (shortage && random != null)
             {
@@ -205,7 +207,8 @@ namespace ApoGirl.Core.Rules
             EffectApplier.ChangeVital(state, VitalType.Cleanliness, -balance.CleanlinessWeeklyDecay, balance, delta);
             GiveRules.ApplyWeekly(state, balance);
 
-            // M7-2: 겨울 난방
+            // M7-2: 겨울 난방 (모자랐으면 다음 주 독감 배율, IllnessRules)
+            state.Base.LastNoHeat = false;
             if (CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter && balance.WinterWeeklyFuel > 0)
             {
                 var fuel = state.Base.GetResource(ResourceType.Fuel);
@@ -213,6 +216,7 @@ namespace ApoGirl.Core.Rules
                 if (fuel < balance.WinterWeeklyFuel)
                 {
                     EffectApplier.ChangeVital(state, VitalType.Stress, balance.NoHeatStress, balance, delta);
+                    state.Base.LastNoHeat = true;
                 }
             }
 
@@ -235,6 +239,7 @@ namespace ApoGirl.Core.Rules
 
             // M7-2: 보관량을 넘는 식량은 상한다
             var spoiled = SpoiledFood(state.Base.GetResource(ResourceType.Food), balance, PowerRules.FoodSpoilageBonus(state, balance));   // 냉장고가 켜져 있으면 덜 상한다
+            state.Base.LastSpoiled = spoiled;   // 다음 주 식중독 배율 (IllnessRules)
             if (spoiled > 0)
             {
                 EffectApplier.ChangeResource(state, ResourceType.Food, -spoiled, delta);

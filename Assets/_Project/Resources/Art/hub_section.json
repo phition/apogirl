@@ -290,6 +290,7 @@
       "Actions": [
         "ACT_EDU_MEDICINE",
         "ACT_TREAT_WOUND",
+        "ACT_TREAT_ILLNESS",
         "ACT_TREAT_INFECTION",
         "ACT_CARE_TEACHER"
       ],

@@ -54,6 +54,8 @@ namespace ApoGirl.Presentation.Screens
             Add("debug.infect", () => _session.DebugInfect(25));
             Add("debug.teacher_reinfect", () => _session.DebugTeacherInfection(25));
             Add("debug.weather", () => _session.DebugCycleWeather());
+            Add("debug.illness", () => _session.DebugCycleIllness());              // 병: 없음 → 식중독 → 독감 → 몸살 → 없음
+            Add("debug.illness_severe", () => _session.DebugToggleIllnessSevere()); // 병: 가벼움 ↔ 심함
             Add("debug.rescue_flag", () => _session.DebugToggleFlag("RESCUE_ANNOUNCED"));
 
             // M5: 엔딩 확인 (계획 단계에서 지금 상태로 판을 끝낸다)
@@ -174,7 +176,22 @@ namespace ApoGirl.Presentation.Screens
                            + " · seen " + _session.State.Events.Records.Count
                            + " · ending " + Preview()
                            + " · infection " + _session.State.Player.Vitals.Infection
-                           + " · teacher " + (_session.State.Teacher.Reinfected ? _session.State.Teacher.InfectionProgress.ToString() : "-");
+                           + " · teacher " + (_session.State.Teacher.Reinfected ? _session.State.Teacher.InfectionProgress.ToString() : "-")
+                           + " · illness " + Illness();
+        }
+
+        /// <summary>병: 앓는 병(단계·남은 날) 또는 조짐, 그리고 오늘 걸릴 확률 (Docs/PROPOSAL_ILLNESS.md).</summary>
+        private string Illness()
+        {
+            var state = _session.State;
+            var balance = _session.Definitions.Balance;
+            var illness = state.Player.Illness;
+            var now = ApoGirl.Core.Rules.IllnessRules.IsIll(state)
+                ? illness.Id + "/" + illness.Stage + " d" + illness.DaysLeft
+                : string.IsNullOrEmpty(illness?.Pending) ? "-" : "omen " + illness.Pending;
+            var chances = ApoGirl.Core.Rules.IllnessRules.Chances(state, balance)
+                .Select(p => p.Key.Id + " " + (p.Value * 100f).ToString("0.0") + "%");
+            return now + " [" + string.Join(", ", chances) + "]";
         }
 
         /// <summary>지금 상태로 구조된다면 받을 엔딩 (판정 미리보기).</summary>

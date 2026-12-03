@@ -106,6 +106,92 @@ namespace ApoGirl.Core.Definitions
         public int StartingCleanliness = 30;
         public int CleanlinessWeeklyDecay = 15;
 
+        // ── 질병 (Docs/PROPOSAL_ILLNESS.md, 사용자 결정 2026-12-03: 추천안 I1~I7) ──
+        // 부상과 따로 도는 병. 하루 한 번 아침 식사 뒤 굴린다 (IllnessRules.Morning). 병 하나하나의 값은 Illnesses 표.
+
+        /// <summary>앓는 동안 켜지는 깃발 (치료 행동 해금·대본 flag()).</summary>
+        public string IllFlag = "ILL";
+
+        /// <summary>병 치료 행동 (의학 판정, 보건실).</summary>
+        public string TreatIllnessActionId = "ACT_TREAT_ILLNESS";
+
+        /// <summary>하루에 어떤 병에든 걸릴 확률의 합 상한. 넘으면 병마다 비율대로 줄인다.</summary>
+        public float IllnessDailyMax = 0.35f;
+
+        /// <summary>병의 체력 피해는 체력을 이 값 밑으로 깎지 않는다 (결정 I3: 병으로는 죽지 않는다).</summary>
+        public int IllnessHpFloor = 20;
+
+        /// <summary>앓는 동안 행동 스트레스 보정 (StressRules.Bonus): 가벼움·심함, 부상과 겹치면 더.</summary>
+        public float IllStressBonusMild = 0.15f;
+        public float IllStressBonusSevere = 0.35f;
+        public float IllOverlapStressBonus = 0.1f;
+
+        /// <summary>심함일 때 휴식이 내리는 스트레스 배율 (쉬어도 개운하지 않다), 심함인 날 밤 칸 시작의 스트레스.</summary>
+        public float IllSevereRestReliefRatio = 0.75f;
+        public int IllSevereNightStress = 2;
+
+        /// <summary>심함으로 이만큼 지내면 가벼움으로 내려온다 (약 없이도 끝은 난다).</summary>
+        public int IllSevereEaseDays = 2;
+
+        /// <summary>조짐(예고)이 보인 밤에 쉬면 다음 아침 병을 피할 확률.</summary>
+        public float IllOmenRestAvoidChance = 0.5f;
+
+        /// <summary>'무리했다'로 치는 행동 피로 (이 이상, 탐험·제작은 늘 무리).</summary>
+        public int IllStrainFatigue = 6;
+
+        /// <summary>치료 행동 대성공 때 약 1을 덜 쓰는 의학 숙련 (이 이상).</summary>
+        public int IllTreatDiscountLevel = 3;
+
+        /// <summary>병 표 (초안 값 — 실제 플레이와 밸런스 표로 맞춘 뒤 봇, 결정 I7).</summary>
+        public IllnessDef[] Illnesses =
+        {
+            new IllnessDef
+            {
+                // 식중독: 여름. 더위·장마·상한 식량·더러움. 먹어도 반만 들어가고 물을 더 쓴다
+                Id = "FOOD_POISON",
+                Seasons = new[] { new IllnessSeasonDef { FromWeek = 14, ToWeek = 26, Base = 0.007f } },
+                OffSeasonBase = 0.0005f,
+                RainMultiplier = 1.2f, HeatMultiplier = 2f,
+                Disasters = new[] { new IllnessDisasterDef { DisasterId = "MONSOON", Multiplier = 1.5f } },
+                DirtWeight = 2f, MaxChance = 0.15f,
+                SpoiledMultiplier = 1.5f, ApplianceId = "FRIDGE", ApplianceMultiplier = 0.6f,
+                ReduceProficiency = ProficiencyType.Cooking, ReducePerLevel = 0.1f, WellDietMultiplier = 1.2f,
+                Days = 3, WorsenChance = 0.1f, SevereExtraDays = 2, MedicineMild = 1, MedicineSevere = 2, ImmuneWeeks = 2,
+                CheckPenaltyMild = 0.05f, CheckPenaltySevere = 0.1f, StaminaPenaltyMild = 0.15f, StaminaPenaltySevere = 0.25f,
+                MealFactor = 0.5f, DailyHydration = -10, SevereDailyHp = 2,
+            },
+            new IllnessDef
+            {
+                // 독감: 겨울 (늦가을·초봄에 조금). 추위·폭설·난방 부족·더러움. 비싸고 잘 심해진다
+                Id = "FLU",
+                Seasons = new[]
+                {
+                    new IllnessSeasonDef { FromWeek = 1, ToWeek = 8, Base = 0.004f },
+                    new IllnessSeasonDef { FromWeek = 37, ToWeek = 39, Base = 0.005f },
+                    new IllnessSeasonDef { FromWeek = 40, ToWeek = 52, Base = 0.01f },
+                },
+                ColdMultiplier = 2f,
+                Disasters = new[] { new IllnessDisasterDef { DisasterId = "SNOWSTORM", Multiplier = 1.5f } },
+                DirtWeight = 1f, MaxChance = 0.25f,
+                HighFatigueAt = 70, HighFatigueMultiplier = 1.3f, NoHeatMultiplier = 1.5f,
+                Days = 6, WorsenChance = 0.2f, SevereExtraDays = 2, MedicineMild = 2, MedicineSevere = 3, ImmuneWeeks = 12,
+                CheckPenaltyMild = 0.1f, CheckPenaltySevere = 0.2f, StaminaPenaltyMild = 0.2f, StaminaPenaltySevere = 0.35f,
+                ExtraFatigue = 2, SevereDailyHp = 3,
+            },
+            new IllnessDef
+            {
+                // 몸살: 계절 없이 피로 60 이상에서. 수면 부채·추위·연속 출정. 쉬면 낫는다 (가벼움은 약이 들지 않는다)
+                Id = "ACHE",
+                FatigueFrom = 60, FatigueBase = 0.03f, FatiguePerPoint = 0.003f,
+                RainMultiplier = 1.1f, ColdMultiplier = 1.3f,
+                DirtWeight = 0.5f, MaxChance = 0.2f,
+                SleepDebtStage = 3, SleepDebtMultiplier = 1.5f, RestedMultiplier = 0.5f, ExpeditionMultiplier = 1.2f,
+                Days = 2, RestExtraDays = 2, WorsenChance = 0.05f, SevereExtraDays = 1, MedicineMild = 0, MedicineSevere = 1,
+                CheckPenaltyMild = 0.05f, CheckPenaltySevere = 0.05f, StaminaPenaltyMild = 0.2f, StaminaPenaltySevere = 0.2f,
+                ExtraFatigue = 3, FatigueRecoveryFactor = 0.5f,
+            },
+        };
+
         public List<ResourceAmount> InitialResources = new List<ResourceAmount>
         {
             new ResourceAmount(ResourceType.Food, 14),
@@ -929,7 +1015,7 @@ namespace ApoGirl.Core.Definitions
         {
             new DifficultyDef
             {
-                Id = "STORY", Stress = 0.8f, Harm = 0.6f, HumanThreat = 0.7f, Infection = 0.6f, Yield = 1.5f,
+                Id = "STORY", Stress = 0.8f, Harm = 0.6f, HumanThreat = 0.7f, Infection = 0.6f, Illness = 0.6f, Yield = 1.5f,
                 // 식량·물 변환 ×1.5 (통조림·생수 5 → 7.5), 수확·의약품도 넉넉하게 (2026-11-23 밸런스 표)
                 FoodYield = 1.5f, WaterYield = 1.5f, MedicineYield = 1.5f,
                 WeeklyUndo = true, Dispatch = true, DispatchYield = 0.7f,
@@ -939,7 +1025,7 @@ namespace ApoGirl.Core.Definitions
             // 하드: 가혹해진 세계에 맞춰 소모는 표준과 같게 (2026-11-20 결정, M7-d의 ×1.25에서 수정)
             new DifficultyDef
             {
-                Id = "HARD", Stress = 1.2f, Consumption = 1f, Harm = 1.4f, HumanThreat = 1.3f, Infection = 1.3f, Yield = 0.9f,
+                Id = "HARD", Stress = 1.2f, Consumption = 1f, Harm = 1.4f, HumanThreat = 1.3f, Infection = 1.3f, Illness = 1.3f, Yield = 0.9f,
                 // 식량·물·의약품 ×0.8 (통조림·생수 5 → 4, 2026-11-23 밸런스 표)
                 FoodYield = 0.8f, WaterYield = 0.8f, MedicineYield = 0.8f,
             },

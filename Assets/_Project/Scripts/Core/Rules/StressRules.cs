@@ -7,7 +7,7 @@ namespace ApoGirl.Core.Rules
     /// <summary>
     /// 행동 한 번에 받는 스트레스 (사용자 결정 2026-11-25). 표준 난이도 기준으로
     /// 쉬는 일정이 아닌 행동은 기본값(행동은 경중 단계 → <see cref="ActionBase"/> 5~10, 탐험은 탐험 모델 10~15)에
-    /// 피로·부상·양심의 무게·수면 부채 보정을 더해 곱한다. 한 번에 받는 상한은 없다.
+    /// 피로·부상·병·양심의 무게·수면 부채 보정을 더해 곱한다. 한 번에 받는 상한은 없다.
     /// 난이도 배율(이야기 0.8·하드 1.2)을 곱한다. 기본값이 0 이하(쉬는 일정·회복)면 그대로 돌려준다.
     /// 휴식이 내리는 스트레스는 <see cref="RestRelief"/> (밤 휴식 값, 낮잠은 그 비율).
     /// </summary>
@@ -37,6 +37,18 @@ namespace ApoGirl.Core.Rules
         public static int HitActionAt(GameState state, BalanceConfig balance, int level, int relief, int fatigue, int sleepDebt)
         {
             return HitAt(state, balance, ActionBase(balance, level), relief, fatigue, sleepDebt);
+        }
+
+        /// <summary>휴식이 내리는 스트레스에 지금 몸 상태를 반영 (병이 심하면 덜 풀린다, IllnessRules.RestReliefFactor).</summary>
+        public static int RestRelief(GameState state, BalanceConfig balance, ActionDef action)
+        {
+            var relief = RestRelief(balance, action);
+            if (relief <= 0 || state?.Player == null)
+            {
+                return relief;
+            }
+
+            return (int)Math.Round(relief * IllnessRules.RestReliefFactor(state, balance), MidpointRounding.AwayFromZero);
         }
 
         /// <summary>휴식이 내리는 스트레스 (양수): 밤 휴식 NightRestStress, 낮잠은 그 DayRestStressRatio배, 그 밖의 행동은 0.</summary>
@@ -132,6 +144,9 @@ namespace ApoGirl.Core.Rules
             {
                 bonus += balance.StressInjuredBonus;
             }
+
+            // 병 (Docs/PROPOSAL_ILLNESS.md 4.1): 가벼움·심함, 부상과 겹치면 더
+            bonus += IllnessRules.StressBonus(state, balance);
 
             bonus += Math.Max(0, player.Conscience) * balance.StressPerConscience;
             bonus += StatRules.StageValue(balance.SleepDebtStressMultiplier, sleepDebt) - 1f;

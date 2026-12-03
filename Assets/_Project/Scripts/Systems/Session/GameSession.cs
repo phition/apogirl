@@ -876,6 +876,36 @@ namespace ApoGirl.Systems.Session
             StateChanged?.Invoke();
         }
 
+        /// <summary>병 디버그: 앓지 않음 → 표의 병 차례로 → 앓지 않음 (Docs/PROPOSAL_ILLNESS.md).</summary>
+        public void DebugCycleIllness()
+        {
+            var balance = _db.Balance;
+            var illnesses = balance.Illnesses ?? Array.Empty<IllnessDef>();
+            var current = Array.FindIndex(illnesses, d => d != null && d.Id == (State.Player.Illness?.Id ?? ""));
+            IllnessRules.Clear(State, balance, new StateDelta(), immune: false);
+            var next = current + 1;   // 앓지 않으면 −1 → 첫 병, 마지막 병이면 → 없음
+            if (next < illnesses.Length && illnesses[next] != null)
+            {
+                IllnessRules.Start(State, balance, illnesses[next].Id, new StateDelta());
+            }
+
+            StateChanged?.Invoke();
+        }
+
+        /// <summary>병 디버그: 앓는 병의 가벼움 ↔ 심함.</summary>
+        public void DebugToggleIllnessSevere()
+        {
+            var illness = State.Player.Illness;
+            if (IllnessRules.IsIll(State))
+            {
+                illness.Stage = illness.Stage == IllnessStage.Severe ? IllnessStage.Mild : IllnessStage.Severe;
+                illness.SevereDays = 0;
+                illness.DaysLeft = Math.Max(1, illness.DaysLeft);
+            }
+
+            StateChanged?.Invoke();
+        }
+
         /// <summary>M6 디버그: 날씨 순환.</summary>
         public void DebugCycleWeather()
         {

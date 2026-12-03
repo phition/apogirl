@@ -1,6 +1,6 @@
 # 기획 제안: 질병 — 계절 유행병과 몸살
 
-작성 2026-12-03 · 상태 **제안만, 구현 전 — 결정 I1~I7을 사용자가 정한 뒤 P1부터** · 관련: 부상·청결(`InjuryRules`, `BalanceConfig` 부상·청결 절), 행동 스트레스(`StressRules`), 날씨·재해(`M6Rules`·`DisasterRules`), 동료 몸 상태·배분(`BodyState`·`GiveRules`), 마스터 프롬프트 13장(콘텐츠 안전)
+작성 2026-12-03 · 상태 **결정 확정 (사용자 2026-12-03: 10절 추천안 I1~I7 + 9절 2·8번) · P1 코어 구현 (2026-12-03) · 다음 P2 화면** · 관련: 부상·청결(`InjuryRules`, `BalanceConfig` 부상·청결 절), 행동 스트레스(`StressRules`), 날씨·재해(`M6Rules`·`DisasterRules`), 동료 몸 상태·배분(`BodyState`·`GiveRules`), 마스터 프롬프트 13장(콘텐츠 안전)
 
 ## 0. 한눈에 보기
 
@@ -82,10 +82,10 @@ p(병) = min( 상한(병),
 
 | 항목 | 값 |
 |---|---|
-| 기본 (하루) | 여름 14~26주 0.012 · 그 밖 0.003 |
+| 기본 (하루) | 여름 14~26주 0.007 · 그 밖 0.0005 (P1에서 빈도 셈으로 낮춤 — 3.3) |
 | 날씨 | 폭염 ×2 · 장마(`MONSOON`) ×1.5 · 비 ×1.2 |
 | 청결 무게 | **2.0** (청결 0이면 ×3) |
-| 기타 | 그 주 `EVT_WX_HEAT_SPOIL` 소금 절이기 ×2 · 지난 주 부패 ×1.5 · 냉장고 켬 ×0.6 · 요리 숙련 단계마다 −10% · 식단 '잘 먹는다' ×1.2 (먹는 양이 많다) |
+| 기타 | 그 주 `EVT_WX_HEAT_SPOIL` 소금 절이기 ×2 (P4 — 장면 손질 때) · 지난 주 부패 ×1.5 · 냉장고 켬 ×0.6 · 요리 숙련 단계마다 −10% · 식단 '잘 먹는다' ×1.2 (먹는 양이 많다) |
 | 상한 | 0.15 |
 
 **독감 `FLU`**
@@ -109,7 +109,14 @@ p(병) = min( 상한(병),
 | 기타 | 수면 부채 3단계 이상 ×1.5 · 전날 밤 휴식 ×0.5 · 연속 출정(`LastSlotWasExpedition`) ×1.2 |
 | 상한 | 0.20 |
 
-### 3.3 대략의 빈도 (표준, 손으로 셈)
+### 3.3 대략의 빈도 (표준)
+P1에서 규칙 그대로 한 해를 1000번 굴려 본 값 (날씨는 철따라 무작위, 치료 없이 저절로 낫기, 면역 포함 — 실제 판은 행동·식단에 따라 다르다):
+- 식중독: 청결 80 → 한 해 1.05번, 청결 20 → 1.64번. (손셈의 0.012로는 2.2~3.3번이 나와 여름 0.007·철 밖 0.0005로 낮췄다.)
+- 독감: 한 해 1.0~1.2번 (겨울 면역 12주가 두 번째를 거의 막는다).
+- 몸살: 피로가 55 언저리를 오가면 한 해 2번쯤, 75에 머물면 훨씬 잦다 — 피로 관리가 곧 예방이다.
+- 약 없이 앓는 날: 한 해 11~22일.
+
+처음 손셈 (참고):
 - 식중독: 여름 13주 × 7일 × 0.012 × 평균 배율 약 1.6 → **한 해 1~2번.** 청결을 70 넘게 지키면 1번 아래.
 - 독감: 겨울 13주 × 7일 × 0.010 × 평균 배율 약 1.5 → **한 해 1번 남짓**, 옮음이 붙으면 거점에 한 번 돈다.
 - 몸살: 피로 60 이상인 날 수에 달렸다. 무리하는 판은 한 해 3~4번, 쉬어 가는 판은 0~1번.
@@ -251,15 +258,15 @@ p(병) = min( 상한(병),
 
 | 무엇 | 자리 |
 |---|---|
-| 병 정의 | `Content/Base/illnesses.json` → `IllnessDef` (Id, 계절 구간 `Seasons[{From,To,Base}]`, 날씨·재해 배율, 청결 무게, 상한, 기간, 심해짐 확률, 약값 2단계, 단계별 효과 — 스트레스 보정·판정·스태미너·식사·피로·체력·탐험 효과 키) |
-| 공통 수치 | `BalanceConfig` "질병" 절 — `IllnessDailyMax`·`IllnessHpFloor`·`StressIllOverlapBonus`·`IllRestReliefRatio`·`IllContagionPerPerson`·`IllMedicTrimDays` 등. 밸런스 표 "질병" 탭 |
-| 규칙 | `Core/Rules/IllnessRules.cs` — `Roll`(아침), `Progress`, `Treat`(약), `Bonus`(스트레스 보정, `StressRules.Bonus`가 부름), `Risk`(예보 3단계), `ContagionCount` |
+| 병 정의 | `BalanceConfig.Illnesses` → `IllnessDef` (`Core/Definitions/IllnessDefs.cs` — P1에서 별도 JSON 대신 밸런스 절에 두었다: 밸런스 표·덮어쓰기로 고치기 쉽게. Id, 계절 구간 `Seasons[{From,To,Base}]`, 날씨·재해 배율, 청결 무게, 상한, 기간, 심해짐 확률, 약값 2단계, 단계별 효과 — 스트레스 보정·판정·스태미너·식사·피로·체력·탐험 효과 키) |
+| 공통 수치 | `BalanceConfig` "질병" 절 — `IllnessDailyMax`·`IllnessHpFloor`·`IllStressBonusMild/Severe`·`IllOverlapStressBonus`·`IllSevereRestReliefRatio`·`IllSevereNightStress`·`IllOmenRestAvoidChance`·`IllTreatDiscountLevel` 등 (P1). 옮음·간호 수치는 P3. 난이도 배율 `DifficultyDef.Illness`. 밸런스 표 "질병" 탭은 P2 |
+| 규칙 | `Core/Rules/IllnessRules.cs` — `Morning`(아침: 진행 → 조짐 → 발병, 따로 굴린 난수), `Chance`·`Chances`, `Progress`, `Treat`·`TreatWithMedicine`(약), `StressBonus`(`StressRules.Bonus`가 부름), `OnSlotResolved`(무리·지난밤 휴식), `Evening`. 예보 3단계 `Risk`·옮음은 P2·P3 |
 | 걸리는 곳 | `UpkeepRules.ApplyMorning` 뒤 · 밤 휴식(`InjuryRules.TreatWithMedicine` 다음) · `GiveRules` 의약품 · 주 결산 |
 | 효과 | `GameEffect`에 `Illness`(걸리게·낫게·단계), `ChoicePreview.Collect`에도 |
 | 대본 함수 | `illness()`(지금 병 ID, 없으면 ""), `ill(npc)` |
 | 탐험 | `ExpeditionRequest.Illness` → `ExpeditionDirector`(기침 소음·멈춤·스태미너), 헤드리스는 단계별 쓰러짐 +%p·수확 −% (`HeadlessIll*`) |
 | 기록 | `YearRecords.IllDays`·`IllCount`·`MedicineOnIllness` (엔딩 조건에는 쓰지 않는다 — 엔딩 확장은 멈춘 상태) |
-| 세이브 | **v18**: 주인공·`BodyState`에 `Illness`, 옛 판은 빈 칸 |
+| 세이브 | **v18** (P1): `PlayerState.Illness`(`IllnessState` — 병·단계·남은 날·조짐·무리·지난밤 휴식·면역), `BaseState.LastSpoiled`·`LastNoHeat`, `YearRecords` 세 칸. 동료 `BodyState.Illness`는 P3 |
 | 봇 | 전략에 `TreatIllness`(Always / SevereOnly / Never), 보고서 "질병" 절(병별 발병·앓은 날·쓴 약·겹친 날) |
 
 ---
@@ -298,10 +305,12 @@ p(병) = min( 상한(병),
 
 | 단계 | 내용 | 크기 |
 |---|---|---|
-| **P1 코어** | `IllnessDef`·`illnesses.json`·`IllnessRules`(굴림·진행·치료·스트레스 보정), 주인공만, 밤 휴식 자동·치료 행동, 세이브 v18, `BalanceConfig` 질병 절, 디버그 F1, EditMode 테스트(확률 식·청결 배율·겹침 보정·체력 바닥·약값·난수 분리) | 중 |
+| **P1 코어 ✔** | `IllnessDef`(`BalanceConfig.Illnesses`)·`IllnessRules`(굴림·진행·치료·스트레스 보정), 주인공만, 밤 휴식 자동·치료 행동, 세이브 v18, `BalanceConfig` 질병 절, 디버그 F1, EditMode 테스트(확률 식·청결 배율·겹침 보정·체력 바닥·약값·난수 분리) | 중 |
 | **P2 화면** | 미니 상태·결과 한 줄·결산 문단·거점 상황판 알림/조언·계획 예보 3단계·선택지 미리 보기·밸런스 표 탭·`ko.json` 문구 | 중 |
 | **P3 동료** | `BodyState.Illness`, 배분 화면 약(부상/병 고르기)·약 아끼기, 간호 역할, 옮음·격리 토글, 윤 선생님, 허브 말풍선 | 중 |
 | **P4 장면·탐험** | 7절 세 장면 손질, 대본 함수, 탐험 기침 소음·멈춤·스태미너, 헤드리스 `HeadlessIll*`, 민간요법(끓인 물·죽·이불) | 중 |
 | **P5 봇·그림** | 봇 전략 `TreatIllness`·보고서 "질병" 절, BOT_ENDING_LOG에 한 절. 그림 프롬프트: 아이콘 3(`status.ill_*`)·입상 아픈 얼굴·`EVT_WX_COLD_ILLNESS` 컷은 이미 있다(`evt_wx_cold_illness`) — 식중독 첫 발병 컷 하나만 새로 | 소 |
+
+P1 (2026-12-03): 하루 전 조짐(9절 2번, 그 밤 쉬면 50% 피함)·회복 뒤 면역(9절 8번)을 같이 넣었다. 치료 행동 `ACT_TREAT_ILLNESS`(양호실, 깃발 `ILL`일 때만 — 성공 = 낫기, 대성공 = 의학 숙련 3이면 약 하나 덜, 실패 = 한 단계 덜기), 밤 휴식은 부상 먼저 그다음 병. '약 아끼기' 토글은 P3(배분 화면)과 함께. 스태미너 감소 값은 정의에만 있고 탐험에는 P4에서 잇는다.
 
 P1~P2만으로도 주인공 쪽은 돈다. 동료(P3)부터 약 나누기의 고민이 생긴다.

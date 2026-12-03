@@ -1541,6 +1541,10 @@
       "Image": "icon_craft_first_aid_station"
     },
     {
+      "Key": "act.ACT_TREAT_ILLNESS",
+      "Image": "icon_craft_first_aid_station"
+    },
+    {
       "Key": "act.ACT_NIGHT_STUDY",
       "Image": "icon_craft_study_corner"
     },

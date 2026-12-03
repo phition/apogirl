@@ -27,6 +27,7 @@ namespace ApoGirl.Systems.Save
                 yield return new V14ToV15();
                 yield return new V15ToV16();
                 yield return new V16ToV17();
+                yield return new V17ToV18();
             }
         }
 
@@ -297,6 +298,29 @@ namespace ApoGirl.Systems.Save
         /// v16: 식량 줄 (사용자 결정 2026-11-26). 살림 동료가 거둔 식량의 소수점 몫 Base.GardenCarry와
         /// 이번 주 거두지 못한 밭 식량 Base.GardenUnpicked(둘 다 0)를 넣는다.
         /// </summary>
+        /// <summary>
+        /// v18: 병 (Docs/PROPOSAL_ILLNESS.md). 주인공 Player.Illness(앓지 않음), 거점 Base.LastSpoiled·LastNoHeat(0·false),
+        /// 1년의 기록 IllCount·IllDays·MedicineOnIllness(0). 옛 세이브는 아무도 앓지 않은 채로 시작한다.
+        /// </summary>
+        private sealed class V17ToV18 : ISaveMigration
+        {
+            public int FromVersion => 17;
+
+            public void Migrate(JObject root)
+            {
+                if (root["Player"] is JObject player && player["Illness"] == null)
+                {
+                    player["Illness"] = new JObject();
+                }
+
+                if (root["Base"] is JObject baseState)
+                {
+                    if (baseState["LastSpoiled"] == null) baseState["LastSpoiled"] = 0;
+                    if (baseState["LastNoHeat"] == null) baseState["LastNoHeat"] = false;
+                }
+            }
+        }
+
         private sealed class V16ToV17 : ISaveMigration
         {
             public int FromVersion => 16;

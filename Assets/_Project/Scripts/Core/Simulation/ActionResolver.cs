@@ -36,7 +36,9 @@ namespace ApoGirl.Core.Simulation
                 }
             }
 
-            EffectApplier.ChangeVital(state, VitalType.Fatigue, action.FatigueCost, balance, delta);
+            // 병: 피로가 드는 행동마다 더 든다 (독감·몸살, IllnessRules.ExtraFatigue)
+            var fatigueCost = action.FatigueCost > 0 ? action.FatigueCost + IllnessRules.ExtraFatigue(state, balance) : action.FatigueCost;
+            EffectApplier.ChangeVital(state, VitalType.Fatigue, fatigueCost, balance, delta);
             // 좋아하는 과목 (프롤로그의 메아리 E): 스트레스가 덜 들고, 가장 큰 상승치 +
             var favorite = EchoRules.IsFavorite(state, balance, action);
             // 행동 스트레스: 경중 단계 → 기본 5~10 + 피로·부상·양심·수면 부채 보정 (난이도 배율, 상한 없음, StressRules)
@@ -103,17 +105,22 @@ namespace ApoGirl.Core.Simulation
             if (action.IsRest)
             {
                 // 부상 중 밤 휴식: 의약품이 있으면 반드시 써서 치유한다 (그 뒤 휴식 회복은 그대로)
+                // 병도 밤 휴식에 고친다 — 부상 먼저(체력 회복을 막아 더 급하다), 남은 약으로 병 (결정 I1, 약값 0인 병은 쉬기만 해도)
                 if (action.Id == balance.NightRestActionId)
                 {
                     InjuryRules.TreatWithMedicine(state, balance, delta);
+                    IllnessRules.TreatWithMedicine(state, balance, delta);
                 }
             }
 
             // 비용을 못 냈으면 아무 효과도 없다 (빗물 없이 정수해도 실패 보상을 받지 않게)
-            EffectApplier.Apply(state, affordable ? PurifyRules.Adjust(state, balance, action, result, EffectFor(action, result), delta) : null, balance, delta, recovery);
+            // 몸살을 앓으면 휴식의 피로 회복이 준다 (IllnessRules.FatigueRecoveryFactor) — 위 밤 휴식 치료로 나았으면 그대로
+            var fatigueRecovery = action.IsRest ? IllnessRules.FatigueRecoveryFactor(state, balance) : 1f;
+            EffectApplier.Apply(state, affordable ? PurifyRules.Adjust(state, balance, action, result, EffectFor(action, result), delta) : null, balance, delta, recovery,
+                fatigueRecovery);
 
-            // 휴식의 스트레스 회복: 밤 휴식 값, 낮잠은 그 절반 (밸런스 표 NightRestStress·DayRestStressRatio), 회복 배율은 같이
-            var relief = StressRules.RestRelief(balance, action);
+            // 휴식의 스트레스 회복: 밤 휴식 값, 낮잠은 그 절반 (밸런스 표 NightRestStress·DayRestStressRatio), 회복 배율은 같이. 병이 심하면 덜 풀린다
+            var relief = StressRules.RestRelief(state, balance, action);
             if (affordable && relief > 0)
             {
                 EffectApplier.ChangeVital(state, VitalType.Stress, -(int)Math.Round(relief * recovery, MidpointRounding.AwayFromZero), balance, delta);

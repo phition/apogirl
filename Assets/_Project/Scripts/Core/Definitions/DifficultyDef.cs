@@ -25,6 +25,9 @@ namespace ApoGirl.Core.Definitions
         /// <summary>감염 진행 배율 (주인공·선생님의 주간 진행).</summary>
         public float Infection = 1f;
 
+        /// <summary>병에 걸릴 확률 배율 (식중독·독감·몸살, IllnessRules). 이야기 0.6·하드 1.3.</summary>
+        public float Illness = 1f;
+
         /// <summary>탐험 자원 수확 배율 (모든 자원).</summary>
         public float Yield = 1f;
 
