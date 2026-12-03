@@ -31,40 +31,61 @@ namespace ApoGirl.Core.Rules
                 }
             }
 
+            // 앓는 동안은 죽을 쑨다 (질병 P4 민간요법: 요리 숙련 문턱, 그 병에 죽이 듣는다 — 앓는 날을 줄인다)
+            if (IllnessRules.WantsPorridge(state, balance))
+            {
+                foreach (var dish in dishes)
+                {
+                    if (dish != null && dish.Id == balance.IllPorridgeDishId && Affordable(state, dish))
+                    {
+                        Eat(state, balance, dish, delta);
+                        IllnessRules.AtePorridge(state, balance, delta);
+                        return dish;
+                    }
+                }
+            }
+
             tier = Math.Min(dishes.Length - 1, tier + Math.Max(0, bonusTiers));
             for (var i = tier; i >= 0; i--)
             {
                 var dish = dishes[i];
-                if (state.Base.GetResource(ResourceType.Food) < dish.FoodCost || state.Base.GetResource(ResourceType.Water) < dish.WaterCost)
+                if (!Affordable(state, dish))
                 {
                     continue;
                 }
 
-                EffectApplier.ChangeResource(state, ResourceType.Food, -dish.FoodCost, delta);
-                EffectApplier.ChangeResource(state, ResourceType.Water, -dish.WaterCost, delta);
-                EffectApplier.ChangeVital(state, VitalType.Satiety, dish.Satiety, balance, delta);
-                EffectApplier.ChangeVital(state, VitalType.Hydration, dish.Hydration, balance, delta);
-                if (dish.Stress != 0)
-                {
-                    EffectApplier.ChangeVital(state, VitalType.Stress, -dish.Stress, balance, delta);
-                }
-
-                // 좋은 요리는 능력치도 조금
-                foreach (var stat in dish.Stats)
-                {
-                    EffectApplier.ChangeStat(state, stat.Stat, stat.Amount, balance, delta);
-                }
-
-                delta.DishesCooked.Add(dish.Id);
-                if (!string.IsNullOrEmpty(balance.FirstDishFlag) && state.Flags.Add(balance.FirstDishFlag))
-                {
-                    delta.FlagsSet.Add(balance.FirstDishFlag);
-                }
-
+                Eat(state, balance, dish, delta);
                 return dish;
             }
 
             return null;
+        }
+
+        private static bool Affordable(GameState state, DishDef dish) =>
+            state.Base.GetResource(ResourceType.Food) >= dish.FoodCost && state.Base.GetResource(ResourceType.Water) >= dish.WaterCost;
+
+        private static void Eat(GameState state, BalanceConfig balance, DishDef dish, StateDelta delta)
+        {
+            EffectApplier.ChangeResource(state, ResourceType.Food, -dish.FoodCost, delta);
+            EffectApplier.ChangeResource(state, ResourceType.Water, -dish.WaterCost, delta);
+            EffectApplier.ChangeVital(state, VitalType.Satiety, dish.Satiety, balance, delta);
+            EffectApplier.ChangeVital(state, VitalType.Hydration, dish.Hydration, balance, delta);
+            if (dish.Stress != 0)
+            {
+                EffectApplier.ChangeVital(state, VitalType.Stress, -dish.Stress, balance, delta);
+            }
+
+            // 좋은 요리는 능력치도 조금
+            foreach (var stat in dish.Stats)
+            {
+                EffectApplier.ChangeStat(state, stat.Stat, stat.Amount, balance, delta);
+            }
+
+            delta.DishesCooked.Add(dish.Id);
+            if (!string.IsNullOrEmpty(balance.FirstDishFlag) && state.Flags.Add(balance.FirstDishFlag))
+            {
+                delta.FlagsSet.Add(balance.FirstDishFlag);
+            }
         }
     }
 }

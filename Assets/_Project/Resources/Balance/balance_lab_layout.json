@@ -863,6 +863,83 @@
           "Name": "선생님이 앓을 때 지도 단계 +",
           "Unit": "단계",
           "When": "Now"
+        },
+        {
+          "Field": "IllSaltWaterWater",
+          "Group": "민간요법",
+          "Name": "끓인 소금물: 식수",
+          "Unit": "개",
+          "When": "Now"
+        },
+        {
+          "Field": "IllSaltWaterHydration",
+          "Group": "민간요법",
+          "Name": "끓인 소금물: 수분 +",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllPorridgeCookingLevel",
+          "Group": "민간요법",
+          "Name": "죽: 요리 숙련 문턱",
+          "Unit": "단계",
+          "When": "Now"
+        },
+        {
+          "Field": "IllWarmFuel",
+          "Group": "민간요법",
+          "Name": "이불·난로: 주마다 연료",
+          "Unit": "개",
+          "When": "Now"
+        },
+        {
+          "Field": "IllSevereSymptomIntervalFactor",
+          "Group": "탐험 증상",
+          "Name": "심함이면 증상 간격 ×",
+          "Unit": "배율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "IllCoughWarnSeconds",
+          "Group": "탐험 증상",
+          "Name": "기침 미리 알림",
+          "Unit": "초",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "IllCoughMuffledMultiplier",
+          "Group": "탐험 증상",
+          "Name": "웅크리거나 숨으면 기침 소음 ×",
+          "Unit": "배율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessIllDownMild",
+          "Group": "헤드리스",
+          "Name": "앓는 채 쓰러짐 + 가벼움",
+          "Unit": "확률",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessIllDownSevere",
+          "Group": "헤드리스",
+          "Name": "앓는 채 쓰러짐 + 심함",
+          "Unit": "확률",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessIllYieldMild",
+          "Group": "헤드리스",
+          "Name": "앓는 채 수확 × 가벼움",
+          "Unit": "배율",
+          "When": "NextExpedition"
+        },
+        {
+          "Field": "HeadlessIllYieldSevere",
+          "Group": "헤드리스",
+          "Name": "앓는 채 수확 × 심함",
+          "Unit": "배율",
+          "When": "NextExpedition"
         }
       ]
     },

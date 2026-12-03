@@ -654,6 +654,7 @@ namespace ApoGirl.Core.Simulation
             UpkeepRules.ApplyWeekly(_state, Balance, summary.Delta);
             BondDecayRules.ApplyWeekly(_state, _db, summary.Delta); // 기획 C.5
             CompanionIllnessRules.ApplyWeekly(_state, _db, summary.Delta); // 질병 P3: 오래 앓는데 약을 못 받음
+            IllnessRules.OnWeekEnd(_state, Balance, summary.Delta);          // 질병 P4: 그 주 소금에 절인 식량 깃발
             var relief = (int)System.Math.Round(SpecialRules.Value(_state, Balance, SpecialKind.WeeklyStressRelief));
             if (relief > 0)
             {

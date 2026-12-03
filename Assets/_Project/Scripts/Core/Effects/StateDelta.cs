@@ -41,6 +41,9 @@ namespace ApoGirl.Core.Effects
         public string IllnessTreated = "";
         public int IllnessMedicineShort;
 
+        /// <summary>이번에 쓴 민간요법 (질병 P4: SALT_WATER·PORRIDGE·WARM) — 결과 한 줄.</summary>
+        public readonly List<string> IllnessRemedies = new List<string>();
+
         public void AddStat(StatType type, int amount) => Add(Stats, type, amount);
 
         public void AddVital(VitalType type, int amount) => Add(Vitals, type, amount);
@@ -86,6 +89,7 @@ namespace ApoGirl.Core.Effects
             Conscience += other.Conscience;
             if (!string.IsNullOrEmpty(other.IllnessTreated)) IllnessTreated = other.IllnessTreated;
             IllnessMedicineShort = System.Math.Max(IllnessMedicineShort, other.IllnessMedicineShort);
+            IllnessRemedies.AddRange(other.IllnessRemedies);
         }
 
         private static void Add<TKey>(Dictionary<TKey, int> map, TKey key, int amount)

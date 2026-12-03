@@ -143,7 +143,8 @@ namespace ApoGirl.Presentation.Text
             Group(lines, entries, "preview.traits", PreviewKind.Trait);
             Group(lines, entries, "preview.proficiency", PreviewKind.Proficiency);
             Group(lines, entries, "preview.ending_tags", PreviewKind.EndingTag);
-            Group(lines, entries, null, PreviewKind.TeacherMobility, PreviewKind.TeacherInfection, PreviewKind.TraumaCare, PreviewKind.PowerRestored, PreviewKind.Illness);
+            Group(lines, entries, null, PreviewKind.TeacherMobility, PreviewKind.TeacherInfection, PreviewKind.TraumaCare, PreviewKind.PowerRestored, PreviewKind.Illness,
+                PreviewKind.IllnessPeople);
             Group(lines, entries, "preview.dish", PreviewKind.Dish);
             foreach (var entry in entries.Where(e => e.Kind == PreviewKind.Raid || e.Kind == PreviewKind.Intrusion))
             {
@@ -209,6 +210,8 @@ namespace ApoGirl.Presentation.Text
                     return entry.Already ? Loc.F("preview.illness_kept", IllnessText.Name(entry.Key))
                         : entry.Value.Length == 0 ? Loc.F("preview.illness_cured", IllnessText.Name(entry.Key))
                         : Loc.F("preview.illness_stage", IllnessText.Name(entry.Key), IllnessText.Stage(entry.Value));
+                case PreviewKind.IllnessPeople:
+                    return Loc.F("preview.illness_people." + entry.Key, entry.Amount);
                 default: return entry.Key;
             }
         }

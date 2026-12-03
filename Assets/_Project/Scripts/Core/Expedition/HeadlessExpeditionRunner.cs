@@ -44,8 +44,16 @@ namespace ApoGirl.Core.Expedition
                 downChance -= _db.Balance.HeadlessDecoyNightDown;
             }
 
+            // 질병 P4: 앓는 채로 나가면 더 쓰러지고 덜 들고 온다
+            var ill = !string.IsNullOrEmpty(request.IllnessId);
+            if (ill)
+            {
+                downChance += request.IllnessSevere ? _db.Balance.HeadlessIllDownSevere : _db.Balance.HeadlessIllDownMild;
+            }
+
             downChance = Math.Min(Math.Max(downChance * request.HarmMultiplier, 0f), 0.95f);
-            var bagYield = BagYieldMultiplier(request) * SkillYield(skill, _db.Balance);
+            var bagYield = BagYieldMultiplier(request) * SkillYield(skill, _db.Balance)
+                           * (!ill ? 1f : request.IllnessSevere ? _db.Balance.HeadlessIllYieldSevere : _db.Balance.HeadlessIllYieldMild);
             var bagRandom = bagYield != 1f ? new SeededRandom(SeededRandom.CreateState(request.Seed ^ 0x3BA6C5)) : null;
 
             var result = new ExpeditionResult

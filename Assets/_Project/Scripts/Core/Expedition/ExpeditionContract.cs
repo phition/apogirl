@@ -53,6 +53,10 @@ namespace ApoGirl.Core.Expedition
         /// <summary>수분 (0 아래면 갈증만큼 탐험 최대 스태미너가 준다).</summary>
         public int Hydration;
 
+        /// <summary>앓는 병 ID (질병 P4, BalanceConfig.Illnesses — 없으면 빈 칸)와 심함인지: 최대 스태미너·회복, 기침·배앓이, 헤드리스 쓰러짐·수확.</summary>
+        public string IllnessId = "";
+        public bool IllnessSevere;
+
         /// <summary>선생님 무전 지원 (무전기 수리 후).</summary>
         public bool RadioSupport;
 
@@ -246,6 +250,8 @@ namespace ApoGirl.Core.Expedition
                 Stress = player.Vitals.Stress,
                 ConsecutiveRun = consecutiveRun,
                 WeatherId = state.Base.Weather.ToString(),
+                IllnessId = Rules.IllnessRules.IsIll(state) ? player.Illness.Id : "",
+                IllnessSevere = Rules.IllnessRules.IsSevere(state),
             };
 
             // 적대적 생존자 (낮만) · 상자 고갈 (교실동)

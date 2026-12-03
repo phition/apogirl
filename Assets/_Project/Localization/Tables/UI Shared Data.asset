@@ -10931,6 +10931,90 @@ MonoBehaviour:
     m_Key: ill.bubble.cat
     m_Metadata:
       m_Items: []
+  - m_Id: 5252099679207424
+    m_Key: exp.ill.cough_warn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121984
+    m_Key: exp.ill.cough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121985
+    m_Key: exp.ill.cough_muffled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121986
+    m_Key: exp.ill.cramp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121987
+    m_Key: preview.illness_people.sick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121988
+    m_Key: preview.illness_people.cured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121989
+    m_Key: preview.illness_people.isolated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121990
+    m_Key: preview.illness_people.shorten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121991
+    m_Key: lab.ill.StaminaRegenFactor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121992
+    m_Key: lab.ill.CoughInterval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121993
+    m_Key: lab.ill.CoughNoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121994
+    m_Key: lab.ill.CrampInterval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121995
+    m_Key: lab.ill.CrampSeconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121996
+    m_Key: lab.ill.SaltWaterDays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121997
+    m_Key: lab.ill.PorridgeDays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121998
+    m_Key: lab.ill.WarmWorsenMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742121999
+    m_Key: lab.ill.SaltedMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742122000
+    m_Key: illness.onset_salted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742122001
+    m_Key: illness.remedy.SALT_WATER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742122002
+    m_Key: illness.remedy.PORRIDGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5252099742122003
+    m_Key: illness.remedy.WARM
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

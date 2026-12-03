@@ -55,6 +55,23 @@ namespace ApoGirl.Core.Definitions
         /// </summary>
         public string TreatIllness = "";
 
+        /// <summary>
+        /// 장면이 병을 확정한다 (질병 P4, EVT_A3_FLU): 주인공이 이 병에 걸린다 — 다른 병을 앓고 있었으면 그것은 내려놓고, 면역도 보지 않는다.
+        /// StartIllnessSevere면 심함으로, IllnessCompanions만큼 합류 동료(앓지 않는 사람, 호감 높은 차례)도 같이. 빈 칸이면 안 함.
+        /// </summary>
+        public string StartIllness = "";
+        public bool StartIllnessSevere;
+        public int IllnessCompanions;
+
+        /// <summary>약을 나눠 먹는다: 주인공부터, 그다음 먼저 앓은 동료부터 약이 닿는 데까지 병을 고친다 (IllnessRules.TreatAll).</summary>
+        public bool TreatIllnessAll;
+
+        /// <summary>앓는 동료를 모두 따로 쉬게 한다 (격리, CompanionIllnessRules.SetIsolated).</summary>
+        public bool IsolateIll;
+
+        /// <summary>앓는 사람 모두(주인공·동료·선생님)의 남은 날을 이만큼 줄인다 (간호, 0 = 안 함). IllnessRules.Shorten.</summary>
+        public int IllnessDaysShorten;
+
         /// <summary>요리를 만든다 (0 = 안 함, 1 = 숙련에 맞는 요리, 2 = 한 단계 위). CookingRules.</summary>
         public int CookDish;
 
@@ -122,6 +139,12 @@ namespace ApoGirl.Core.Definitions
             Factions.AddRange(other.Factions);
             if (!string.IsNullOrEmpty(other.IntrusionResponse)) IntrusionResponse = other.IntrusionResponse;
             if (!string.IsNullOrEmpty(other.TreatIllness)) TreatIllness = other.TreatIllness;
+            if (!string.IsNullOrEmpty(other.StartIllness)) StartIllness = other.StartIllness;
+            StartIllnessSevere |= other.StartIllnessSevere;
+            IllnessCompanions = Math.Max(IllnessCompanions, other.IllnessCompanions);
+            TreatIllnessAll |= other.TreatIllnessAll;
+            IsolateIll |= other.IsolateIll;
+            IllnessDaysShorten += other.IllnessDaysShorten;
             return this;
         }
     }

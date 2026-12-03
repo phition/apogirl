@@ -616,6 +616,14 @@
                 "Resource": "Food",
                 "Amount": -1
               }
+            ],
+            "SetFlags": [
+              "SALTED_FOOD"
+            ]
+          },
+          "OnFailure": {
+            "SetFlags": [
+              "SALTED_FOOD"
             ]
           }
         },
@@ -635,61 +643,33 @@
     },
     {
       "Id": "EVT_WX_COLD_ILLNESS",
-      "Kind": "Crisis",
+      "Kind": "Story",
+      "Priority": 60,
       "Once": false,
-      "CooldownWeeks": 4,
-      "Weight": 2,
+      "CooldownWeeks": 1,
       "Condition": {
-        "Phase": "Night",
-        "Checks": [
-          {
-            "Kind": "Weather",
-            "Key": "Cold",
-            "Op": "Equal",
-            "Value": 1
-          },
-          {
-            "Kind": "Vital",
-            "Key": "Fatigue",
-            "Op": "GreaterOrEqual",
-            "Value": 40
-          }
+        "Phase": "Day",
+        "FlagsAll": [
+          "ILL_FIRST_COLD"
+        ]
+      },
+      "OnShow": {
+        "ClearFlags": [
+          "ILL_FIRST_COLD"
         ]
       },
       "Choices": [
         {
           "Id": "MEDICINE",
           "TextKey": "event.EVT_WX_COLD_ILLNESS.medicine",
-          "Costs": [
-            {
-              "Resource": "Medicine",
-              "Amount": 1
-            }
-          ],
           "Effect": {
-            "Vitals": [
-              {
-                "Vital": "Fatigue",
-                "Amount": -10
-              }
-            ]
+            "TreatIllness": "Cure"
           }
         },
         {
           "Id": "ENDURE",
           "TextKey": "event.EVT_WX_COLD_ILLNESS.endure",
-          "Effect": {
-            "Vitals": [
-              {
-                "Vital": "Hp",
-                "Amount": -8
-              },
-              {
-                "Vital": "Fatigue",
-                "Amount": 10
-              }
-            ]
-          }
+          "Effect": {}
         }
       ]
     },

@@ -41,6 +41,9 @@ namespace ApoGirl.Presentation.Dialogue
                 ["profile"] = p => Profile_(Str(p, 0)),
                 ["hope_held"] = _ => HopeHeld(),
                 ["exam_score"] = _ => (float)ExamScore(),
+                ["illness"] = _ => Illness(),
+                ["ill"] = p => Ill(Str(p, 0)),
+                ["ill_cost"] = _ => (float)IllCost(),
             };
 
         private static GameState State => GameApp.Session?.State;
@@ -172,6 +175,22 @@ namespace ApoGirl.Presentation.Dialogue
         /// <summary>방금 본 수능날 모의고사 점수 (0~100). 시험 화면을 거치지 않았으면 -1 (자동 진행 등).</summary>
         [YarnFunction("exam_score")]
         public static float ExamScore() => Screens.MockExamView.LastScore;
+
+        /// <summary>주인공이 앓는 병 ID (FOOD_POISON·FLU·ACHE), 앓지 않으면 "". 질병 P4 — 장면 대사가 병에 따라 갈린다.</summary>
+        [YarnFunction("illness")]
+        public static string Illness() => State != null && IllnessRules.IsIll(State) ? State.Player.Illness.Id : "";
+
+        /// <summary>이 동료·선생님이 앓고 있는지.</summary>
+        [YarnFunction("ill")]
+        public static bool Ill(string npcId) => State != null && CompanionIllnessRules.IsIll(State, npcId ?? "");
+
+        /// <summary>주인공의 병을 지금 약으로 고치는 값 (박 선생님 특기 반영, 몸살 가벼움은 0). 앓지 않으면 0.</summary>
+        [YarnFunction("ill_cost")]
+        public static int IllCost()
+        {
+            var balance = GameApp.Session?.Definitions?.Balance;
+            return State != null && balance != null ? IllnessRules.MedicineCost(State, balance) : 0;
+        }
 
         private static string Str(IConvertible[] parameters, int index)
         {

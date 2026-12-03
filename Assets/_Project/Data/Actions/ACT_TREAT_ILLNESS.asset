@@ -57,6 +57,12 @@ MonoBehaviour:
       RestorePower: 0
       TreatInjury: 0
       TreatIllness: Cure
+      StartIllness: 
+      StartIllnessSevere: 0
+      IllnessCompanions: 0
+      TreatIllnessAll: 0
+      IsolateIll: 0
+      IllnessDaysShorten: 0
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1
@@ -89,6 +95,12 @@ MonoBehaviour:
       RestorePower: 0
       TreatInjury: 0
       TreatIllness: CureCheap
+      StartIllness: 
+      StartIllnessSevere: 0
+      IllnessCompanions: 0
+      TreatIllnessAll: 0
+      IsolateIll: 0
+      IllnessDaysShorten: 0
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1
@@ -121,6 +133,12 @@ MonoBehaviour:
       RestorePower: 0
       TreatInjury: 0
       TreatIllness: Ease
+      StartIllness: 
+      StartIllnessSevere: 0
+      IllnessCompanions: 0
+      TreatIllnessAll: 0
+      IsolateIll: 0
+      IllnessDaysShorten: 0
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1

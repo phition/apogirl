@@ -15,37 +15,30 @@ MonoBehaviour:
   _id: EVT_WX_COLD_ILLNESS
   _definition:
     Id: EVT_WX_COLD_ILLNESS
-    Kind: 4
+    Kind: 0
     Condition:
       WeekMin: 0
       WeekMax: 0
       Days: 
-      Phase: 2
+      Phase: 1
       Seasons: 
       Month: 0
       DayOfMonth: 0
       ActionCategories: 
       ActionIds: []
-      FlagsAll: []
+      FlagsAll:
+      - ILL_FIRST_COLD
       FlagsAny: []
       FlagsNone: []
       CluesAll: []
-      Checks:
-      - Kind: 29
-        Key: Cold
-        Op: 2
-        Value: 1
-      - Kind: 2
-        Key: Fatigue
-        Op: 0
-        Value: 40
+      Checks: []
       AnyChecks: []
       NpcStatuses: []
       IsBirthday: 0
-    Priority: 0
-    Weight: 2
+    Priority: 60
+    Weight: 1
     Once: 0
-    CooldownWeeks: 4
+    CooldownWeeks: 1
     DialogueNode: 
     OnShow:
       Stats: []
@@ -55,7 +48,8 @@ MonoBehaviour:
       SleepDebt: 0
       Conscience: 0
       SetFlags: []
-      ClearFlags: []
+      ClearFlags:
+      - ILL_FIRST_COLD
       AddClues: []
       EndingTags: []
       Npcs: []
@@ -69,6 +63,12 @@ MonoBehaviour:
       RestorePower: 0
       TreatInjury: 0
       TreatIllness: 
+      StartIllness: 
+      StartIllnessSevere: 0
+      IllnessCompanions: 0
+      TreatIllnessAll: 0
+      IsolateIll: 0
+      IllnessDaysShorten: 0
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1
@@ -101,9 +101,7 @@ MonoBehaviour:
         AnyChecks: []
         NpcStatuses: []
         IsBirthday: 0
-      Costs:
-      - Resource: 2
-        Amount: 1
+      Costs: []
       RequiresAppliance: 
       ShownWhenApplianceOff: 
       HasCheck: 0
@@ -116,9 +114,7 @@ MonoBehaviour:
         UsesHope: 0
       Effect:
         Stats: []
-        Vitals:
-        - Vital: 1
-          Amount: -10
+        Vitals: []
         Resources: []
         Hidden: []
         SleepDebt: 0
@@ -137,7 +133,13 @@ MonoBehaviour:
         TeacherMobility: 0
         RestorePower: 0
         TreatInjury: 0
-        TreatIllness: 
+        TreatIllness: Cure
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -170,6 +172,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -214,11 +222,7 @@ MonoBehaviour:
         UsesHope: 0
       Effect:
         Stats: []
-        Vitals:
-        - Vital: 0
-          Amount: -8
-        - Vital: 1
-          Amount: 10
+        Vitals: []
         Resources: []
         Hidden: []
         SleepDebt: 0
@@ -238,6 +242,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -270,6 +280,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1

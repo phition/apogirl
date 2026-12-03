@@ -50,6 +50,9 @@ namespace ApoGirl.Core.Events
 
         /// <summary>주인공의 병 (Key = 병 ID, Value = 바뀐 뒤 단계 "Mild"·"Severe", 나으면 "").</summary>
         Illness,
+
+        /// <summary>동료·선생님의 병 (질병 P4 장면): Key = "sick"(앓기 시작)·"cured"(나음)·"isolated"(따로 쉼)·"shorten"(앓는 날 줄임), Amount = 사람 수·날.</summary>
+        IllnessPeople,
     }
 
     /// <summary>미리 보기 한 줄: 무엇이(Kind·Key) 얼마나(Amount) 바뀌는가.</summary>
@@ -318,6 +321,23 @@ namespace ApoGirl.Core.Events
                 entries.Add(new PreviewEntry { Kind = PreviewKind.Illness, Key = before.IllnessId, Value = before.IllnessStage, Already = true });
             }
 
+            // 동료·선생님의 병 (질병 P4 장면 — 같이 앓기·약 나누기·격리·간호)
+            if (after.SickPeople != before.SickPeople)
+            {
+                var sick = after.SickPeople > before.SickPeople;
+                entries.Add(new PreviewEntry { Kind = PreviewKind.IllnessPeople, Key = sick ? "sick" : "cured", Amount = Math.Abs(after.SickPeople - before.SickPeople) });
+            }
+
+            if (after.IsolatedPeople > before.IsolatedPeople)
+            {
+                entries.Add(new PreviewEntry { Kind = PreviewKind.IllnessPeople, Key = "isolated", Amount = after.IsolatedPeople - before.IsolatedPeople });
+            }
+
+            if (effect != null && effect.IllnessDaysShorten > 0 && (after.IllnessId.Length > 0 || after.SickPeople > 0))
+            {
+                entries.Add(new PreviewEntry { Kind = PreviewKind.IllnessPeople, Key = "shorten", Amount = effect.IllnessDaysShorten });
+            }
+
             foreach (var dish in delta.DishesCooked)
             {
                 entries.Add(new PreviewEntry { Kind = PreviewKind.Dish, Key = dish });
@@ -431,12 +451,16 @@ namespace ApoGirl.Core.Events
             public int TeacherInfection;
             public string IllnessId = "";
             public string IllnessStage = "";
+            public int SickPeople;
+            public int IsolatedPeople;
 
             public static Probe Of(GameState state)
             {
                 var ill = IllnessRules.IsIll(state);
                 var probe = new Probe
                 {
+                    SickPeople = state.Npcs.Values.Count(n => CompanionIllnessRules.IsIll(n)),
+                    IsolatedPeople = state.Npcs.Values.Count(n => n != null && n.Isolated),
                     Traps = state.Base.Traps,
                     TeacherMobility = state.Teacher.MobilityStage,
                     TeacherInfection = state.Teacher.InfectionProgress,

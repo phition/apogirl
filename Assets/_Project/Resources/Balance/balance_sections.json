@@ -53,6 +53,16 @@
         "IllUntreatedDays",
         "IllUntreatedAffinity",
         "IllTeacherMentorStages",
+        "IllSaltedFlag",
+        "IllSaltWaterFlag",
+        "IllSaltWaterWater",
+        "IllSaltWaterHydration",
+        "IllPorridgeCookingLevel",
+        "IllPorridgeDishId",
+        "IllWarmFuel",
+        "IllSevereSymptomIntervalFactor",
+        "IllCoughWarnSeconds",
+        "IllCoughMuffledMultiplier",
         "Illnesses",
         "InitialResources"
       ]
@@ -425,7 +435,11 @@
         "DecoyBiteDps",
         "DecoyCaughtSightMultiplier",
         "DecoyLatchDistance",
-        "HeadlessDecoyNightDown"
+        "HeadlessDecoyNightDown",
+        "HeadlessIllDownMild",
+        "HeadlessIllDownSevere",
+        "HeadlessIllYieldMild",
+        "HeadlessIllYieldSevere"
       ]
     },
     {

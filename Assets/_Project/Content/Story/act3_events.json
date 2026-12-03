@@ -666,33 +666,15 @@
         "SetFlags": [
           "A3_FLU"
         ],
-        "Vitals": [
-          {
-            "Vital": "Hp",
-            "Amount": -10
-          },
-          {
-            "Vital": "Fatigue",
-            "Amount": 15
-          }
-        ]
+        "StartIllness": "FLU",
+        "StartIllnessSevere": true,
+        "IllnessCompanions": 2
       },
       "Choices": [
         {
           "Id": "MEDICINE",
           "Effect": {
-            "Resources": [
-              {
-                "Resource": "Medicine",
-                "Amount": -3
-              }
-            ],
-            "Vitals": [
-              {
-                "Vital": "Hp",
-                "Amount": 8
-              }
-            ],
+            "TreatIllnessAll": true,
             "Hidden": [
               {
                 "Hidden": "Humanity",
@@ -704,6 +686,7 @@
         {
           "Id": "QUARANTINE",
           "Effect": {
+            "IsolateIll": true,
             "Vitals": [
               {
                 "Vital": "Stress",
@@ -729,16 +712,7 @@
             ]
           },
           "Effect": {
-            "Vitals": [
-              {
-                "Vital": "Hp",
-                "Amount": 6
-              },
-              {
-                "Vital": "Fatigue",
-                "Amount": -8
-              }
-            ],
+            "IllnessDaysShorten": 2,
             "Npcs": [
               {
                 "NpcId": "NPC_NURSE",

@@ -37,6 +37,27 @@ namespace ApoGirl.Core.Effects
                 Rules.IllnessRules.Treat(state, balance, effect.TreatIllness, delta);
             }
 
+            // 장면의 병 (질병 P4): 걸림 → 약 나누기 → 격리 → 간호 차례
+            if (!string.IsNullOrEmpty(effect.StartIllness))
+            {
+                Rules.IllnessRules.StartStory(state, balance, effect.StartIllness, effect.StartIllnessSevere, effect.IllnessCompanions, delta);
+            }
+
+            if (effect.TreatIllnessAll)
+            {
+                Rules.IllnessRules.TreatAll(state, balance, delta);
+            }
+
+            if (effect.IsolateIll)
+            {
+                Rules.IllnessRules.IsolateAll(state, balance);
+            }
+
+            if (effect.IllnessDaysShorten > 0)
+            {
+                Rules.IllnessRules.ShortenAll(state, balance, effect.IllnessDaysShorten, delta);
+            }
+
             // 플래그 해제를 먼저: 부상 치료(INJURED 해제)와 같은 효과의 체력 회복이 막히지 않게
             foreach (var flag in effect.ClearFlags)
             {

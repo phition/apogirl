@@ -293,6 +293,17 @@ namespace ApoGirl.Exploration.Runtime
         private float _stressSearchFactor = 1f;
         private System.Random _sleepRandom = new System.Random(0);
 
+        // 앓는 몸 (질병 P4): 최대 스태미너·회복, 독감 기침(소음), 식중독 배앓이(잠깐 멈춤)
+        private IllnessDef _illness;
+        private System.Random _symptomRandom = new System.Random(0);
+        private float _coughTimer;
+        private bool _coughWarned;
+        private float _crampTimer;
+        private float _crampLeft;
+
+        /// <summary>배를 움켜쥐고 멈춰 있는 중 (식중독).</summary>
+        public bool Cramping => _crampLeft > 0f;
+
         /// <summary>낮 시계가 끝나 황혼 각성이 일어남 (이후 탈출은 시간 초과 귀환).</summary>
         public bool DuskAwakened { get; private set; }
 
@@ -1072,10 +1083,68 @@ namespace ApoGirl.Exploration.Runtime
             StaminaMax = ExplorationRules.StaminaMax(Request.Stats, _balance);
             var injured = !string.IsNullOrEmpty(_balance.InjuredFlag) && Request.Flags.Contains(_balance.InjuredFlag);
             StaminaCap = ExplorationRules.StaminaCap(StaminaMax, Request.Fatigue, injured, _balance, Request.Hydration);
+            _illness = IllnessRules.Find(_balance, Request.IllnessId);
+            StaminaCap *= ExplorationRules.IllnessStaminaFactor(_illness, Request.IllnessSevere);   // 앓는 몫도 붉은 칸에
             Stamina = StaminaCap;
+            _symptomRandom = new System.Random(Request.Seed ^ 0x111C06);
+            if (_illness != null)
+            {
+                _coughTimer = ExplorationRules.SymptomInterval(_illness.CoughInterval, Request.IllnessSevere, _symptomRandom.NextDouble(), _balance);
+                _crampTimer = ExplorationRules.SymptomInterval(_illness.CrampInterval, Request.IllnessSevere, _symptomRandom.NextDouble(), _balance);
+            }
             _hideSeconds = ExplorationRules.HideSeconds(Request.Stats, _balance);
             _stressSearchFactor = ExplorationRules.StressSearchFactor(Request.Stress, _balance);
             _sleepRandom = new System.Random(Request.Seed ^ 0x51EE9);
+        }
+
+        /// <summary>
+        /// 앓는 몸의 증상 (질병 P4, 기획 4.2절). 시계가 아니라 실제 시간으로 센다.
+        /// 기침 (독감): 몇 초 전에 "목이 간질거린다"를 알리고, 기침하는 순간 웅크리고 있거나 숨어 있으면 소매로 막아 소음이 준다.
+        /// 배앓이 (식중독): 잠깐 그 자리에 멈춘다 (숨어 있을 때는 넘어간다).
+        /// </summary>
+        private void UpdateSymptoms(float dt)
+        {
+            if (_illness == null || Invincible)
+            {
+                return;
+            }
+
+            if (_crampLeft > 0f)
+            {
+                _crampLeft -= dt;
+            }
+
+            if (_illness.CoughInterval > 0f)
+            {
+                _coughTimer -= dt;
+                if (!_coughWarned && _coughTimer <= _balance.IllCoughWarnSeconds)
+                {
+                    _coughWarned = true;
+                    _hud?.ShowMessage("exp.ill.cough_warn");
+                }
+
+                if (_coughTimer <= 0f)
+                {
+                    var muffled = Hidden || _crouching;
+                    EmitNoise(CurrentArea, X, _illness.CoughNoise * (muffled ? _balance.IllCoughMuffledMultiplier : 1f));
+                    Sfx("sfx_cough", muffled ? 0.35f : 0.8f);
+                    _hud?.ShowMessage(muffled ? "exp.ill.cough_muffled" : "exp.ill.cough");
+                    _coughWarned = false;
+                    _coughTimer = ExplorationRules.SymptomInterval(_illness.CoughInterval, Request.IllnessSevere, _symptomRandom.NextDouble(), _balance);
+                }
+            }
+
+            if (_illness.CrampInterval > 0f && !Hidden)
+            {
+                _crampTimer -= dt;
+                if (_crampTimer <= 0f)
+                {
+                    _crampLeft = Mathf.Max(0f, _illness.CrampSeconds);
+                    _hud?.ShowMessage("exp.ill.cramp");
+                    CloseContainer();
+                    _crampTimer = ExplorationRules.SymptomInterval(_illness.CrampInterval, Request.IllnessSevere, _symptomRandom.NextDouble(), _balance);
+                }
+            }
         }
 
         /// <summary>싸움 한 번의 스태미너. 모자라면 숨이 차 못 한다.</summary>
@@ -1119,7 +1188,7 @@ namespace ApoGirl.Exploration.Runtime
                 return;
             }
 
-            Stamina = Mathf.Min(StaminaCap, Stamina + _balance.StaminaRegen * dt);
+            Stamina = Mathf.Min(StaminaCap, Stamina + _balance.StaminaRegen * (_illness?.StaminaRegenFactor ?? 1f) * dt);   // 몸살: 회복이 더디다
             if (Exhausted && Stamina >= Mathf.Min(StaminaCap, _balance.StaminaRecoverToRun))
             {
                 Exhausted = false;
@@ -2261,6 +2330,7 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             UpdateStrike(dt);
+            UpdateSymptoms(dt);
 
             Nearest = FindNearest();
             if (Hidden)
@@ -2291,9 +2361,9 @@ namespace ApoGirl.Exploration.Runtime
 
             _crouching = _input.Crouch;
             // 숨이 차면(스태미너 바닥) 다시 찰 때까지 걷기만
-            var running = _input.Run && !_crouching && !Exhausted && Stamina > 0f;
+            var running = _input.Run && !_crouching && !Exhausted && Stamina > 0f && !Cramping;
             _animRunning = running;
-            var move = _input.Move;
+            var move = Cramping ? 0f : _input.Move;   // 배를 움켜쥐고 잠깐 멈춘다 (식중독)
             _animMoving = move != 0f;
             if (move != 0f)
             {

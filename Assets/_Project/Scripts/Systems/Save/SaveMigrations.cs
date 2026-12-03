@@ -30,6 +30,7 @@ namespace ApoGirl.Systems.Save
                 yield return new V17ToV18();
                 yield return new V18ToV19();
                 yield return new V19ToV20();
+                yield return new V20ToV21();
             }
         }
 
@@ -343,6 +344,18 @@ namespace ApoGirl.Systems.Save
         private sealed class V19ToV20 : ISaveMigration
         {
             public int FromVersion => 19;
+
+            public void Migrate(JObject root)
+            {
+            }
+        }
+
+        /// <summary>
+        /// v21 (질병 P4): 병 상태에 민간요법 기록 IllnessState.Remedies·WarmWeek. 모두 기본값(쓴 것 없음)이라 옮길 것이 없다.
+        /// </summary>
+        private sealed class V20ToV21 : ISaveMigration
+        {
+            public int FromVersion => 20;
 
             public void Migrate(JObject root)
             {

@@ -116,6 +116,38 @@ namespace ApoGirl.Core.Definitions
 
         /// <summary>심함인 아침마다 잃는 체력 (IllnessHpFloor 밑으로는 깎지 않는다).</summary>
         public int SevereDailyHp;
+
+        // ── 탐험 중 (질병 P4, 4.2절) ──
+
+        /// <summary>탐험 스태미너 회복 배율 (몸살 0.7).</summary>
+        public float StaminaRegenFactor = 1f;
+
+        /// <summary>기침 (독감): 평균 간격(초, 0 = 없음)과 소음 반경. 심함이면 간격 × BalanceConfig.IllSevereSymptomIntervalFactor.</summary>
+        public float CoughInterval;
+        public float CoughNoise;
+
+        /// <summary>배를 움켜쥐고 멈춤 (식중독): 평균 간격(초, 0 = 없음)과 멈추는 시간.</summary>
+        public float CrampInterval;
+        public float CrampSeconds = 1f;
+
+        // ── 민간요법 (질병 P4, 5.3절 — 약 없이 기간만 줄인다) ──
+
+        /// <summary>끓임 정수대가 있으면 앓는 동안 한 번 끓인 소금물로 줄이는 날 (식중독, 0 = 듣지 않음).</summary>
+        public int SaltWaterDays;
+
+        /// <summary>앓는 동안 요리 수업에서 죽을 쑤면 줄이는 날 (식중독·독감, 0 = 듣지 않음).</summary>
+        public int PorridgeDays;
+
+        /// <summary>이불·난로(연료)를 땐 주의 심해질 확률 배율 (독감·몸살 0.5, 1 = 듣지 않음).</summary>
+        public float WarmWorsenMultiplier = 1f;
+
+        // ── 장면 (질병 P4, 7절) ──
+
+        /// <summary>이 병에 처음 걸린 날 켜는 깃발 (장면 EVT_WX_COLD_ILLNESS가 읽고 지운다). 비면 없음.</summary>
+        public string FirstOnsetFlag = "";
+
+        /// <summary>그 주 소금에 절인 식량을 먹으면(BalanceConfig.IllSaltedFlag) 확률 배율 (식중독 2).</summary>
+        public float SaltedMultiplier = 1f;
     }
 
     /// <summary>철 구간 하나 (주차, 양 끝 포함)의 하루 기본 확률.</summary>

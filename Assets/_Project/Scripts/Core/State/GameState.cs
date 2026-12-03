@@ -9,7 +9,7 @@ namespace ApoGirl.Core.State
     public sealed class GameState
     {
         /// <summary>현재 세이브 포맷 버전. 마이그레이션 시 증가시킨다.</summary>
-        public const int CurrentSaveVersion = 20;
+        public const int CurrentSaveVersion = 21;
 
         public int SaveVersion { get; set; } = CurrentSaveVersion;
         public GameStatus Status { get; set; } = GameStatus.Playing;
@@ -255,6 +255,12 @@ namespace ApoGirl.Core.State
 
         /// <summary>병 ID → 이 주차까지는 다시 걸리지 않는다 (나은 뒤 짧은 면역).</summary>
         public Dictionary<string, int> ImmuneUntil { get; set; } = new Dictionary<string, int>();
+
+        /// <summary>이번 병에 이미 쓴 한 번뿐인 민간요법 (질병 P4 — 끓인 소금물). 새 병이 시작되면 비운다.</summary>
+        public List<string> Remedies { get; set; } = new List<string>();
+
+        /// <summary>이불·난로를 땐 주 (그 주 동안 심해질 확률이 준다, 질병 P4). 0이면 없음.</summary>
+        public int WarmWeek { get; set; }
     }
 
     /// <summary>0막 프롤로그에서 정해지는 인적 사항 (문서 7.1).</summary>

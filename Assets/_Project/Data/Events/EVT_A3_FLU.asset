@@ -42,11 +42,7 @@ MonoBehaviour:
     DialogueNode: 
     OnShow:
       Stats: []
-      Vitals:
-      - Vital: 0
-        Amount: -10
-      - Vital: 1
-        Amount: 15
+      Vitals: []
       Resources: []
       Hidden: []
       SleepDebt: 0
@@ -67,6 +63,12 @@ MonoBehaviour:
       RestorePower: 0
       TreatInjury: 0
       TreatIllness: 
+      StartIllness: FLU
+      StartIllnessSevere: 1
+      IllnessCompanions: 2
+      TreatIllnessAll: 0
+      IsolateIll: 0
+      IllnessDaysShorten: 0
       CookDish: 0
       PurifyWater: 0
       PurifyRate: 1
@@ -112,12 +114,8 @@ MonoBehaviour:
         UsesHope: 0
       Effect:
         Stats: []
-        Vitals:
-        - Vital: 0
-          Amount: 8
-        Resources:
-        - Resource: 2
-          Amount: -3
+        Vitals: []
+        Resources: []
         Hidden:
         - Hidden: 2
           Amount: 1
@@ -138,6 +136,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 1
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -170,6 +174,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -238,6 +248,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 1
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -270,6 +286,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -316,11 +338,7 @@ MonoBehaviour:
         UsesHope: 0
       Effect:
         Stats: []
-        Vitals:
-        - Vital: 0
-          Amount: 6
-        - Vital: 1
-          Amount: -8
+        Vitals: []
         Resources: []
         Hidden: []
         SleepDebt: 0
@@ -345,6 +363,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 2
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1
@@ -377,6 +401,12 @@ MonoBehaviour:
         RestorePower: 0
         TreatInjury: 0
         TreatIllness: 
+        StartIllness: 
+        StartIllnessSevere: 0
+        IllnessCompanions: 0
+        TreatIllnessAll: 0
+        IsolateIll: 0
+        IllnessDaysShorten: 0
         CookDish: 0
         PurifyWater: 0
         PurifyRate: 1

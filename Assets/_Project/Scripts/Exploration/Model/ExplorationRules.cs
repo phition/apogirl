@@ -63,6 +63,28 @@ namespace ApoGirl.Exploration.Model
             return max * Math.Max(balance.StaminaMinCapRatio, Math.Min(1f, ratio)) * NourishRules.StaminaFactor(hydration, balance);
         }
 
+        /// <summary>앓는 병이 깎는 최대 스태미너 배율 (질병 P4 — 게이지의 붉은 칸에 더해진다). 앓지 않으면 1.</summary>
+        public static float IllnessStaminaFactor(IllnessDef illness, bool severe)
+        {
+            if (illness == null)
+            {
+                return 1f;
+            }
+
+            return Math.Max(0f, 1f - (severe ? illness.StaminaPenaltySevere : illness.StaminaPenaltyMild));
+        }
+
+        /// <summary>증상(기침·배앓이) 다음 간격: 평균 간격 × 0.5~1.5, 심함이면 IllSevereSymptomIntervalFactor를 곱한다. 평균이 0이면 0 (증상 없음).</summary>
+        public static float SymptomInterval(float mean, bool severe, double roll, BalanceConfig balance)
+        {
+            if (mean <= 0f)
+            {
+                return 0f;
+            }
+
+            return mean * (0.5f + (float)roll) * (severe ? balance.IllSevereSymptomIntervalFactor : 1f);
+        }
+
         /// <summary>숨어 있는 1초 동안 잠들 확률 (수면 부채가 기준 미만이면 0).</summary>
         public static float HideSleepChancePerSecond(int sleepDebt, BalanceConfig balance)
         {

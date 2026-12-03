@@ -172,6 +172,30 @@ namespace ApoGirl.Core.Definitions
         /// <summary>윤 선생님이 앓는 동안 지도 보정에서 병세 단계를 이만큼 더 친다 (MentorDecayPerStage를 한 번 더).</summary>
         public int IllTeacherMentorStages = 1;
 
+        // 장면·탐험·민간요법 (P4, 5.3·7절)
+
+        /// <summary>그 주 소금에 절인 식량을 먹었다는 깃발 (EVT_WX_HEAT_SPOIL '소금에 절인다', 주 끝에 지움). 병 표 SaltedMultiplier.</summary>
+        public string IllSaltedFlag = "SALTED_FOOD";
+
+        /// <summary>끓인 소금물: 이 깃발(끓임 정수대)이 있으면 식수를 이만큼 써서 수분을 채운다.</summary>
+        public string IllSaltWaterFlag = "BOIL_STATION";
+        public int IllSaltWaterWater = 1;
+        public int IllSaltWaterHydration = 10;
+
+        /// <summary>죽: 요리 숙련이 이 단계 이상이면 앓는 동안의 요리 수업이 죽이 된다 (병 표 PorridgeDays).</summary>
+        public int IllPorridgeCookingLevel = 1;
+        public string IllPorridgeDishId = "DISH_PORRIDGE";
+
+        /// <summary>이불·난로: 앓는 주마다 연료를 이만큼 더 땐다 (병 표 WarmWorsenMultiplier).</summary>
+        public int IllWarmFuel = 1;
+
+        /// <summary>탐험 중 증상(기침·배앓이) 간격에 심함이면 곱하는 값 (작을수록 잦다), 기침 몇 초 전에 알리는지.</summary>
+        public float IllSevereSymptomIntervalFactor = 0.6f;
+        public float IllCoughWarnSeconds = 1.5f;
+
+        /// <summary>기침할 때 웅크리고 있거나 숨어 있으면 소음 배율 (소매로 막는다).</summary>
+        public float IllCoughMuffledMultiplier = 0.5f;
+
         /// <summary>병 표 (초안 값 — 실제 플레이와 밸런스 표로 맞춘 뒤 봇, 결정 I7).</summary>
         public IllnessDef[] Illnesses =
         {
@@ -189,6 +213,7 @@ namespace ApoGirl.Core.Definitions
                 Days = 3, WorsenChance = 0.1f, SevereExtraDays = 2, MedicineMild = 1, MedicineSevere = 2, ImmuneWeeks = 2,
                 CheckPenaltyMild = 0.05f, CheckPenaltySevere = 0.1f, StaminaPenaltyMild = 0.15f, StaminaPenaltySevere = 0.25f,
                 MealFactor = 0.5f, DailyHydration = -10, SevereDailyHp = 2,
+                CrampInterval = 60f, CrampSeconds = 1f, SaltWaterDays = 1, PorridgeDays = 1, SaltedMultiplier = 2f,
             },
             new IllnessDef
             {
@@ -207,6 +232,7 @@ namespace ApoGirl.Core.Definitions
                 Days = 6, WorsenChance = 0.2f, SevereExtraDays = 2, MedicineMild = 2, MedicineSevere = 3, ImmuneWeeks = 12,
                 CheckPenaltyMild = 0.1f, CheckPenaltySevere = 0.2f, StaminaPenaltyMild = 0.2f, StaminaPenaltySevere = 0.35f,
                 ExtraFatigue = 2, SevereDailyHp = 3,
+                CoughInterval = 35f, CoughNoise = 6f, PorridgeDays = 1, WarmWorsenMultiplier = 0.5f, FirstOnsetFlag = "ILL_FIRST_COLD",
             },
             new IllnessDef
             {
@@ -219,6 +245,7 @@ namespace ApoGirl.Core.Definitions
                 Days = 2, RestExtraDays = 2, WorsenChance = 0.05f, SevereExtraDays = 1, MedicineMild = 0, MedicineSevere = 1,
                 CheckPenaltyMild = 0.05f, CheckPenaltySevere = 0.05f, StaminaPenaltyMild = 0.2f, StaminaPenaltySevere = 0.2f,
                 ExtraFatigue = 3, FatigueRecoveryFactor = 0.5f,
+                StaminaRegenFactor = 0.7f, WarmWorsenMultiplier = 0.5f, FirstOnsetFlag = "ILL_FIRST_COLD",
             },
         };
 
@@ -892,6 +919,12 @@ namespace ApoGirl.Core.Definitions
 
         /// <summary>헤드리스 밤 탐험에 허수아비를 챙기면 쓰러짐 확률에서 빼는 값 (하나를 쓴다).</summary>
         public float HeadlessDecoyNightDown = 0.04f;
+
+        /// <summary>질병 P4: 앓는 채로 나간 자동 탐험 — 쓰러짐 확률 더하기·수확 배율 (가벼움·심함).</summary>
+        public float HeadlessIllDownMild = 0.02f;
+        public float HeadlessIllDownSevere = 0.05f;
+        public float HeadlessIllYieldMild = 0.9f;
+        public float HeadlessIllYieldSevere = 0.75f;
 
         // ── 방과후 동아리 (확장 7) ──
 

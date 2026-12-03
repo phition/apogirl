@@ -117,6 +117,7 @@ namespace ApoGirl.Core.Rules
             }
 
             if (state.FoodDiet == DietLevel.Well) multiplier *= def.WellDietMultiplier;
+            if (!string.IsNullOrEmpty(balance.IllSaltedFlag) && state.Flags.Contains(balance.IllSaltedFlag)) multiplier *= def.SaltedMultiplier;   // 그 주 소금에 절인 식량 (P4)
             return multiplier;
         }
 
@@ -273,6 +274,8 @@ namespace ApoGirl.Core.Rules
                 {
                     Start(state, balance, pending, delta);
                     report.Onset = pending;
+                    var def = Find(balance, pending);
+                    report.Salted = def.SaltedMultiplier > 1f && !string.IsNullOrEmpty(balance.IllSaltedFlag) && state.Flags.Contains(balance.IllSaltedFlag);
                 }
             }
             else
@@ -336,6 +339,7 @@ namespace ApoGirl.Core.Rules
                 report.HpLost = Hurt(state, balance, def.SevereDailyHp, delta);
             }
 
+            ApplyMorningRemedies(state, balance, illness, def, delta, report);
             if (Advance(state, balance, illness, def, CompanionIllnessRules.NurseActive(state, balance), report, random))
             {
                 Clear(state, balance, delta, immune: true);
@@ -377,7 +381,8 @@ namespace ApoGirl.Core.Rules
             }
 
             var worsen = def.WorsenChance * (illness.Strained ? def.StrainedWorsenMultiplier : 1f)
-                                          * (1f + def.DirtWeight * InjuryRules.Dirt(state, balance));
+                                          * (1f + def.DirtWeight * InjuryRules.Dirt(state, balance))
+                                          * (illness.WarmWeek == state.Calendar.Week ? def.WarmWorsenMultiplier : 1f);   // 이불·난로 (P4)
             if (worsen > 0f && random.NextDouble() < worsen)
             {
                 illness.Stage = IllnessStage.Severe;
@@ -389,8 +394,11 @@ namespace ApoGirl.Core.Rules
             return false;
         }
 
-        /// <summary>병을 시작한다 (가벼움, 아침 굴림·디버그·이벤트). 이미 앓으면 그대로 (한 번에 하나).</summary>
-        public static bool Start(GameState state, BalanceConfig balance, string id, StateDelta delta, bool severe = false)
+        /// <summary>
+        /// 병을 시작한다 (가벼움, 아침 굴림·디버그·이벤트). 이미 앓으면 그대로 (한 번에 하나).
+        /// 그 병에 처음 걸렸으면 FirstOnsetFlag를 켠다 (그날 밤 장면 — firstScene이 false면 기록만, 장면이 이미 병을 다룰 때).
+        /// </summary>
+        public static bool Start(GameState state, BalanceConfig balance, string id, StateDelta delta, bool severe = false, bool firstScene = true)
         {
             var def = Find(balance, id);
             if (def == null || IsIll(state))
@@ -400,12 +408,32 @@ namespace ApoGirl.Core.Rules
 
             StartOn(Of(state), def, severe);
             state.Records.IllCount++;
-            if (!string.IsNullOrEmpty(balance.IllFlag) && state.Flags.Add(balance.IllFlag))
+            SetFlag(state, balance.IllFlag, delta);
+            if (state.Flags.Add(HadFlag(def.Id)) && firstScene)
             {
-                delta?.FlagsSet.Add(balance.IllFlag);
+                SetFlag(state, def.FirstOnsetFlag, delta);
             }
 
             return true;
+        }
+
+        /// <summary>이 병에 한 번이라도 걸렸다는 깃발 (처음 걸린 날의 장면을 한 번만).</summary>
+        public static string HadFlag(string illnessId) => "ILL_HAD_" + illnessId;
+
+        private static void SetFlag(GameState state, string flag, StateDelta delta)
+        {
+            if (!string.IsNullOrEmpty(flag) && state.Flags.Add(flag))
+            {
+                delta?.FlagsSet.Add(flag);
+            }
+        }
+
+        private static void ClearFlag(GameState state, string flag, StateDelta delta)
+        {
+            if (!string.IsNullOrEmpty(flag) && state.Flags.Remove(flag))
+            {
+                delta?.FlagsCleared.Add(flag);
+            }
         }
 
         /// <summary>병 상태를 처음부터 (주인공·동료 공용).</summary>
@@ -417,16 +445,16 @@ namespace ApoGirl.Core.Rules
             illness.SevereDays = 0;
             illness.DaysIll = 0;
             illness.Pending = "";
+            illness.Remedies?.Clear();
         }
 
         /// <summary>병이 낫는다 (immune이면 그 병의 면역 주를 적는다).</summary>
         public static void Clear(GameState state, BalanceConfig balance, StateDelta delta, bool immune)
         {
+            var def = Current(state, balance);
             ClearOn(state, balance, Of(state), immune);
-            if (!string.IsNullOrEmpty(balance.IllFlag) && state.Flags.Remove(balance.IllFlag))
-            {
-                delta?.FlagsCleared.Add(balance.IllFlag);
-            }
+            ClearFlag(state, balance.IllFlag, delta);
+            ClearFlag(state, def?.FirstOnsetFlag, delta);   // 장면을 보기 전에 나았으면 그 장면은 없다
         }
 
         /// <summary>병 상태를 비운다 (주인공·동료 공용).</summary>
@@ -486,6 +514,176 @@ namespace ApoGirl.Core.Rules
             if (phase == DayPhase.Night)
             {
                 illness.RestedLastNight = action.IsRest;
+            }
+        }
+
+        // ── 민간요법 (P4, 5.3절 — 약 없이 기간만 줄인다, 심함은 고치지 못한다) ──
+
+        public const string RemedySaltWater = "SALT_WATER";
+        public const string RemedyPorridge = "PORRIDGE";
+        public const string RemedyWarm = "WARM";
+
+        /// <summary>
+        /// 앓는 아침 (진행 전): 이불·난로 — 그 주에 아직 안 땠으면 연료를 더 땐다(그 주 심해질 확률 배율),
+        /// 끓인 소금물 — 끓임 정수대가 있으면 이번 병에 한 번 식수를 써서 하루 줄이고 수분을 채운다.
+        /// </summary>
+        private static void ApplyMorningRemedies(GameState state, BalanceConfig balance, IllnessState illness, IllnessDef def, StateDelta delta, IllnessMorning report)
+        {
+            var week = state.Calendar.Week;
+            if (def.WarmWorsenMultiplier < 1f && illness.WarmWeek != week && balance.IllWarmFuel > 0
+                && state.Base.GetResource(ResourceType.Fuel) >= balance.IllWarmFuel)
+            {
+                EffectApplier.ChangeResource(state, ResourceType.Fuel, -balance.IllWarmFuel, delta);
+                illness.WarmWeek = week;
+                report.Remedies.Add(RemedyWarm);
+                delta?.IllnessRemedies.Add(RemedyWarm);
+            }
+
+            illness.Remedies = illness.Remedies ?? new List<string>();
+            if (def.SaltWaterDays > 0 && !illness.Remedies.Contains(RemedySaltWater)
+                && !string.IsNullOrEmpty(balance.IllSaltWaterFlag) && state.Flags.Contains(balance.IllSaltWaterFlag)
+                && state.Base.GetResource(ResourceType.Water) >= balance.IllSaltWaterWater)
+            {
+                EffectApplier.ChangeResource(state, ResourceType.Water, -balance.IllSaltWaterWater, delta);
+                EffectApplier.ChangeVital(state, VitalType.Hydration, balance.IllSaltWaterHydration, balance, delta);
+                illness.Remedies.Add(RemedySaltWater);
+                Shorten(illness, def.SaltWaterDays);
+                report.Remedies.Add(RemedySaltWater);
+                delta?.IllnessRemedies.Add(RemedySaltWater);
+            }
+        }
+
+        /// <summary>앓는 동안의 요리 수업이 죽이 되는가 (요리 숙련 문턱, 그 병에 죽이 듣는다). CookingRules가 묻는다.</summary>
+        public static bool WantsPorridge(GameState state, BalanceConfig balance)
+        {
+            var def = Current(state, balance);
+            return def != null && def.PorridgeDays > 0 && state.Player.ProficiencyLevel(ProficiencyType.Cooking) >= balance.IllPorridgeCookingLevel;
+        }
+
+        /// <summary>죽을 먹었다: 남은 날을 줄인다 (CookingRules가 죽을 쑨 뒤).</summary>
+        public static void AtePorridge(GameState state, BalanceConfig balance, StateDelta delta)
+        {
+            var def = Current(state, balance);
+            if (def == null || def.PorridgeDays <= 0)
+            {
+                return;
+            }
+
+            Shorten(Of(state), def.PorridgeDays);
+            delta?.IllnessRemedies.Add(RemedyPorridge);
+        }
+
+        /// <summary>
+        /// 앓는 날을 줄인다 (주인공·동료 공용): 가벼움은 남은 날을 줄이되 하루는 남겨 다음 아침 진행에서 낫고,
+        /// 심함은 가벼움으로 내려오는 날을 그만큼 당긴다.
+        /// </summary>
+        internal static void Shorten(IllnessState illness, int days)
+        {
+            if (illness == null || string.IsNullOrEmpty(illness.Id) || days <= 0)
+            {
+                return;
+            }
+
+            if (illness.Stage == IllnessStage.Severe)
+            {
+                illness.SevereDays += days;
+            }
+            else
+            {
+                illness.DaysLeft = Math.Max(1, illness.DaysLeft - days);
+            }
+        }
+
+        /// <summary>주 끝 (WeekRunner.FinishWeek): 그 주 소금에 절인 식량 깃발을 지운다.</summary>
+        public static void OnWeekEnd(GameState state, BalanceConfig balance, StateDelta delta)
+        {
+            ClearFlag(state, balance?.IllSaltedFlag, delta);
+        }
+
+        // ── 장면의 병 (P4, 7절 — EVT_A3_FLU) ──
+
+        /// <summary>
+        /// 장면이 병을 확정한다: 주인공은 다른 병을 내려놓고(면역 없이) 이 병에 — 면역도 보지 않는다. 처음 걸린 병이어도 따로 장면은 띄우지 않는다.
+        /// 합류 동료 companions명(앓지 않는 사람, 호감 높은 차례·ID 차례)도 같이 앓는다. 선생님·고양이는 넣지 않는다.
+        /// </summary>
+        public static void StartStory(GameState state, BalanceConfig balance, string id, bool severe, int companions, StateDelta delta)
+        {
+            var def = Find(balance, id);
+            if (def == null || state?.Player == null)
+            {
+                return;
+            }
+
+            if (IsIll(state))
+            {
+                Clear(state, balance, delta, immune: false);
+            }
+
+            Of(state).Pending = "";
+            Start(state, balance, id, delta, severe, firstScene: false);
+            if (companions <= 0)
+            {
+                return;
+            }
+
+            var picks = new List<KeyValuePair<string, int>>();
+            foreach (var person in CompanionIllnessRules.People(state, balance))
+            {
+                if (person == GiveRules.TeacherId || !state.Npcs.TryGetValue(person, out var npc) || CompanionIllnessRules.IsIll(npc))
+                {
+                    continue;
+                }
+
+                picks.Add(new KeyValuePair<string, int>(person, npc.Affinity));
+            }
+
+            picks.Sort((a, b) => a.Value != b.Value ? b.Value.CompareTo(a.Value) : string.CompareOrdinal(a.Key, b.Key));
+            for (var i = 0; i < picks.Count && i < companions; i++)
+            {
+                CompanionIllnessRules.Start(state, balance, picks[i].Key, id, severe);
+            }
+        }
+
+        /// <summary>약을 나눠 먹는다: 주인공부터, 그다음 오래 앓은 동료·선생님부터 약이 닿는 데까지 (부분 치료 없음 — 모자라면 그 사람은 건너뛴다).</summary>
+        public static void TreatAll(GameState state, BalanceConfig balance, StateDelta delta)
+        {
+            if (IsIll(state))
+            {
+                Treat(state, balance, TreatCure, delta);
+            }
+
+            var sick = CompanionIllnessRules.Sick(state, balance);
+            sick.Sort((a, b) =>
+            {
+                var days = CompanionIllnessRules.DaysIll(state, b).CompareTo(CompanionIllnessRules.DaysIll(state, a));
+                return days != 0 ? days : string.CompareOrdinal(a, b);
+            });
+            foreach (var id in sick)
+            {
+                CompanionIllnessRules.Treat(state, balance, id, delta);
+            }
+        }
+
+        /// <summary>앓는 동료를 모두 따로 쉬게 한다 (격리).</summary>
+        public static void IsolateAll(GameState state, BalanceConfig balance)
+        {
+            foreach (var id in CompanionIllnessRules.Sick(state, balance))
+            {
+                CompanionIllnessRules.SetIsolated(state, id, true);
+            }
+        }
+
+        /// <summary>앓는 사람 모두의 날을 줄인다 (간호).</summary>
+        public static void ShortenAll(GameState state, BalanceConfig balance, int days, StateDelta delta)
+        {
+            if (IsIll(state))
+            {
+                Shorten(Of(state), days);
+            }
+
+            foreach (var id in CompanionIllnessRules.Sick(state, balance))
+            {
+                Shorten(CompanionIllnessRules.Of(state, id), days);
             }
         }
 
@@ -684,6 +882,12 @@ namespace ApoGirl.Core.Rules
 
         /// <summary>심함으로 잃은 체력.</summary>
         public int HpLost;
+
+        /// <summary>오늘 걸린 병이 그 주 소금에 절인 식량 탓일 수 있다 (EVT_WX_HEAT_SPOIL '소금에 절인다', P4).</summary>
+        public bool Salted;
+
+        /// <summary>오늘 아침 쓴 민간요법 (WARM·SALT_WATER, P4).</summary>
+        public readonly List<string> Remedies = new List<string>();
 
         public bool IsEmpty => string.IsNullOrEmpty(Omen) && string.IsNullOrEmpty(Avoided) && string.IsNullOrEmpty(Onset)
                                && string.IsNullOrEmpty(Ongoing) && string.IsNullOrEmpty(Recovered);

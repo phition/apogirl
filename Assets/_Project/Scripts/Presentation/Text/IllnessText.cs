@@ -32,6 +32,8 @@ namespace ApoGirl.Presentation.Text
             if (!string.IsNullOrEmpty(morning.Avoided)) lines.Add(Loc.T("illness.avoided." + morning.Avoided));
             if (!string.IsNullOrEmpty(morning.Omen)) lines.Add(Loc.T("illness.omen." + morning.Omen));
             if (!string.IsNullOrEmpty(morning.Onset)) lines.Add(Loc.T("illness.onset." + morning.Onset));
+            if (!string.IsNullOrEmpty(morning.Onset) && morning.Salted) lines.Add(Loc.T("illness.onset_salted"));
+            foreach (var remedy in morning.Remedies) lines.Add(Loc.T("illness.remedy." + remedy));
             if (morning.Worsened && !string.IsNullOrEmpty(morning.Ongoing)) lines.Add(Loc.T("illness.worse." + morning.Ongoing));
             if (morning.Eased && !string.IsNullOrEmpty(morning.Ongoing)) lines.Add(Loc.F("illness.eased", Name(morning.Ongoing)));
             if (!string.IsNullOrEmpty(morning.Recovered)) lines.Add(Loc.T("illness.recovered." + morning.Recovered));
@@ -55,6 +57,12 @@ namespace ApoGirl.Presentation.Text
             else if (delta.IllnessMedicineShort > 0 && IllnessRules.IsIll(state))
             {
                 lines.Add(Loc.F("illness.medicine_short", Name(state.Player.Illness.Id), delta.IllnessMedicineShort));
+            }
+
+            // 죽 (요리 수업, P4): 아침 요법(이불·소금물)은 아침 줄에서 이미 말한다
+            if (delta.IllnessRemedies.Contains(IllnessRules.RemedyPorridge))
+            {
+                lines.Add(Loc.T("illness.remedy." + IllnessRules.RemedyPorridge));
             }
 
             return lines;
