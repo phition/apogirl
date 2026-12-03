@@ -21,7 +21,28 @@
         "WoundCleanThreshold",
         "BiteDirtyBonus",
         "StartingCleanliness",
-        "CleanlinessWeeklyDecay",
+        "CleanlinessWeeklyDecay"
+      ]
+    },
+    {
+      "Title": "질병 (Docs/PROPOSAL_ILLNESS.md, 사용자 결정 2026-12-03: 추천안 I1~I7)",
+      "Fields": [
+        "IllFlag",
+        "TreatIllnessActionId",
+        "IllnessDailyMax",
+        "IllnessHpFloor",
+        "IllStressBonusMild",
+        "IllStressBonusSevere",
+        "IllOverlapStressBonus",
+        "IllSevereRestReliefRatio",
+        "IllSevereNightStress",
+        "IllSevereEaseDays",
+        "IllOmenRestAvoidChance",
+        "IllStrainFatigue",
+        "IllTreatDiscountLevel",
+        "IllRiskCautionWeekly",
+        "IllRiskDangerWeekly",
+        "Illnesses",
         "InitialResources"
       ]
     },
@@ -79,6 +100,11 @@
         "RaidPowerVariance",
         "RaidDefenseWeight",
         "RaidBasePower",
+        "DefensePerPerson",
+        "DefensePowerTeacher",
+        "DefensePowerDohyeon",
+        "DefensePowerSenior",
+        "DefensePerSelfDefenseLevel",
         "RaidRepelStress",
         "RaidRepelDefenseLoss",
         "RaidBreachStress",
@@ -236,6 +262,16 @@
       ]
     },
     {
+      "Title": "출석부의 이름 (기획 PROPOSAL_NARRATIVE_FILL 7절, 2026-12-01)",
+      "Fields": [
+        "RollNameNeedChoice",
+        "RollNameWeekMin",
+        "RollNameLocations",
+        "RollNameFlag",
+        "RollNameHumanity"
+      ]
+    },
+    {
       "Title": "프롤로그의 메아리 (기획 PROPOSAL_PROLOGUE_ECHOES, 2026-11-23)",
       "Fields": [
         "CompanionStressReliefTraitId",
@@ -295,7 +331,16 @@
         "GiveOtherGiftStress",
         "GiftRepeatWeeks",
         "HubCompanionLineAffinity",
-        "HubCompanionLineEvery",
+        "HubCompanionLineEvery"
+      ]
+    },
+    {
+      "Title": "정보 (IntelRules, 사용자 결정 2026-11-29)",
+      "Fields": [
+        "IntelSpendMax",
+        "IntelYieldPerPoint",
+        "IntelBoostResources",
+        "HeadlessIntelChance",
         "HeadlessLikedItemDayChance",
         "HeadlessLikedItemNightChance",
         "HeadlessRooftopChance",
@@ -324,7 +369,12 @@
         "HeadlessCrowbarWearChance",
         "HeadlessFlashlightNightDrain",
         "HeadlessBagBaseCells",
-        "HeadlessBagYieldPerCell"
+        "HeadlessBagYieldPerCell",
+        "HeadlessSkillBase",
+        "HeadlessSkillDownPerPoint",
+        "HeadlessSkillYieldPerPoint",
+        "HeadlessSkillYieldMin",
+        "HeadlessSkillYieldMax"
       ]
     },
     {
@@ -384,7 +434,8 @@
         "PowerUpgradeMinBatteries",
         "PowerUpgradeAmount",
         "PowerMaxCapacity",
-        "Appliances"
+        "Appliances",
+        "BbsAppliance"
       ]
     },
     {
@@ -425,6 +476,45 @@
       "Fields": [
         "DefaultDifficulty",
         "Difficulties"
+      ]
+    },
+    {
+      "Title": "세 막 엔딩 (Docs/PROPOSAL_ENDINGS_EXPANSION 7절)",
+      "Fields": [
+        "EndingReflectionGroups",
+        "EndingRosterMax",
+        "EndingMarginCap",
+        "ExamHighScore",
+        "ExamTopScore"
+      ]
+    },
+    {
+      "Title": "1년의 기록 (엔딩 판정용, 기획서 8.2절)",
+      "Fields": [
+        "RecordHighStress",
+        "HeadlessQuietDayChance",
+        "HeadlessQuietNightChance",
+        "HeadlessQuietPerAgility",
+        "HeadlessQuietMax"
+      ]
+    },
+    {
+      "Title": "세력 거래 (사용자 요청 2026-11-26)",
+      "Fields": [
+        "FactionTradesPerWindow",
+        "FactionTradesPerWindowAllied",
+        "FactionTradeBonusStartStanding",
+        "FactionTradeBonusFullStanding",
+        "FactionTradeBonusMax"
+      ]
+    },
+    {
+      "Title": "탐험마다 다른 적 배치 (SpawnRules)",
+      "Fields": [
+        "SpawnShuffle",
+        "SpawnSafeDistance",
+        "SpawnStairsDistance",
+        "SpawnRoomMoveChance"
       ]
     },
     {
@@ -660,7 +750,8 @@
         "MaxSearchSpeedBonus",
         "SearchTimeMultiplier",
         "StressSearchThreshold",
-        "StressSearchMaxExtra"
+        "StressSearchMaxExtra",
+        "SearchSighChance"
       ]
     },
     {
@@ -709,12 +800,16 @@
         "SearchNoise",
         "DropNoise",
         "ShoveNoise",
+        "CrowbarDoorNoise",
         "OverweightNoiseMultiplier",
         "StirThreshold",
         "StirDecayPerSecond",
         "StirPerNoiseUnit",
         "PresenceStirPerSecond",
         "PresenceRange",
+        "SneakStirRampPerSecond",
+        "SneakStirMaxExtra",
+        "SneakStirResetSeconds",
         "ChainWakeRadius",
         "SearchDuration",
         "LostLingerSeconds",
@@ -727,7 +822,14 @@
         "ShoveRange",
         "ShoveStunSeconds",
         "ShovePush",
-        "ShoveCooldown",
+        "ShoveCooldown"
+      ]
+    },
+    {
+      "Title": "호신술과 공격 속도 (사용자 요청 2026-11-26)",
+      "Fields": [
+        "AttackCooldownPerSelfDefenseLevel",
+        "AttackCooldownMin",
         "HurtReactSeconds",
         "HurtInvulnSeconds",
         "HurtBlinkPerSecond",

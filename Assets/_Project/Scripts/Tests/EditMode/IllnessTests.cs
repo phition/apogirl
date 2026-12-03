@@ -1,10 +1,13 @@
 using System.Linq;
+using ApoGirl.Core.Balance;
 using ApoGirl.Core.Definitions;
 using ApoGirl.Core.Effects;
+using ApoGirl.Core.Events;
 using ApoGirl.Core.Random;
 using ApoGirl.Core.Rules;
 using ApoGirl.Core.Simulation;
 using ApoGirl.Core.State;
+using ApoGirl.Systems.Content;
 using NUnit.Framework;
 
 namespace ApoGirl.Tests.EditMode
@@ -488,6 +491,115 @@ namespace ApoGirl.Tests.EditMode
             runner.FinishWeek();
             Assert.AreEqual(CalendarState.DaysPerWeek, mornings);
             Assert.IsTrue(state.Player.Illness.RestedLastNight, "빈 계획의 밤은 휴식");
+        }
+
+        // ── P2 화면 ──
+
+        [Test]
+        public void Risk_ThreeLevels_FromWeeklyChance()
+        {
+            var balance = new BalanceConfig();
+            var state = Fresh(balance, 20);   // 여름 맑음, 청결 100: 식중독 하루 0.007 → 한 주 약 5%
+            var low = IllnessRules.Risk(state, balance);
+            Assert.AreEqual(IllnessRiskLevel.Low, low.Level);
+            Assert.AreEqual("", low.IllnessId, "괜찮으면 병 이름을 대지 않는다");
+
+            state.Player.Vitals.Cleanliness = 0;   // ×3 → 한 주 약 14%
+            var caution = IllnessRules.Risk(state, balance);
+            Assert.AreEqual(IllnessRiskLevel.Caution, caution.Level);
+            Assert.AreEqual(FoodPoison, caution.IllnessId);
+
+            state.Base.Weather = WeatherType.Heat;   // ×2 더 → 한 주 약 26%
+            Assert.AreEqual(IllnessRiskLevel.Danger, IllnessRules.Risk(state, balance).Level);
+        }
+
+        [Test]
+        public void Risk_ReportsIllnessOrOmen_InsteadOfLevel()
+        {
+            var balance = new BalanceConfig();
+            var state = Fresh(balance, 48);
+            IllnessRules.Start(state, balance, Flu, new StateDelta());
+            var ill = IllnessRules.Risk(state, balance);
+            Assert.IsTrue(ill.Ill);
+            Assert.AreEqual(Flu, ill.IllnessId);
+
+            IllnessRules.Clear(state, balance, new StateDelta(), immune: false);
+            state.Player.Illness.Pending = Ache;
+            var omen = IllnessRules.Risk(state, balance);
+            Assert.IsTrue(omen.Omen);
+            Assert.AreEqual(Ache, omen.IllnessId);
+        }
+
+        [Test]
+        public void Alerts_ShowIllnessStageAndOmen()
+        {
+            var db = TestContent.CreateDatabase();
+            var state = Fresh(db.Balance, 48);
+            CollectionAssert.IsEmpty(BaseForecast.Alerts(state, db, null, null, null).Where(a => a.StartsWith("ill")));
+
+            state.Player.Illness.Pending = Flu;
+            Assert.Contains("ill_omen", BaseForecast.Alerts(state, db, null, null, null));
+
+            IllnessRules.Start(state, db.Balance, Flu, new StateDelta());
+            Assert.Contains("ill_FLU", BaseForecast.Alerts(state, db, null, null, null));
+            state.Player.Illness.Stage = IllnessStage.Severe;
+            Assert.Contains("ill_severe_FLU", BaseForecast.Alerts(state, db, null, null, null));
+        }
+
+        [Test]
+        public void ChoicePreview_ShowsCure_OrKeptWhenMedicineShort()
+        {
+            var balance = new BalanceConfig();
+            var state = Fresh(balance, 48);
+            IllnessRules.Start(state, balance, Flu, new StateDelta());
+            var effect = new GameEffect { TreatIllness = IllnessRules.TreatCure };
+
+            state.Base.SetResource(ResourceType.Medicine, 0);
+            var kept = ChoicePreview.Effect(state, effect, balance).Single(e => e.Kind == PreviewKind.Illness);
+            Assert.IsTrue(kept.Already, "약이 모자라 그대로");
+            Assert.AreEqual(Flu, kept.Key);
+
+            state.Base.SetResource(ResourceType.Medicine, 5);
+            var cured = ChoicePreview.Effect(state, effect, balance).Single(e => e.Kind == PreviewKind.Illness);
+            Assert.IsFalse(cured.Already);
+            Assert.AreEqual(Flu, cured.Key);
+            Assert.AreEqual("", cured.Value, "나음");
+        }
+
+        [Test]
+        public void BalanceOverrides_RoundTripIllnessTable()
+        {
+            var live = new BalanceConfig();
+            var flu = Def(live, Flu);
+            flu.DirtWeight = 1.7f;
+            flu.Seasons[2].Base = 0.02f;
+            var overrides = BalanceOverridesJson.Collect(live);
+            Assert.AreEqual(2, overrides.Illnesses[Flu].Count);
+
+            var fresh = new BalanceConfig();
+            var warnings = BalanceOverridesJson.Apply(fresh, BalanceOverridesJson.Parse(BalanceOverridesJson.Write(overrides)));
+            CollectionAssert.IsEmpty(warnings);
+            Assert.AreEqual(1.7f, Def(fresh, Flu).DirtWeight, 1e-6f);
+            Assert.AreEqual(0.02f, Def(fresh, Flu).Seasons[2].Base, 1e-6f);
+
+            BalanceOverridesJson.ResetEditable(live);
+            Assert.AreEqual(0, BalanceOverridesJson.Collect(live).Count, "되돌리면 덮어쓸 것이 없다");
+            Assert.AreEqual(1, BalanceOverridesJson.Apply(new BalanceConfig(), BalanceOverridesJson.Parse("{ \"Illnesses\": { \"NO_SUCH\": { \"Days\": 1 } } }")).Count);
+        }
+
+        [Test]
+        public void BalanceLab_IllnessCells_EditTheTable()
+        {
+            var db = TestContent.CreateDatabase();
+            var model = BalanceLabModel.For(db);
+            var cell = model.IllnessCell(Ache, "FatigueFrom");
+            Assert.IsNotNull(cell);
+            Assert.IsTrue(cell.TrySet("55", out _));
+            Assert.AreEqual(55, Def(db.Balance, Ache).FatigueFrom);
+            Assert.IsNull(model.IllnessCell(Ache, "Seasons.0.Base"), "몸살에는 철 구간이 없다");
+            Assert.IsNotNull(model.IllnessCell(Flu, "Seasons.2.Base"));
+            model.RevertAll();
+            Assert.AreEqual(60, Def(db.Balance, Ache).FatigueFrom);
         }
     }
 }

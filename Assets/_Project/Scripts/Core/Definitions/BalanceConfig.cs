@@ -142,6 +142,13 @@ namespace ApoGirl.Core.Definitions
         /// <summary>치료 행동 대성공 때 약 1을 덜 쓰는 의학 숙련 (이 이상).</summary>
         public int IllTreatDiscountLevel = 3;
 
+        /// <summary>
+        /// 계획 예보의 병 위험 3단계 (P2, IllnessRules.Risk): 오늘 확률로 한 주를 지냈을 때 한 번이라도 걸릴 확률이
+        /// 이 이상이면 '조심'·'위험'. 확률 숫자는 화면에 쓰지 않는다.
+        /// </summary>
+        public float IllRiskCautionWeekly = 0.08f;
+        public float IllRiskDangerWeekly = 0.25f;
+
         /// <summary>병 표 (초안 값 — 실제 플레이와 밸런스 표로 맞춘 뒤 봇, 결정 I7).</summary>
         public IllnessDef[] Illnesses =
         {

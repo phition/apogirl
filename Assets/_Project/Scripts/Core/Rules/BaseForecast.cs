@@ -302,6 +302,16 @@ namespace ApoGirl.Core.Rules
                 alerts.Add("breached");
             }
 
+            // 병 (Docs/PROPOSAL_ILLNESS.md P2): 앓는 병·심함, 조짐
+            if (IllnessRules.IsIll(state))
+            {
+                alerts.Add((IllnessRules.IsSevere(state) ? "ill_severe_" : "ill_") + state.Player.Illness.Id);
+            }
+            else if (!string.IsNullOrEmpty(state.Player.Illness?.Pending))
+            {
+                alerts.Add("ill_omen");
+            }
+
             if (state.Npcs.Any(n => n.Value.Status == NpcStatus.Joined && n.Value.InjuredWeeks > 0 && !CatRules.IsCat(n.Key)))
             {
                 alerts.Add("injured");

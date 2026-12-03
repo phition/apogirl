@@ -260,6 +260,7 @@ namespace ApoGirl.Presentation.Screens
         private readonly GameSession _session;
         private readonly Dictionary<VitalType, ProgressBar> _bars = new Dictionary<VitalType, ProgressBar>();
         private readonly Label _injury;
+        private readonly Label _illness;
         private readonly Label _symptom;
         private readonly Label _sleep;
 
@@ -280,6 +281,7 @@ namespace ApoGirl.Presentation.Screens
             }
 
             _injury = Flag(panel, "");
+            _illness = Flag(panel, "");
             _symptom = Flag(panel, "");
             _sleep = Flag(panel, "warn");
         }
@@ -309,6 +311,11 @@ namespace ApoGirl.Presentation.Screens
 
             _injury.text = Loc.T("status.injured");
             _injury.EnableInClassList("hidden", !InjuryRules.IsInjured(state, balance));
+            // 병: 앓는 병(심하면 붉게, 가벼우면 주의 색)·조짐
+            var ill = IllnessText.Flag(state, out var severe);
+            _illness.text = ill;
+            _illness.EnableInClassList("hidden", ill.Length == 0);
+            _illness.EnableInClassList("warn", !severe);
             var symptom = InfectionRules.SymptomLevel(state);
             _symptom.text = Loc.T("symptom." + symptom);
             _symptom.EnableInClassList("hidden", symptom == 0);

@@ -17,6 +17,14 @@
       "Facts": [ { "Fact": "WaterShortDay", "Op": "GreaterOrEqual", "Value": 1 } ]
     },
     {
+      "Id": "ADV_ILL_MEDICINE", "Priority": 84, "Target": "board",
+      "Facts": [ { "Fact": "IllMedicineShort", "Op": "GreaterOrEqual", "Value": 1 } ]
+    },
+    {
+      "Id": "ADV_ILL_TREAT", "Priority": 80, "ActionId": "ACT_TREAT_ILLNESS",
+      "Facts": [ { "Fact": "Ill", "Op": "Equal", "Value": 1 }, { "Fact": "IllMedicineShort", "Op": "Equal", "Value": 0 } ]
+    },
+    {
       "Id": "ADV_BARRICADE", "Priority": 78, "ActionId": "ACT_SURV_BARRICADE",
       "Facts": [ { "Fact": "ThreatGap", "Op": "GreaterOrEqual", "Value": 20 }, { "Fact": "RaidLevel", "Op": "GreaterOrEqual", "Value": 2 } ]
     },
@@ -40,6 +48,10 @@
     {
       "Id": "ADV_SPOIL", "Priority": 50,
       "Facts": [ { "Fact": "FoodSpoil", "Op": "GreaterOrEqual", "Value": 1 } ]
+    },
+    {
+      "Id": "ADV_ILL_CLEAN", "Priority": 48, "ActionId": "ACT_SURV_CLEAN",
+      "Facts": [ { "Fact": "IllnessRisk", "Op": "GreaterOrEqual", "Value": 1 }, { "Fact": "IllDirtPercent", "Op": "GreaterOrEqual", "Value": 50 } ]
     },
     {
       "Id": "ADV_IDLE", "Priority": 45, "Target": "roles",

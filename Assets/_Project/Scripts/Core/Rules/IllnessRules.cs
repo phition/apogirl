@@ -139,6 +139,61 @@ namespace ApoGirl.Core.Rules
             return list;
         }
 
+        /// <summary>
+        /// 계획 예보의 병 위험 (P2): 오늘 확률(합 상한 뒤)로 한 주 7일을 지낼 때 한 번이라도 걸릴 확률을 3단계로.
+        /// 앓는 중이거나 조짐이 있으면 단계 대신 그것을 알린다. 읽기만 한다.
+        /// </summary>
+        public static IllnessRisk Risk(GameState state, BalanceConfig balance)
+        {
+            var risk = new IllnessRisk();
+            if (state?.Player == null || balance == null)
+            {
+                return risk;
+            }
+
+            if (IsIll(state))
+            {
+                risk.IllnessId = state.Player.Illness.Id;
+                risk.Ill = true;
+                return risk;
+            }
+
+            if (!string.IsNullOrEmpty(state.Player.Illness?.Pending))
+            {
+                risk.IllnessId = state.Player.Illness.Pending;
+                risk.Omen = true;
+                return risk;
+            }
+
+            var chances = Chances(state, balance);
+            var day = 0f;
+            var top = 0f;
+            foreach (var pair in chances)
+            {
+                day += pair.Value;
+                if (pair.Value > top)
+                {
+                    top = pair.Value;
+                    risk.IllnessId = pair.Key.Id;
+                }
+            }
+
+            risk.Weekly = 1f - (float)Math.Pow(1.0 - Math.Min(1f, day), CalendarState.DaysPerWeek);
+            risk.Level = risk.Weekly >= balance.IllRiskDangerWeekly ? IllnessRiskLevel.Danger
+                : risk.Weekly >= balance.IllRiskCautionWeekly ? IllnessRiskLevel.Caution
+                : IllnessRiskLevel.Low;
+            if (risk.Level == IllnessRiskLevel.Low)
+            {
+                risk.IllnessId = "";
+            }
+
+            return risk;
+        }
+
+        /// <summary>더러움이 이 병 확률에 곱하는 배율 (1 + 청결 무게 × 더러움). 거점 상황판 조언용.</summary>
+        public static float DirtMultiplier(GameState state, BalanceConfig balance, IllnessDef def) =>
+            def == null ? 1f : 1f + def.DirtWeight * InjuryRules.Dirt(state, balance);
+
         public static float SeasonBase(IllnessDef def, int week)
         {
             foreach (var season in def.Seasons ?? Array.Empty<IllnessSeasonDef>())
@@ -523,6 +578,31 @@ namespace ApoGirl.Core.Rules
                 return new SeededRandom(SeededRandom.CreateState(seed));
             }
         }
+    }
+
+    public enum IllnessRiskLevel
+    {
+        Low,
+        Caution,
+        Danger,
+    }
+
+    /// <summary>계획 예보의 병 위험 (IllnessRules.Risk).</summary>
+    public sealed class IllnessRisk
+    {
+        public IllnessRiskLevel Level;
+
+        /// <summary>가장 걸리기 쉬운 병 (Low면 ""), 앓는 중·조짐이면 그 병.</summary>
+        public string IllnessId = "";
+
+        /// <summary>한 주에 한 번이라도 걸릴 확률 (화면에 숫자로 쓰지 않는다).</summary>
+        public float Weekly;
+
+        /// <summary>지금 앓는 중이다.</summary>
+        public bool Ill;
+
+        /// <summary>조짐이 보였다 (다음 아침에 앓는다).</summary>
+        public bool Omen;
     }
 
     /// <summary>한 아침의 병 소식 (결과 한 줄·결산, P2 화면). 비어 있으면 아무 일 없음.</summary>

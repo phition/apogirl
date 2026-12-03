@@ -31,8 +31,11 @@ namespace ApoGirl.Systems.Content
             /// <summary>난이도 ID → (DifficultyDef 필드 → 값).</summary>
             public Dictionary<string, Dictionary<string, JToken>> Difficulties = new Dictionary<string, Dictionary<string, JToken>>();
 
+            /// <summary>병 ID → (IllnessPaths 경로 → 값). 질병 탭 (Docs/PROPOSAL_ILLNESS.md P2).</summary>
+            public Dictionary<string, Dictionary<string, JToken>> Illnesses = new Dictionary<string, Dictionary<string, JToken>>();
+
             [JsonIgnore]
-            public int Count => Fields.Count + Difficulties.Sum(d => d.Value.Count);
+            public int Count => Fields.Count + Difficulties.Sum(d => d.Value.Count) + Illnesses.Sum(d => d.Value.Count);
         }
 
         /// <summary>지금 값에서 코드 기본값과 다른 것만 모은다.</summary>
@@ -71,6 +74,36 @@ namespace ApoGirl.Systems.Content
                     }
 
                     fields[field.Name] = JToken.FromObject(value);
+                }
+            }
+
+            foreach (var illness in live.Illnesses ?? new IllnessDef[0])
+            {
+                var basis = defaults.Illnesses?.FirstOrDefault(d => d != null && d.Id == illness?.Id);
+                if (basis == null)
+                {
+                    continue; // 코드에 없는 병은 덮어쓰기로 만들지 않는다
+                }
+
+                foreach (var path in IllnessPaths.All(illness))
+                {
+                    if (!IllnessPaths.TryResolve(illness, path, out var target, out var field) || !IllnessPaths.TryResolve(basis, path, out var baseTarget, out _))
+                    {
+                        continue;
+                    }
+
+                    var value = field.GetValue(target);
+                    if (Equals(value, field.GetValue(baseTarget)))
+                    {
+                        continue;
+                    }
+
+                    if (!result.Illnesses.TryGetValue(illness.Id, out var fields))
+                    {
+                        result.Illnesses[illness.Id] = fields = new Dictionary<string, JToken>();
+                    }
+
+                    fields[path] = JToken.FromObject(value);
                 }
             }
 
@@ -120,6 +153,24 @@ namespace ApoGirl.Systems.Content
                 }
             }
 
+            foreach (var illness in overrides.Illnesses ?? new Dictionary<string, Dictionary<string, JToken>>())
+            {
+                var def = config.Illnesses?.FirstOrDefault(d => d != null && d.Id == illness.Key);
+                if (def == null)
+                {
+                    warnings.Add("없는 병: " + illness.Key);
+                    continue;
+                }
+
+                foreach (var pair in illness.Value)
+                {
+                    if (!IllnessPaths.TryResolve(def, pair.Key, out var target, out var field) || !TrySet(field, target, pair.Value))
+                    {
+                        warnings.Add("병 값 오류: " + illness.Key + "." + pair.Key);
+                    }
+                }
+            }
+
             return warnings;
         }
 
@@ -143,6 +194,18 @@ namespace ApoGirl.Systems.Content
                 foreach (var field in typeof(DifficultyDef).GetFields().Where(f => BalanceFields.IsEditable(f.FieldType)))
                 {
                     field.SetValue(difficulty, field.GetValue(basis));
+                }
+            }
+
+            foreach (var illness in live.Illnesses ?? new IllnessDef[0])
+            {
+                var basis = defaults.Illnesses?.FirstOrDefault(d => d != null && d.Id == illness?.Id);
+                foreach (var path in basis == null ? new List<string>() : IllnessPaths.All(illness))
+                {
+                    if (IllnessPaths.TryResolve(illness, path, out var target, out var field) && IllnessPaths.TryResolve(basis, path, out var baseTarget, out _))
+                    {
+                        field.SetValue(target, field.GetValue(baseTarget));
+                    }
                 }
             }
         }
@@ -180,6 +243,12 @@ namespace ApoGirl.Systems.Content
                 ["Fields"] = new JObject(overrides.Fields.OrderBy(p => order.TryGetValue(p.Key, out var i) ? i : int.MaxValue).Select(p => new JProperty(p.Key, p.Value))),
                 ["Difficulties"] = new JObject(overrides.Difficulties.OrderBy(p => p.Key).Select(p => new JProperty(p.Key, new JObject(p.Value.Select(f => new JProperty(f.Key, f.Value)))))),
             };
+            if (overrides.Illnesses != null && overrides.Illnesses.Count > 0)
+            {
+                // 병 칸은 있을 때만 적는다 (병 탭을 안 쓴 판의 파일 모양은 그대로)
+                root["Illnesses"] = new JObject(overrides.Illnesses.OrderBy(p => p.Key).Select(p => new JProperty(p.Key, new JObject(p.Value.Select(f => new JProperty(f.Key, f.Value))))));
+            }
+
             return root.ToString(Formatting.Indented).Replace("\r\n", "\n") + "\n";
         }
 

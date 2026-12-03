@@ -676,6 +676,118 @@
       ]
     },
     {
+      "Id": "illness",
+      "Title": "질병",
+      "Kind": "Illness",
+      "Hint": "식중독·독감·몸살. 위는 공통 수치, 아래 표는 병마다 (하루 확률 = 철·피로 기본 × 날씨 × (1 + 청결 무게 × 더러움) × 기타, 상한). 배율 1 = 효과 없음, 문턱 0 = 안 씀.",
+      "Rows": [
+        {
+          "Field": "IllnessDailyMax",
+          "Group": "질병",
+          "Name": "하루 걸릴 확률 합 상한",
+          "Unit": "확률",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1,
+          "Step": 0.01
+        },
+        {
+          "Field": "IllnessHpFloor",
+          "Group": "질병",
+          "Name": "병이 깎지 않는 체력 바닥",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllOmenRestAvoidChance",
+          "Group": "질병",
+          "Name": "조짐 밤에 쉬면 피할 확률",
+          "Unit": "확률",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1
+        },
+        {
+          "Field": "IllStrainFatigue",
+          "Group": "질병",
+          "Name": "무리로 치는 행동 피로",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllStressBonusMild",
+          "Group": "앓는 동안",
+          "Name": "가벼움 스트레스 가속",
+          "Unit": "+비율",
+          "When": "Now"
+        },
+        {
+          "Field": "IllStressBonusSevere",
+          "Group": "앓는 동안",
+          "Name": "심함 스트레스 가속",
+          "Unit": "+비율",
+          "When": "Now"
+        },
+        {
+          "Field": "IllOverlapStressBonus",
+          "Group": "앓는 동안",
+          "Name": "부상과 겹칠 때 더",
+          "Unit": "+비율",
+          "When": "Now"
+        },
+        {
+          "Field": "IllSevereRestReliefRatio",
+          "Group": "앓는 동안",
+          "Name": "심함일 때 휴식 회복 배율",
+          "Unit": "×",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1
+        },
+        {
+          "Field": "IllSevereNightStress",
+          "Group": "앓는 동안",
+          "Name": "심함인 날 밤 스트레스",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "IllSevereEaseDays",
+          "Group": "앓는 동안",
+          "Name": "심함이 가벼움으로 내려오는 날",
+          "Unit": "일",
+          "When": "Now"
+        },
+        {
+          "Field": "IllTreatDiscountLevel",
+          "Group": "고치기",
+          "Name": "치료 대성공 약 1 덜 쓰는 의학 숙련",
+          "Unit": "단계",
+          "When": "Now"
+        },
+        {
+          "Field": "IllRiskCautionWeekly",
+          "Group": "계획 예보",
+          "Name": "예보 '조심' 한 주 확률",
+          "Unit": "확률",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1,
+          "Step": 0.01
+        },
+        {
+          "Field": "IllRiskDangerWeekly",
+          "Group": "계획 예보",
+          "Name": "예보 '위험' 한 주 확률",
+          "Unit": "확률",
+          "When": "Now",
+          "Min": 0,
+          "Max": 1,
+          "Step": 0.01
+        }
+      ]
+    },
+    {
       "Id": "threat",
       "Title": "위협",
       "Kind": "Fields",

@@ -39,6 +39,15 @@ namespace ApoGirl.Core.Rules
                 ? 0
                 : db.Extras.Roles.Where(r => RoleRules.IsAvailable(state, r))
                     .Sum(r => Math.Max(0, balance.RoleCapacity - RoleRules.Holders(state, r.Id).Count));
+
+            // 병 (Docs/PROPOSAL_ILLNESS.md P2)
+            var ill = IllnessRules.IsIll(state);
+            facts[BaseFact.Ill] = ill ? 1 : 0;
+            facts[BaseFact.IllMedicineShort] = ill ? Math.Max(0, IllnessRules.MedicineCost(state, balance) - state.Base.GetResource(ResourceType.Medicine)) : 0;
+            var risk = IllnessRules.Risk(state, balance);
+            facts[BaseFact.IllnessRisk] = risk.Ill || risk.Omen ? 0 : (int)risk.Level;
+            var top = risk.Ill || risk.Omen ? null : IllnessRules.Find(balance, risk.IllnessId);
+            facts[BaseFact.IllDirtPercent] = top == null ? 0 : (int)Math.Round((IllnessRules.DirtMultiplier(state, balance, top) - 1f) * 100f);
             return facts;
         }
 

@@ -205,6 +205,10 @@ namespace ApoGirl.Presentation.Screens
                 case "Difficulty":
                     BuildDifficulty();
                     break;
+                case "Illness":
+                    BuildFields(_tab.Rows);
+                    BuildIllness();
+                    break;
                 case "All":
                     BuildAll();
                     break;
@@ -364,6 +368,77 @@ namespace ApoGirl.Presentation.Screens
 
                 _body.Add(line);
             }
+        }
+
+        // ── Illness: 공통 수치(위) + 병 표 (칸 × 병, Docs/PROPOSAL_ILLNESS.md P2) ──
+
+        private void BuildIllness()
+        {
+            var illnesses = _model.Illnesses.Where(d => d != null).ToList();
+            if (illnesses.Count == 0)
+            {
+                return;
+            }
+
+            var heading = new Label(Loc.T("lab.ill.table"));
+            heading.AddToClassList("lab-group");
+            _body.Add(heading);
+            var head = new VisualElement();
+            head.AddToClassList("lab-row");
+            head.AddToClassList("lab-head");
+            head.Add(Cell(Loc.T("lab.col.name"), "lab-c-region"));
+            foreach (var def in illnesses)
+            {
+                head.Add(Cell(IllnessText.Name(def.Id), "lab-c-num"));
+            }
+
+            _body.Add(head);
+
+            // 경로는 병마다 다르다 (철 구간·재해 수): 처음 나온 차례대로 모은다
+            var paths = new List<string>();
+            foreach (var def in illnesses)
+            {
+                foreach (var path in IllnessPaths.All(def))
+                {
+                    if (!paths.Contains(path)) paths.Add(path);
+                }
+            }
+
+            var query = _search.value?.Trim();
+            foreach (var path in paths)
+            {
+                var name = IllnessRowName(path);
+                if (!string.IsNullOrEmpty(query) && path.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 && !name.Contains(query))
+                {
+                    continue;
+                }
+
+                var line = new VisualElement();
+                line.AddToClassList("lab-row");
+                line.Add(Cell(name, "lab-c-region"));
+                foreach (var def in illnesses)
+                {
+                    var cell = _model.IllnessCell(def.Id, path);
+                    line.Add(cell == null ? Cell("-", "lab-c-num") : Editor(cell, line, "lab-c-num"));
+                }
+
+                _body.Add(line);
+            }
+        }
+
+        /// <summary>병 표 줄 이름: "Seasons.1.Base" → "철 2 하루 기본" (문구 lab.ill.*, 없으면 경로 그대로).</summary>
+        private static string IllnessRowName(string path)
+        {
+            var parts = path.Split('.');
+            if (parts.Length == 3)
+            {
+                var key = "lab.ill." + parts[0] + "." + parts[2];
+                var text = Loc.F(key, int.Parse(parts[1]) + 1);
+                return text == key ? path : text;
+            }
+
+            var plain = Loc.T("lab.ill." + path);
+            return plain == "lab.ill." + path ? path : plain;
         }
 
         // ── All: BalanceConfig 전체, 절 순서 ──

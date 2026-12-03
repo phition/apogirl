@@ -81,5 +81,17 @@ namespace ApoGirl.Core.Definitions
 
         /// <summary>맡길 수 있는 역할의 빈 자리 수.</summary>
         FreeRoleSlots,
+
+        /// <summary>주인공이 병을 앓고 있으면 1 (Docs/PROPOSAL_ILLNESS.md P2).</summary>
+        Ill,
+
+        /// <summary>앓는 병을 고치는 데 모자란 약 (앓지 않거나 넉넉하면 0).</summary>
+        IllMedicineShort,
+
+        /// <summary>계획 예보의 병 위험 단계: 0 괜찮음·1 조심·2 위험 (앓는 중·조짐이면 0).</summary>
+        IllnessRisk,
+
+        /// <summary>가장 걸리기 쉬운 병에 더러움이 얹는 몫 (%): (1 + 청결 무게 × 더러움 − 1) × 100. 위험이 없으면 0.</summary>
+        IllDirtPercent,
     }
 }

@@ -10355,6 +10355,414 @@ MonoBehaviour:
     m_Key: dialogue.appliance_off
     m_Metadata:
       m_Items: []
+  - m_Id: 5242407645102080
+    m_Key: dayreport.sec_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793856
+    m_Key: preview.illness_cured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793857
+    m_Key: preview.illness_stage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793858
+    m_Key: preview.illness_kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793859
+    m_Key: lab.diff.Illness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793860
+    m_Key: lab.ill.table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793861
+    m_Key: lab.ill.Seasons.FromWeek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793862
+    m_Key: lab.ill.Seasons.ToWeek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793863
+    m_Key: lab.ill.Seasons.Base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793864
+    m_Key: lab.ill.Disasters.Multiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793865
+    m_Key: lab.ill.OffSeasonBase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793866
+    m_Key: lab.ill.FatigueFrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793867
+    m_Key: lab.ill.FatigueBase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793868
+    m_Key: lab.ill.FatiguePerPoint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793869
+    m_Key: lab.ill.RainMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793870
+    m_Key: lab.ill.HeatMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793871
+    m_Key: lab.ill.ColdMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793872
+    m_Key: lab.ill.DirtWeight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793873
+    m_Key: lab.ill.MaxChance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793874
+    m_Key: lab.ill.HighFatigueAt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793875
+    m_Key: lab.ill.HighFatigueMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793876
+    m_Key: lab.ill.SleepDebtStage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793877
+    m_Key: lab.ill.SleepDebtMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793878
+    m_Key: lab.ill.RestedMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793879
+    m_Key: lab.ill.ExpeditionMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793880
+    m_Key: lab.ill.SpoiledMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793881
+    m_Key: lab.ill.NoHeatMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793882
+    m_Key: lab.ill.ApplianceMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793883
+    m_Key: lab.ill.ReducePerLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793884
+    m_Key: lab.ill.WellDietMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793885
+    m_Key: lab.ill.Days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793886
+    m_Key: lab.ill.RestExtraDays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793887
+    m_Key: lab.ill.WorsenChance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793888
+    m_Key: lab.ill.StrainedWorsenMultiplier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793889
+    m_Key: lab.ill.SevereExtraDays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793890
+    m_Key: lab.ill.MedicineMild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793891
+    m_Key: lab.ill.MedicineSevere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793892
+    m_Key: lab.ill.ImmuneWeeks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793893
+    m_Key: lab.ill.CheckPenaltyMild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793894
+    m_Key: lab.ill.CheckPenaltySevere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793895
+    m_Key: lab.ill.StaminaPenaltyMild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793896
+    m_Key: lab.ill.StaminaPenaltySevere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793897
+    m_Key: lab.ill.MealFactor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793898
+    m_Key: lab.ill.DailyHydration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793899
+    m_Key: lab.ill.ExtraFatigue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793900
+    m_Key: lab.ill.FatigueRecoveryFactor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793901
+    m_Key: lab.ill.SevereDailyHp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793902
+    m_Key: illness.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793903
+    m_Key: illness.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793904
+    m_Key: illness.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793905
+    m_Key: illness.stage.Mild
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793906
+    m_Key: illness.stage.Severe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793907
+    m_Key: illness.flag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793908
+    m_Key: illness.omen_flag.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793909
+    m_Key: illness.omen_flag.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793910
+    m_Key: illness.omen_flag.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793911
+    m_Key: illness.omen.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793912
+    m_Key: illness.omen.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793913
+    m_Key: illness.omen.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793914
+    m_Key: illness.avoided.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793915
+    m_Key: illness.avoided.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793916
+    m_Key: illness.avoided.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793917
+    m_Key: illness.onset.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793918
+    m_Key: illness.onset.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793919
+    m_Key: illness.onset.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793920
+    m_Key: illness.worse.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793921
+    m_Key: illness.worse.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793922
+    m_Key: illness.worse.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793923
+    m_Key: illness.eased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793924
+    m_Key: illness.recovered.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793925
+    m_Key: illness.recovered.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793926
+    m_Key: illness.recovered.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793927
+    m_Key: illness.treated.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793928
+    m_Key: illness.treated.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793929
+    m_Key: illness.treated.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793930
+    m_Key: illness.eased_medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793931
+    m_Key: illness.medicine_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793932
+    m_Key: illness.risk.low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793933
+    m_Key: illness.risk.caution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793934
+    m_Key: illness.risk.danger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793935
+    m_Key: illness.forecast_plain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793936
+    m_Key: illness.forecast.caution.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793937
+    m_Key: illness.forecast.danger.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793938
+    m_Key: illness.forecast.caution.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793939
+    m_Key: illness.forecast.danger.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793940
+    m_Key: illness.forecast.caution.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793941
+    m_Key: illness.forecast.danger.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793942
+    m_Key: illness.week.FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793943
+    m_Key: illness.week.FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793944
+    m_Key: illness.week.ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793945
+    m_Key: debug.illness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793946
+    m_Key: debug.illness_severe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793947
+    m_Key: advice.ADV_ILL_MEDICINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793948
+    m_Key: advice.ADV_ILL_TREAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793949
+    m_Key: advice.ADV_ILL_CLEAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793950
+    m_Key: base.alert.ill_FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793951
+    m_Key: base.alert.ill_FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793952
+    m_Key: base.alert.ill_ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793953
+    m_Key: base.alert.ill_severe_FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793954
+    m_Key: base.alert.ill_severe_FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793955
+    m_Key: base.alert.ill_severe_ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242407724793956
+    m_Key: base.alert.ill_omen
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

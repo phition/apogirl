@@ -246,7 +246,7 @@ namespace ApoGirl.Core.Balance
 
         public static readonly string[] ModelStats = { "BaseDownChance", "Fatigue", "StressMin", "StressMax", "EncounterChance" };
 
-        public static readonly string[] DifficultyFields = { "Harm", "HumanThreat", "Infection", "Yield", "FoodYield", "WaterYield", "MedicineYield", "EmptyContainerRate", "RestockFraction" };
+        public static readonly string[] DifficultyFields = { "Harm", "HumanThreat", "Infection", "Illness", "Yield", "FoodYield", "WaterYield", "MedicineYield", "EmptyContainerRate", "RestockFraction" };
 
         private static readonly ConditionalWeakTable<IDefinitionDatabase, BalanceLabModel> Models = new ConditionalWeakTable<IDefinitionDatabase, BalanceLabModel>();
 
@@ -483,10 +483,113 @@ namespace ApoGirl.Core.Balance
             });
         }
 
+        public IEnumerable<IllnessDef> Illnesses => _db.Balance.Illnesses ?? new IllnessDef[0];
+
+        /// <summary>병 표의 칸 (질병 탭, Docs/PROPOSAL_ILLNESS.md P2). path는 IllnessPaths 꼴 ("DirtWeight", "Seasons.0.Base").</summary>
+        public BalanceCell IllnessCell(string illnessId, string path)
+        {
+            var key = "Illness/" + illnessId + "/" + path;
+            if (_cells.TryGetValue(key, out var cell))
+            {
+                return cell;
+            }
+
+            IllnessDef Def() => Illnesses.FirstOrDefault(d => d != null && d.Id == illnessId);
+            if (!IllnessPaths.TryResolve(Def(), path, out _, out var field))
+            {
+                return null;
+            }
+
+            object Target() => IllnessPaths.TryResolve(Def(), path, out var target, out _) ? target : null;
+            var chance = field.FieldType == typeof(float) && (path.EndsWith("Base", StringComparison.Ordinal) || path.EndsWith("Chance", StringComparison.Ordinal)
+                                                              || path.EndsWith("PerPoint", StringComparison.Ordinal));
+            return Remember(new BalanceCell(key, field.FieldType, () => field.GetValue(Target()), v => field.SetValue(Target(), v))
+            {
+                Min = 0,
+                Step = field.FieldType == typeof(int) ? 1 : chance ? 0.001 : 0.05,
+                When = BalanceWhen.Now,
+            });
+        }
+
         private BalanceCell Remember(BalanceCell cell)
         {
             _cells[cell.Key] = cell;
             return cell;
+        }
+    }
+}
+
+namespace ApoGirl.Core.Balance
+{
+    /// <summary>
+    /// 병 표(IllnessDef)의 고칠 수 있는 칸 경로: 바로 있는 정수·실수 칸은 이름 그대로, 철 구간은 "Seasons.{n}.{FromWeek|ToWeek|Base}",
+    /// 재해 배율은 "Disasters.{n}.Multiplier". 밸런스 표 질병 탭과 덮어쓰기 파일(BalanceOverridesJson)이 같이 쓴다.
+    /// </summary>
+    public static class IllnessPaths
+    {
+        /// <summary>이 병에 있는 모든 경로 (선언 차례, 철·재해는 있는 만큼).</summary>
+        public static List<string> All(IllnessDef def)
+        {
+            var paths = new List<string>();
+            if (def == null)
+            {
+                return paths;
+            }
+
+            for (var i = 0; i < (def.Seasons?.Length ?? 0); i++)
+            {
+                paths.Add("Seasons." + i + ".FromWeek");
+                paths.Add("Seasons." + i + ".ToWeek");
+                paths.Add("Seasons." + i + ".Base");
+            }
+
+            for (var i = 0; i < (def.Disasters?.Length ?? 0); i++)
+            {
+                paths.Add("Disasters." + i + ".Multiplier");
+            }
+
+            paths.AddRange(typeof(IllnessDef).GetFields().Where(f => BalanceFields.IsEditable(f.FieldType)).Select(f => f.Name));
+            return paths;
+        }
+
+        /// <summary>경로가 가리키는 칸 (target = 그 칸을 가진 객체). 없으면 false.</summary>
+        public static bool TryResolve(IllnessDef def, string path, out object target, out FieldInfo field)
+        {
+            target = null;
+            field = null;
+            if (def == null || string.IsNullOrEmpty(path))
+            {
+                return false;
+            }
+
+            var parts = path.Split('.');
+            if (parts.Length == 1)
+            {
+                field = typeof(IllnessDef).GetField(parts[0]);
+                target = def;
+            }
+            else if (parts.Length == 3 && int.TryParse(parts[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var index) && index >= 0)
+            {
+                if (parts[0] == "Seasons" && def.Seasons != null && index < def.Seasons.Length)
+                {
+                    target = def.Seasons[index];
+                    field = typeof(IllnessSeasonDef).GetField(parts[2]);
+                }
+                else if (parts[0] == "Disasters" && def.Disasters != null && index < def.Disasters.Length)
+                {
+                    target = def.Disasters[index];
+                    field = typeof(IllnessDisasterDef).GetField(parts[2]);
+                }
+            }
+
+            if (target == null || field == null || !BalanceFields.IsEditable(field.FieldType))
+            {
+                target = null;
+                field = null;
+                return false;
+            }
+
+            return true;
         }
     }
 }

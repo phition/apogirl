@@ -1617,7 +1617,15 @@ namespace ApoGirl.Presentation.Screens
                 // 동료 탐험: 미리보기는 지금 상태 기준이라 외출하는 동료가 있으면 실제와 달라질 수 있다
                 _forecast.text += "\n" + Loc.T("plan.outing_note");
             }
-            _forecast.EnableInClassList("danger", end >= 3);
+
+            // 병 위험 (Docs/PROPOSAL_ILLNESS.md P2): 3단계, 선생님을 만났으면 선생님 말로
+            var ill = IllnessText.Forecast(_session.State, _session.Definitions.Balance, _session.HasMetTeacher, out var illDanger);
+            if (ill.Length > 0)
+            {
+                _forecast.text += "\n" + ill;
+            }
+
+            _forecast.EnableInClassList("danger", end >= 3 || illDanger);
             return warned;
         }
     }

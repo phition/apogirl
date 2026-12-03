@@ -285,6 +285,11 @@ namespace ApoGirl.Core.Planning
             /// <summary>메모에 올릴 차례 (작을수록 먼저). 쉬는 칸·고정 칸·탐험 뒤 휴식·제작 중은 메모에 올리지 않는다.</summary>
             private static int NoteRank(string key)
             {
+                if (key == "advice.ADV_ILL_CLEAN")
+                {
+                    return 9;   // 병 예방 청소는 권할 뿐: 사람 일(함께한 시간)보다 뒤 (Docs/PROPOSAL_ILLNESS.md P2)
+                }
+
                 if (key.StartsWith("advice.", StringComparison.Ordinal))
                 {
                     return 4;

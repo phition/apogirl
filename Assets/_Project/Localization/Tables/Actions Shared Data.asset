@@ -927,6 +927,18 @@ MonoBehaviour:
     m_Key: ACT_EXP_NIGHT_WATERWORKS.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 5242405996740608
+    m_Key: ACT_TREAT_ILLNESS.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242406059655168
+    m_Key: ACT_TREAT_ILLNESS.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5242406059655169
+    m_Key: ACT_TREAT_ILLNESS.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

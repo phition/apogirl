@@ -47,6 +47,9 @@ namespace ApoGirl.Core.Events
 
         /// <summary>낮 침입 대응 (Value = 대응 방식). 결과는 난수라 미리 보기에 넣지 않는다.</summary>
         Intrusion,
+
+        /// <summary>주인공의 병 (Key = 병 ID, Value = 바뀐 뒤 단계 "Mild"·"Severe", 나으면 "").</summary>
+        Illness,
     }
 
     /// <summary>미리 보기 한 줄: 무엇이(Kind·Key) 얼마나(Amount) 바뀌는가.</summary>
@@ -299,6 +302,22 @@ namespace ApoGirl.Core.Events
                 entries.Add(new PreviewEntry { Kind = PreviewKind.PowerRestored });
             }
 
+            // 병 (Docs/PROPOSAL_ILLNESS.md): 걸림·나음·단계 (GameEffect.TreatIllness 등)
+            if (after.IllnessId != before.IllnessId || after.IllnessStage != before.IllnessStage)
+            {
+                entries.Add(new PreviewEntry
+                {
+                    Kind = PreviewKind.Illness,
+                    Key = after.IllnessId.Length > 0 ? after.IllnessId : before.IllnessId,
+                    Value = after.IllnessId.Length > 0 ? after.IllnessStage : "",
+                });
+            }
+            else if (!string.IsNullOrEmpty(effect.TreatIllness) && before.IllnessId.Length > 0)
+            {
+                // 약이 모자라 그대로 (IllnessRules.Treat): 고치려 했지만 못 고친다
+                entries.Add(new PreviewEntry { Kind = PreviewKind.Illness, Key = before.IllnessId, Value = before.IllnessStage, Already = true });
+            }
+
             foreach (var dish in delta.DishesCooked)
             {
                 entries.Add(new PreviewEntry { Kind = PreviewKind.Dish, Key = dish });
@@ -410,14 +429,19 @@ namespace ApoGirl.Core.Events
             public int Traps;
             public int TeacherMobility;
             public int TeacherInfection;
+            public string IllnessId = "";
+            public string IllnessStage = "";
 
             public static Probe Of(GameState state)
             {
+                var ill = IllnessRules.IsIll(state);
                 var probe = new Probe
                 {
                     Traps = state.Base.Traps,
                     TeacherMobility = state.Teacher.MobilityStage,
                     TeacherInfection = state.Teacher.InfectionProgress,
+                    IllnessId = ill ? state.Player.Illness.Id : "",
+                    IllnessStage = ill ? state.Player.Illness.Stage.ToString() : "",
                 };
                 foreach (var pair in state.Npcs)
                 {

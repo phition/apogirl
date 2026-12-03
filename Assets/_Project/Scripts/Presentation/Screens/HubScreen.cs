@@ -1167,6 +1167,9 @@ namespace ApoGirl.Presentation.Screens
                 lines.Add(Loc.T(_session.State.Player.Vitals.Cleanliness < _session.Definitions.Balance.WoundCleanThreshold ? "result.injured_dirty" : "result.injured"));
             }
 
+            // 병 (Docs/PROPOSAL_ILLNESS.md P2): 아침의 조짐·발병·심해짐·나음, 약
+            lines.AddRange(IllnessText.SlotLines(outcome, _session.State));
+
             if (outcome.Expedition != null && outcome.ExpeditionRequest != null && outcome.ExpeditionRequest.Restocked)
             {
                 lines.Add(Loc.T("result.restocked"));
@@ -1486,6 +1489,7 @@ namespace ApoGirl.Presentation.Screens
             var total = new Core.Effects.StateDelta();
             var people = new List<string>();
             var home = new List<string>();
+            var body = new List<string>();
 
             // ── 한 일 ──
             DayReportHead(box, "dayreport.sec_done").AddToClassList("first");
@@ -1529,6 +1533,9 @@ namespace ApoGirl.Presentation.Screens
 
                 row.Add(mark);
                 box.Add(row);
+
+                // 몸: 병 (아침 소식·약)
+                body.AddRange(IllnessText.SlotLines(outcome, _session.State));
 
                 // 사람들
                 var together = PeopleUi.TogetherLine(outcome.Together);
@@ -1585,6 +1592,7 @@ namespace ApoGirl.Presentation.Screens
 
             // ── 달라진 것 (하루 합계) ──
             var changes = UiText.DeltaLines(total);
+            DayReportSection(box, "dayreport.sec_body", body);
             DayReportSection(box, "dayreport.sec_changes", changes);
             DayReportSection(box, "dayreport.sec_people", people);
             DayReportSection(box, "dayreport.sec_base", home);
@@ -1624,7 +1632,7 @@ namespace ApoGirl.Presentation.Screens
         }
 
         /// <summary>결과 한 줄(티커)에 쓰는 칸 내용: 판정(제작이면 제작 단계)·변화 몇 개·함께한 사람·정수기·동아리·방송·동료 외출.</summary>
-        private static string SlotDetail(SlotOutcome outcome, int maxDeltas)
+        private string SlotDetail(SlotOutcome outcome, int maxDeltas)
         {
             var deltas = UiText.DeltaLines(outcome.Delta);
             // 제작 칸은 판정 결과 대신 제작 단계(착수·제작 중·완성…)를 보인다
@@ -1665,6 +1673,12 @@ namespace ApoGirl.Presentation.Screens
             foreach (var club in PeopleUi.ClubLines(outcome.Club))
             {
                 detail += "  · " + club;
+            }
+
+            // 병 (조짐·발병·나음·약)
+            foreach (var ill in IllnessText.SlotLines(outcome, _session.State))
+            {
+                detail += "  · " + ill;
             }
 
             var outings = PeopleUi.OutingLines(outcome.OutingDepartures, outcome.OutingReturns);

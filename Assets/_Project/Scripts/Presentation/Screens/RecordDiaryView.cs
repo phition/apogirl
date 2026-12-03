@@ -360,6 +360,12 @@ namespace ApoGirl.Presentation.Screens
                 Add(note, Loc.T("status.injured"), "diary-alert");
             }
 
+            var ill = IllnessText.Flag(state, out _);
+            if (ill.Length > 0)
+            {
+                Add(note, ill, "diary-alert");   // 병 (Docs/PROPOSAL_ILLNESS.md P2)
+            }
+
             var symptom = InfectionRules.SymptomLevel(state);
             if (symptom > 0)
             {

@@ -265,7 +265,8 @@ namespace ApoGirl.Presentation.Screens
             var stress = player.Vitals.GetVital(VitalType.Stress);
             var threshold = DerivedStats.StressThreshold(state, balance);
             if (threshold > 0 && stress >= threshold * face.BlankStressRatio) look.Face = "blank";
-            else if (player.SleepDebt >= face.TiredSleepDebt || player.Vitals.GetVital(VitalType.Fatigue) >= face.TiredFatigue) look.Face = "tired";
+            else if (player.SleepDebt >= face.TiredSleepDebt || player.Vitals.GetVital(VitalType.Fatigue) >= face.TiredFatigue
+                     || IllnessRules.IsIll(state)) look.Face = "tired";   // 앓는 동안: 아픈 얼굴 그림이 올 때까지 지친 얼굴을 빌린다
             else if (stress >= face.SadStress) look.Face = "sad";
             else if (hasWarnings) look.Face = "worried";
             else if (stress < face.SmileStressBelow) look.Face = "smile";
