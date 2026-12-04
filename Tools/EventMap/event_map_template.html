@@ -8,20 +8,20 @@
 :root {
   --bg: #f6f4ef; --panel: #ffffff; --ink: #24221e; --dim: #6f6a61; --line: #ddd7cc; --grid: #ebe6dc; --lane-a: #fbfaf6; --lane-b: #f3f0e8;
   --accent: #9c6b2f; --sel: #c0392b;
-  --e-flag: #5b7fa6; --e-block: #c0392b; --e-then: #d4832c; --e-npc: #3f8f5a; --e-clue: #8a5bb0; --e-scene: #2f9a8f; --e-act: #8c8577;
-  --n-event: #ffffff; --n-random: #f4f1ea; --n-enc: #e8f4ec; --n-act: #eef0f3; --n-end: #f1eaf7;
+  --e-flag: #5b7fa6; --e-block: #c0392b; --e-then: #d4832c; --e-npc: #3f8f5a; --e-clue: #8a5bb0; --e-scene: #2f9a8f; --e-act: #8c8577; --e-rule: #b5527a;
+  --n-event: #ffffff; --n-random: #f4f1ea; --n-enc: #e8f4ec; --n-act: #eef0f3; --n-end: #f1eaf7; --n-rule: #fbecf2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #17181b; --panel: #1f2125; --ink: #ece8df; --dim: #9b968c; --line: #34373d; --grid: #26292e; --lane-a: #1b1d21; --lane-b: #202227;
     --accent: #d9a35c; --sel: #ff6b5a;
-    --n-event: #2a2d33; --n-random: #24262b; --n-enc: #1f3328; --n-act: #2a2e35; --n-end: #2e2638;
+    --n-event: #2a2d33; --n-random: #24262b; --n-enc: #1f3328; --n-act: #2a2e35; --n-end: #2e2638; --n-rule: #3a2530;
   }
 }
 :root[data-theme="dark"] {
   --bg: #17181b; --panel: #1f2125; --ink: #ece8df; --dim: #9b968c; --line: #34373d; --grid: #26292e; --lane-a: #1b1d21; --lane-b: #202227;
   --accent: #d9a35c; --sel: #ff6b5a;
-  --n-event: #2a2d33; --n-random: #24262b; --n-enc: #1f3328; --n-act: #2a2e35; --n-end: #2e2638;
+  --n-event: #2a2d33; --n-random: #24262b; --n-enc: #1f3328; --n-act: #2a2e35; --n-end: #2e2638; --n-rule: #3a2530;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
@@ -48,6 +48,7 @@ button:hover, .chip:hover { border-color: var(--accent); }
 #side li { margin: 2px 0; }
 .choice { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin: 6px 0; }
 .choice b { color: var(--accent); }
+.choice .fx { color: var(--dim); font-size: 12px; }
 .flag { display: inline-block; font-family: Consolas, monospace; font-size: 11px; padding: 0 5px; margin: 1px 2px; border-radius: 4px; background: var(--grid); }
 .link { color: var(--e-flag); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
 .quote { border-left: 3px solid var(--line); padding-left: 8px; color: var(--dim); margin: 4px 0; }
@@ -73,7 +74,8 @@ button:hover, .chip:hover { border-color: var(--accent); }
   <div id="main">
     <div id="stage"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
     <aside id="side"><p class="muted">노드를 누르면 조건·선택지·대사와 앞뒤로 이어진 이벤트가 여기에 나옵니다.<br>휠: 확대/축소 · 끌기: 이동 · 빈 곳 클릭: 선택 해제</p>
-      <p class="legend">노드: 흰색 = 이야기 이벤트, 연한 회색 = 무작위·날씨, 초록 점선 = 탐험 조우, 회색 = 행동, 보라 = 엔딩.<br>
+      <p class="legend">노드: 흰색 = 이야기 이벤트, 연한 회색 = 무작위·날씨·병, 초록 점선 = 탐험 조우, 회색 = 행동·탐험·수색, 분홍 = 코드 규칙(이름을 붙여 켜는 깃발), 보라 = 엔딩(막별 줄).<br>
+      개인 장면·동아리 장면·위기 이탈은 그 사람의 줄에 있습니다.<br>
       가로 위치 = 처음 뜰 수 있는 주(조건의 최소 주와, 필요한 플래그를 처음 켤 수 있는 주 중 늦은 쪽).</p></aside>
   </div>
 </div>
@@ -85,9 +87,9 @@ const DATA = /*__DATA__*/null;
   const EDGE = {
     flag: { name: '플래그', color: 'var(--e-flag)' }, block: { name: '막음', color: 'var(--e-block)' }, then: { name: '연쇄', color: 'var(--e-then)' },
     npc: { name: '동료', color: 'var(--e-npc)' }, clue: { name: '단서', color: 'var(--e-clue)' }, scene: { name: '그 자리 컷', color: 'var(--e-scene)' },
-    act: { name: '행동', color: 'var(--e-act)' },
+    act: { name: '행동', color: 'var(--e-act)' }, rule: { name: '코드 규칙', color: 'var(--e-rule)' },
   };
-  const edgeOn = { flag: true, block: false, then: true, npc: true, clue: true, scene: true, act: true };
+  const edgeOn = { flag: true, block: false, then: true, npc: true, clue: true, scene: true, act: true, rule: true };
   const laneOn = {}; DATA.lanes.forEach(l => laneOn[l.key] = true);
   const byId = {}; DATA.nodes.forEach(n => byId[n.id] = n);
   const out = {}, inc = {};
@@ -96,10 +98,11 @@ const DATA = /*__DATA__*/null;
   const svg = document.getElementById('svg');
   const el = (tag, attrs, parent) => { const x = document.createElementNS(svgNS, tag); for (const k in attrs) x.setAttribute(k, attrs[k]); if (parent) parent.appendChild(x); return x; };
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const short = id => id.replace(/^EVT_/, '').replace(/^ENDING_/, '엔딩 ').replace(/^ENC_/, '조우 ').replace(/^ACT_/, '행동 ').replace(/^SEARCH_SEARCHED_/, '수색 ');
+  const short = id => id.replace(/^EVT_/, '').replace(/^ENDING_/, '엔딩 ').replace(/^ENC_/, '조우 ').replace(/^ACT_/, '행동 ').replace(/^SEARCH_SEARCHED_/, '수색 ').replace(/^EXPLORE_/, '탐험 ').replace(/^PICK_/, '줍기 ');
+  const title = n => n.kind === 'ending' ? (n.meta['제목'] || short(n.id)) : n.kind === 'rule' ? '규칙 · ' + n.meta['이름'] : short(n.id);
 
   document.getElementById('stats').textContent =
-    `이벤트 ${DATA.stats.events} · 조우 ${DATA.stats.encounters} · 행동 ${DATA.stats.actions} · 엔딩 ${DATA.stats.endings} · 연결 ${DATA.stats.edges}`;
+    `이벤트 ${DATA.stats.events} · 조우 ${DATA.stats.encounters} · 행동 ${DATA.stats.actions} · 코드 규칙 ${DATA.stats.rules} · 엔딩 ${DATA.stats.endings} · 연결 ${DATA.stats.edges}`;
 
   // ── 배치: 줄마다 같은 주에 겹치는 노드는 아래 칸으로 ──
   let laneY = {}, totalH = 0;
@@ -152,11 +155,11 @@ const DATA = /*__DATA__*/null;
     DATA.nodes.forEach(n => {
       if (!laneOn[n.lane]) return;
       const g = el('g', { transform: `translate(${n.px},${n.py})`, style: 'cursor:pointer' }, gNodes);
-      const fill = n.kind === 'encounter' ? 'var(--n-enc)' : (n.kind === 'action' || n.kind === 'search') ? 'var(--n-act)' : n.kind === 'ending' ? 'var(--n-end)'
+      const fill = n.kind === 'rule' ? 'var(--n-rule)' : n.kind === 'encounter' ? 'var(--n-enc)' : (n.kind === 'action' || n.kind === 'search') ? 'var(--n-act)' : n.kind === 'ending' ? 'var(--n-end)'
         : (n.meta['종류'] === 'Random' || n.lane === 'RND') ? 'var(--n-random)' : 'var(--n-event)';
       const r = el('rect', { width: NW, height: NH, rx: 6, fill, stroke: n.kind === 'encounter' ? 'var(--e-npc)' : 'var(--line)', 'stroke-width': 1.2,
         'stroke-dasharray': n.kind === 'encounter' ? '4 2' : '' }, g);
-      const label = n.kind === 'ending' ? (n.meta['제목'] || short(n.id)) : short(n.id);
+      const label = title(n);
       const t = el('text', { x: 7, y: 19, 'font-size': 11, fill: 'var(--ink)' }, g);
       t.textContent = label.length > 19 ? label.slice(0, 18) + '…' : label;
       g._n = n; g._r = r; nodeEls[n.id] = g;
@@ -237,7 +240,7 @@ const DATA = /*__DATA__*/null;
 
   // ── 옆 패널 ──
   const side = document.getElementById('side');
-  const linkTo = id => byId[id] ? `<span class="link" data-go="${esc(id)}">${esc(byId[id].kind === 'ending' ? (byId[id].meta['제목'] || id) : short(id))}</span>` : `<span class="flag">${esc(id)}</span>`;
+  const linkTo = id => byId[id] ? `<span class="link" data-go="${esc(id)}">${esc(title(byId[id]))}</span>` : `<span class="flag">${esc(id)}</span>`;
   const flags = list => (list || []).map(f => `<span class="flag">${esc(f)}</span>`).join(' ');
   function group(list, key) {
     const m = {}; list.forEach(e => { const k = `${EDGE[e.kind].name} · ${e.label}`; (m[k] = m[k] || []).push(e[key]); }); return m;
@@ -247,19 +250,24 @@ const DATA = /*__DATA__*/null;
     if (!id) { side.innerHTML = '<p class="muted">노드를 누르면 자세한 내용이 나옵니다.</p>'; return; }
     const n = byId[id];
     const lane = DATA.lanes.find(l => l.key === n.lane);
-    let h = `<h2>${esc(n.kind === 'ending' ? (n.meta['제목'] + ' · ' + n.id) : n.id)}</h2>`;
-    h += `<div><span class="badge">${esc(lane ? lane.name : n.lane)}</span><span class="badge">${{ event: '이벤트', encounter: '탐험 조우', action: '행동', ending: '엔딩', search: '방 수색' }[n.kind]}</span>`
-      + `<span class="badge">${n.x}주부터${n.weekMax ? ' · ' + n.weekMax + '주까지' : ''}</span></div>`;
+    let h = `<h2>${esc(n.kind === 'ending' ? (n.meta['제목'] + ' · ' + n.id) : n.kind === 'rule' ? n.meta['이름'] + ' · ' + n.id : n.id)}</h2>`;
+    h += `<div><span class="badge">${esc(lane ? lane.name : n.lane)}</span><span class="badge">${{ event: '이벤트', encounter: '탐험 조우', action: '행동', ending: '엔딩', search: '탐험·수색', rule: '코드 규칙' }[n.kind]}</span>`
+      + (n.kind === 'ending' ? `<span class="badge">${esc(n.meta['막'])}</span>` : n.kind === 'rule' ? '' : `<span class="badge">${n.x}주부터${n.weekMax ? ' · ' + n.weekMax + '주까지' : ''}</span>`)
+      + (n.meta['종류'] ? `<span class="badge">${esc(n.meta['종류'])}</span>` : '') + `</div>`;
     if (n.lines && n.lines.length) h += `<h3>대사 첫머리</h3>` + n.lines.slice(0, 5).map(l => `<div class="quote">${esc(l)}</div>`).join('');
     if (n.cond && n.cond.length) h += `<h3>조건</h3><ul>${n.cond.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+    if (n.prefixes && n.prefixes.length) h += `<h3>이름을 붙여 켜는 깃발</h3>${flags(n.prefixes.map(p => p + '…'))}`;
     if (n.onShow && n.onShow.length) h += `<h3>시작할 때</h3>${flags(n.onShow)}`;
     if (n.choices && n.choices.length) {
       h += `<h3>선택지</h3>` + n.choices.map(c => `<div class="choice"><b>${esc(c.id)}</b> ${esc(c.text)}`
         + (c.cond && c.cond.length ? `<div class="muted">조건: ${esc(c.cond.join(' / '))}</div>` : '')
         + (c.flags && c.flags.length ? `<div>켬: ${flags(c.flags)}</div>` : '')
         + (c.npc && c.npc.length ? `<div>동료: ${flags(c.npc)}</div>` : '')
+        + (c.fx && c.fx.length ? `<div class="fx">효과: ${esc(c.fx.join(' · '))}</div>` : '')
+        + (c.fail && c.fail.length ? `<div class="fx">실패하면: ${esc(c.fail.join(' · '))}</div>` : '')
         + (c.next ? `<div>이어서: ${linkTo(c.next)}</div>` : '') + `</div>`).join('');
     }
+    if (n.variants && n.variants.length) h += `<h3>변형</h3>` + n.variants.map(v => `<div class="choice"><b>${esc(v.id)}</b><div class="muted">${esc(v.cond.join(' / '))}</div></div>`).join('');
     const ins = group(inc[id] || [], 'from'), outs = group(out[id] || [], 'to');
     if (Object.keys(ins).length) h += `<h3>이것을 여는 것 (앞)</h3>` + Object.entries(ins).map(([k, v]) => `<div><span class="muted">${esc(k)}</span><br>${v.map(linkTo).join(', ')}</div>`).join('');
     if (Object.keys(outs).length) h += `<h3>이것이 여는 것 (뒤)</h3>` + Object.entries(outs).map(([k, v]) => `<div><span class="muted">${esc(k)}</span><br>${v.map(linkTo).join(', ')}</div>`).join('');
@@ -272,7 +280,7 @@ const DATA = /*__DATA__*/null;
   // ── 툴팁 ──
   const tipEl = document.getElementById('tip');
   function tip(ev, n) {
-    tipEl.innerHTML = `<b>${esc(n.kind === 'ending' ? n.meta['제목'] : n.id)}</b><br>${esc((n.lines && n.lines[0]) || '')}`;
+    tipEl.innerHTML = `<b>${esc(n.kind === 'ending' || n.kind === 'rule' ? title(n) : n.id)}</b><br>${esc((n.lines && n.lines[0]) || '')}`;
     tipEl.style.display = 'block';
     tipEl.style.left = Math.min(ev.clientX + 14, window.innerWidth - 380) + 'px';
     tipEl.style.top = (ev.clientY + 14) + 'px';
@@ -335,7 +343,7 @@ const DATA = /*__DATA__*/null;
     const s = q.value.trim().toLowerCase();
     hits = !s ? [] : DATA.nodes.filter(n => n.id.toLowerCase().includes(s) || (n.lines || []).some(l => l.toLowerCase().includes(s))
       || [...n.produces, ...n.requires, ...n.any, ...n.none].some(f => f.toLowerCase().includes(s))
-      || (n.choices || []).some(c => (c.text || '').toLowerCase().includes(s)) || String(n.meta['제목'] || '').toLowerCase().includes(s)).map(n => n.id);
+      || (n.choices || []).some(c => (c.text || '').toLowerCase().includes(s)) || String(n.meta['제목'] || n.meta['이름'] || '').toLowerCase().includes(s)).map(n => n.id);
     hitIdx = -1; restyle(new Set(hits));
   });
   q.addEventListener('keydown', ev => { if (ev.key === 'Enter' && hits.length) { hitIdx = (hitIdx + 1) % hits.length; select(hits[hitIdx], true); restyle(new Set(hits)); } });
@@ -350,6 +358,10 @@ const DATA = /*__DATA__*/null;
       ${c.orphans.map(o => `<div>${linkTo(o.id)} ← ${flags(o.flags)}</div>`).join('') || '<p class="muted">없음</p>'}
       <h3>켜지만 아무도 안 쓰는 플래그 (${c.unused.length})</h3><p class="muted">조건에 쓰이지 않는 플래그 (대사 안의 if·엔딩 점수 등 데이터 밖에서 쓰일 수 있음).</p>
       <div>${flags(c.unused) || '<span class="muted">없음</span>'}</div>
+      <h3>후일담·코멘트 줄에서만 쓰는 플래그 (${c.linesOnly.length})</h3><p class="muted">이벤트 조건에는 안 쓰이고 엔딩 꼬리·후일담·선생님 코멘트 같은 줄(Lines)의 조건에서 쓰인다.</p>
+      ${c.linesOnly.map(x => `<div>${flags([x.flag])} <span class="muted">${esc(x.where.join(', '))}</span></div>`).join('')}
+      <h3>코드 규칙이 이름을 붙여 켜는 플래그 (${c.ruleFlags.length})</h3><p class="muted">데이터에는 출처가 없고 코드 규칙이 동료·물건 이름을 붙여 켠다 (분홍 노드).</p>
+      <div>${flags(c.ruleFlags)}</div>
       <h3>대사 갈래에서만 쓰는 플래그 (${c.dialogueOnly.length})</h3><p class="muted">이벤트 조건에는 안 쓰이고 Yarn 대사의 flag("…") 갈래에서 쓰인다.</p>
       <div>${flags(c.dialogueOnly)}</div>
       <h3>코드가 켜는 것으로 보이는 플래그 (${c.codeFlags.length})</h3><p class="muted">데이터에는 출처가 없고 C# 문자열로만 나오는 플래그.</p>
