@@ -371,7 +371,10 @@ tags: crisis
 title: EVT_RND_QUIET_MORNING
 tags: random
 ---
-<<if week() <= 13>>
+<<if flag("TEACHER_APART")>>
+    드물게 조용한 아침이었다. 방송실 문 앞 복도에 앉아 창밖을 보았다.
+    문 너머에서 선생님도 깨어 있었다. 한동안 둘 다 말이 없었다. 좋은 쪽의 침묵이었다.
+<<elseif week() <= 13>>
     <<if seen("EVT_RND_QUIET_MORNING") % 2 == 1>>
         드물게 조용한 아침이었다. 창밖에서 참새가 울었다.
         선생님이 남은 커피 믹스 하나를 반으로 나눠 탔다. 미지근했지만 달았다.
@@ -412,7 +415,10 @@ tags: random
 title: EVT_RND_TEACHER_PAIN
 tags: random
 ---
-<<if seen("EVT_RND_TEACHER_PAIN") % 3 == 1>>
+<<if flag("TEACHER_APART")>>
+    한밤중, 방송실 문 너머에서 끙끙 앓는 소리가 났다. 없는 곳이 아프다고 했다.
+    윤 선생님: 괜찮아… 가끔 이래. 금방 지나가.
+<<elseif seen("EVT_RND_TEACHER_PAIN") % 3 == 1>>
     한밤중, 선생님이 이를 악물고 무릎 아래를 움켜쥐고 있었다. 없는 곳이 아프다고 했다.
     윤 선생님: 괜찮아… 가끔 이래. 금방 지나가.
 <<elseif seen("EVT_RND_TEACHER_PAIN") % 3 == 2>>
@@ -423,9 +429,17 @@ tags: random
     윤 선생님: 미안, 깨웠지. …조금만 있으면 괜찮아.
 <<endif>>
 -> 진통제를 드린다 #choice:MEDICINE
-    약을 삼키고 한참 뒤, 선생님의 숨소리가 고르게 바뀌었다.
+    <<if flag("TEACHER_APART")>>
+        약을 문 아래로 밀어 넣었다. 한참 뒤, 문 너머의 숨소리가 고르게 바뀌었다.
+    <<else>>
+        약을 삼키고 한참 뒤, 선생님의 숨소리가 고르게 바뀌었다.
+    <<endif>>
 -> 곁에서 밤을 같이 샌다 #choice:STAY_UP
-    해가 뜰 때까지 손을 잡고 있었다. 선생님은 몇 번이나 고맙다고 했다.
+    <<if flag("TEACHER_APART")>>
+        해가 뜰 때까지 문에 등을 대고 앉아 있었다. 선생님은 몇 번이나 고맙다고 했다.
+    <<else>>
+        해가 뜰 때까지 손을 잡고 있었다. 선생님은 몇 번이나 고맙다고 했다.
+    <<endif>>
 ===
 
 title: EVT_RND_LETTER

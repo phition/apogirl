@@ -849,11 +849,6 @@
     },
     {
       "Event": "EVT_CLUB_BOARDGAME",
-      "Image": "Events/evt_club_boardgame_wanderer",
-      "Flag": "CLUB_WITH_NPC_WANDERER"
-    },
-    {
-      "Event": "EVT_CLUB_BOARDGAME",
       "Image": "Events/evt_club_boardgame_solo"
     },
     {
@@ -880,11 +875,6 @@
       "Event": "EVT_CLUB_SINGING",
       "Image": "Events/evt_club_sing_senior",
       "Flag": "CLUB_WITH_NPC_SURVIVOR_A"
-    },
-    {
-      "Event": "EVT_CLUB_SINGING",
-      "Image": "Events/evt_club_sing_wanderer",
-      "Flag": "CLUB_WITH_NPC_WANDERER"
     },
     {
       "Event": "EVT_CLUB_SINGING",
@@ -917,11 +907,6 @@
     },
     {
       "Event": "EVT_CLUB_SPORTS",
-      "Image": "Events/evt_club_sports_wanderer",
-      "Flag": "CLUB_WITH_NPC_WANDERER"
-    },
-    {
-      "Event": "EVT_CLUB_SPORTS",
       "Image": "Events/evt_club_sports_solo"
     },
     {
@@ -948,11 +933,6 @@
       "Event": "EVT_CLUB_STUDY",
       "Image": "Events/evt_club_study_senior",
       "Flag": "CLUB_WITH_NPC_SURVIVOR_A"
-    },
-    {
-      "Event": "EVT_CLUB_STUDY",
-      "Image": "Events/evt_club_study_wanderer",
-      "Flag": "CLUB_WITH_NPC_WANDERER"
     },
     {
       "Event": "EVT_CLUB_STUDY",

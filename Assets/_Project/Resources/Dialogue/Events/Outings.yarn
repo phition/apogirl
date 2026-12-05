@@ -93,7 +93,9 @@ title: EVT_OUTING_WINTER
 tags: outing winter
 ---
 밤새 눈이 내렸다. 운동장이 처음 보는 곳처럼 하얬다.
-<<if flag("TEACHER_REINFECTED")>>
+<<if flag("TEACHER_APART")>>
+    윤 선생님은 방송실 창에서 손을 흔들어 우리를 내보냈다.
+<<elseif flag("TEACHER_REINFECTED")>>
     윤 선생님은 담요를 두르고 창가에 앉았다. 손을 흔들어 우리를 내보냈다.
 <<else>>
     윤 선생님: 눈 오는 날 교실에 앉아 있는 건 죄야. 나가자.

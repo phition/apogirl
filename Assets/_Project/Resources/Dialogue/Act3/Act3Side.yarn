@@ -190,6 +190,9 @@ tags: act3 calendar
 title: EVT_TALK_09
 tags: act3 night teacher
 ---
+<<if flag("TEACHER_APART")>>
+    방송실 문에 등을 대고 앉았다. 문 너머에서 선생님이 물었다.
+<<endif>>
 <<if flag("RESCUE_ANNOUNCED")>>
     윤 선생님: 구조대가 오면, 그다음엔 뭐 하고 싶어?
 <<else>>
@@ -211,6 +214,9 @@ tags: act3 night teacher
 title: EVT_TALK_10
 tags: act3 night teacher
 ---
+<<if flag("TEACHER_APART")>>
+    방송실 문 앞에 앉았다. 선생님의 목소리는 문 너머에서 왔다.
+<<endif>>
 <<if joined("NPC_DOHYEON")>>
     윤 선생님: 도현이가 그러더라. 네가 가르쳐 준 수학이 학원보다 낫대.
 <<else>>
@@ -221,7 +227,11 @@ tags: act3 night teacher
 윤 선생님: 가르친다는 건 말이야, 내가 아는 걸 주는 게 아니라 상대가 이미 가진 걸 꺼내 주는 거야.
 윤 선생님: 봄에는 내가 너한테서 꺼냈지. 이제 네 차례야.
 -> 그 방법을 더 알려 달라고 한다 #choice:TEACH_ME
-    그날 밤, 선생님은 수업 계획서 쓰는 법을 알려 주었다. 진짜 교사들이 쓰는 양식으로.
+    <<if flag("TEACHER_APART")>>
+        그날 밤, 문 아래로 종이 한 장이 밀려 나왔다. 수업 계획서였다. 진짜 교사들이 쓰는 양식으로.
+    <<else>>
+        그날 밤, 선생님은 수업 계획서 쓰는 법을 알려 주었다. 진짜 교사들이 쓰는 양식으로.
+    <<endif>>
     칸이 다섯 개였다. 목표, 준비물, 시작, 활동, 마무리. 마무리 칸에 선생님이 써 두었다. '오늘 배운 것을 한 문장으로.'
 -> 조용히 듣는다 #choice:LISTEN
     선생님의 목소리가 오늘따라 조금 쉬어 있었다.

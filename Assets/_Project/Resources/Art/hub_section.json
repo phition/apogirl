@@ -988,7 +988,10 @@
       "TEACHER_LEFT_BEHIND"
     ],
     "IsolatedFlag": "TEACHER_ISOLATED",
-    "IsolatedRoom": "INFIRMARY"
+    "IsolatedFlags": [
+      "TEACHER_APART"
+    ],
+    "IsolatedRoom": "BROADCAST"
   },
   "Sky": {
     "Folder": "UI/HubSky/",

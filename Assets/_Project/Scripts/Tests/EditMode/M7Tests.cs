@@ -91,6 +91,34 @@ namespace ApoGirl.Tests.EditMode
             Assert.Greater(state.Player.Vitals.Fatigue, 0);
         }
 
+        [Test]
+        public void CureAttempt_Success_ClearsTeacherIllFlags()
+        {
+            var db = M6Act4Tests.ShippedDb();
+            Assert.IsTrue(db.TryGetEvent("EVT_A4_CURE_ATTEMPT", out var ev));
+            Assert.IsTrue(db.TryGetEvent("EVT_A3_REINFECTION", out var reinfection));
+            var ill = new[] { InfectionRules.FlagTeacherReinfected, "TEACHER_BEDRIDDEN", "TEACHER_APART" };
+            var cured = false;
+            for (var seed = 1; seed <= 200 && !cured; seed++)
+            {
+                var state = M6Act4Tests.CureReady(db, 3);
+                foreach (var flag in ill) state.Flags.Add(flag);
+                EventResolver.Choose(state, ev, "TREAT_SELF", Night, db.Balance, new SeededRandom(SeededRandom.CreateState(seed)), new StateDelta());
+                if (!state.Flags.Contains(InfectionRules.FlagTeacherCured))
+                {
+                    Assert.IsTrue(state.Flags.Contains(InfectionRules.FlagTeacherReinfected), "실패하면 그대로 아프다");
+                    continue;
+                }
+
+                cured = true;
+                foreach (var flag in ill) Assert.IsFalse(state.Flags.Contains(flag), $"완치하면 {flag}는 꺼진다");
+                Assert.IsFalse(db.Balance.TeacherIllFlags.Any(state.Flags.Contains), "나은 선생님은 수업·추천 편성에서 아픈 사람이 아니다");
+                Assert.IsFalse(ConditionEvaluator.IsMet(state, reinfection.Condition, Night, db.Balance), "나은 뒤에 재감염 장면이 다시 뜨지 않는다");
+            }
+
+            Assert.IsTrue(cured, "200개 시드 안에 성공이 한 번은 나와야 한다");
+        }
+
         // ── M7-2 후반 압박 ──
 
         [Test]

@@ -206,6 +206,9 @@ namespace ApoGirl.Presentation.Screens
             public string[] IllFlags = Array.Empty<string>();
             public string[] GoneFlags = Array.Empty<string>();
             public string IsolatedFlag = "";
+
+            /// <summary>따로 지내는 깃발 묶음 (하나라도 켜져 있으면 IsolatedRoom에). IsolatedFlag와 같이 본다.</summary>
+            public string[] IsolatedFlags = Array.Empty<string>();
             public string IsolatedRoom = "";
 
             /// <summary>역할 재기획 3.1: 선생님은 역할 없이 이 방(교실)에 있다. 닫혀 있으면 지내는 곳.</summary>
@@ -1576,7 +1579,8 @@ namespace ApoGirl.Presentation.Screens
                 return null;
             }
 
-            if (!string.IsNullOrEmpty(teacher.IsolatedFlag) && state.Flags.Contains(teacher.IsolatedFlag))
+            if ((!string.IsNullOrEmpty(teacher.IsolatedFlag) && state.Flags.Contains(teacher.IsolatedFlag))
+                || teacher.IsolatedFlags.Any(state.Flags.Contains))
             {
                 room = teacher.IsolatedRoom;
                 return teacher.Ill;

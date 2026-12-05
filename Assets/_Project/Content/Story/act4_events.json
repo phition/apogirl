@@ -440,7 +440,8 @@
             ],
             "ClearFlags": [
               "TEACHER_BEDRIDDEN",
-              "TEACHER_APART"
+              "TEACHER_APART",
+              "TEACHER_REINFECTED"
             ],
             "TeacherInfection": -100,
             "Hidden": [
@@ -524,7 +525,8 @@
             "ClearFlags": [
               "BLOOD_PACK",
               "TEACHER_BEDRIDDEN",
-              "TEACHER_APART"
+              "TEACHER_APART",
+              "TEACHER_REINFECTED"
             ]
           },
           "OnFailure": {

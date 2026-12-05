@@ -840,7 +840,8 @@
         "WeekMin": 36,
         "Phase": "Night",
         "FlagsNone": [
-          "TEACHER_REINFECTED"
+          "TEACHER_REINFECTED",
+          "TEACHER_CURED"
         ]
       },
       "Choices": [
