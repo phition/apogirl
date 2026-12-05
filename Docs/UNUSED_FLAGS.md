@@ -1,13 +1,13 @@
 # 켜기만 하고 읽지 않는 깃발 (2026-12-04)
 
-이벤트 분기 지도(`python Tools/EventMap/build_event_map.py` → `Builds/EventMap/event_map.html`, "점검" → "켜기만 하고 안 쓰는 플래그")에서 뽑은 40개 (2026-12-05 이벤트 정리 2단계 뒤 37개 — 모의고사 둘·선생님 다리 하나는 읽는 곳이 생겨 뺐다).
+이벤트 분기 지도(`python Tools/EventMap/build_event_map.py` → `Builds/EventMap/event_map.html`, "점검" → "켜기만 하고 안 쓰는 플래그")에서 뽑은 40개 (2026-12-05 이벤트 정리 2단계 뒤 37개 — 모의고사 둘·선생님 다리 하나는 읽는 곳이 생겨 뺐다, 4단계 뒤 34개 — `OTHER_SURVIVOR_SIGNAL`·`RINGLEADER_RUMOR`·`RECORDS_GIVEN`도 읽는 곳이 생겨 뺐다).
 이벤트 데이터 조건·대본(`flag()`)·코드·후일담과 코멘트 줄(`Lines`)·그림 표를 모두 찾았고, 깃발을 켜는 파일 밖에서는 읽는 곳이 없다.
 
 - 쓰는 때: 서사 보강 10번(이벤트 정리, [PROPOSAL_NARRATIVE_FILL.md](PROPOSAL_NARRATIVE_FILL.md)) — 실제 플레이 질문지 결과를 받은 뒤.
 - 그릇 원칙: 되살릴 때는 새 대화창 이벤트를 만들지 않고, 기존 장면의 한 줄·후일담 줄·허브 말풍선·결과 카드 한 줄로 받는다.
 - 목록은 지도를 다시 만들면 바뀐다. 고친 깃발은 이 표에서 지우거나 "처리" 칸에 적는다.
 
-## A. 뒤에 이어질 것처럼 보이는데 이어지지 않는 깃발 (7)
+## A. 뒤에 이어질 것처럼 보이는데 이어지지 않는 깃발 (5)
 
 대사로 보면 나중에 돌아올 것 같은데 돌아오는 장면이 없다. 먼저 볼 묶음.
 
@@ -17,8 +17,6 @@
 | `SEAT_LIST_DRAFTED` | `EVT_A4_SEAT_COUNT` | 41 | 여덟 칸을 그리고 명단을 미리 적어 본다 | |
 | `UBC_RUNNER_LOST` | `EVT_A3_UBC_SOS` | 33 | 날이 밝기 전에 강변 쪽을 찾아본다 | |
 | `UBC_SUPPLY_TALK` | `EVT_A3_UBC_CALL` | 29 | 물자를 주고받는 이야기를 한다 | |
-| `OTHER_SURVIVOR_SIGNAL` | `EVT_A3_RESCUE_ANNOUNCE` | 30 | (이벤트를 보면 켜짐) | |
-| `RINGLEADER_RUMOR` | `EVT_A2_BYSTANDER_TALK` | 조건부 | (이벤트를 보면 켜짐) | |
 | `PHONE_CHARGED` | `EVT_A1_PHONE_BATTERY` | 9 | (이벤트를 보면 켜짐) | |
 
 ## B. 선택의 갈래를 기록만 하고 뒤에서 갈리지 않는 깃발 (26)
@@ -43,7 +41,6 @@
 | 고양이 | `CAT_PASSED` | `EVT_CAT_2` (11~) | 오늘은 그냥 둔다 | |
 | 도현 | `DH_PLAN` | `EVT_DH_01_KNOCK` (4) | 내일 가 보자고 한다 | |
 | 편지 | `KEPT_LETTER` | `EVT_RND_LETTER` | 가방에 넣어 온다 | |
-| 생활기록부 | `RECORDS_GIVEN` | `EVT_A2_STAFFROOM` · `EVT_A2_STAFFROOM_RECORDS` (20) | 선생님께 파일을 드린다 | |
 | 양심 | `CONFESS_SILENT_TWICE` | `EVT_CONSCIENCE_CONFESS_LATER` | 두 번째도 말하지 않는다 | |
 | 수학여행 | `TRIP_HILL` · `TRIP_ROUGH` | `EVT_TRIP_DEPART` | 뒷산 전망대로 간다 (판정 실패면 `TRIP_ROUGH`도) | |
 

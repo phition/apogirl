@@ -23,6 +23,8 @@ tags: encounter field nurse
 <<if flag("LEFT_SUPPLIES_LOCKED_HOUSE")>>
     박 선생님: 문 앞에 통조림 두고 간 거, 너였구나.
     박 선생님: 쪽지는 내가 쓴 게 아니야. 며칠 같이 숨어 있던 애가 있었어. 사람 많은 데는 싫다고, 골목 안쪽 집으로 옮겨 갔어.
+    {name()}: 그 애, 이름이…
+    박 선생님: 안 물어봤어. 그때는 서로 이름을 묻는 게 무서웠거든. 정들까 봐.
 <<elseif flag("KNOCKED_LOCKED_HOUSE")>>
     박 선생님: 저번에 노크한 것도 너지? 미안. 그땐 대답할 수가 없었어.
 <<endif>>
@@ -53,6 +55,9 @@ tags: encounter field bully
 창고 사무실 안. 담요를 두른 여자아이가 통조림을 세고 있었다.
 고개를 든 얼굴. 최하린이었다.
 손이 저절로 주먹을 쥐었다.
+<<if flag("RINGLEADER_RUMOR")>>
+    송예지가 말한 대로였다. 마트 쪽에, 어른들이랑. 알고 온 건데도 숨이 걸렸다.
+<<endif>>
 <<if flag("MIND_LAUGH")>>
     입꼬리가 먼저 올라가려 했다. 오래된 버릇이었다. 이번엔 그대로 두지 않았다.
 <<elseif flag("MIND_HURRY")>>

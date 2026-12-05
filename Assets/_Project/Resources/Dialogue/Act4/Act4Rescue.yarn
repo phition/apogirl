@@ -8,6 +8,9 @@ tags: ending rescue friend teacher
 {friend()}: {josa(given(), "아/야")}!
 일 년 동안 연습한 말이 있었다. 하나도 생각나지 않았다.
 {friend()}: 답장. 일 년 치. 지금 해.
+<<if seen("EVT_A3_DJ_SHOW") >= 2>>
+    답장 느린 애한테. 라디오에서 받아 적은 그 쪽지의 주인이, 눈앞에서 숨을 몰아쉬고 있었다.
+<<endif>>
 -> "…늦어서 미안."
     {friend()}: 알아. 너 원래 늦잖아.
     {friend()}가 웃다가 울었다. 코를 찡그리면서. 사진 속 그대로.

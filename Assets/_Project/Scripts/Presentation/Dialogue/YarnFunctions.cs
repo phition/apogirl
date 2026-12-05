@@ -45,6 +45,7 @@ namespace ApoGirl.Presentation.Dialogue
                 ["ill"] = p => Ill(Str(p, 0)),
                 ["ill_cost"] = _ => (float)IllCost(),
                 ["powered"] = p => Powered(Str(p, 0)),
+                ["clue"] = p => Clue(Str(p, 0)),
             };
 
         private static GameState State => GameApp.Session?.State;
@@ -200,6 +201,10 @@ namespace ApoGirl.Presentation.Dialogue
             var balance = GameApp.Session?.Definitions?.Balance;
             return State != null && balance != null && PowerRules.IsPowered(State, balance, applianceId ?? "");
         }
+
+        /// <summary>이 단서를 가지고 있는지 (깃발이 아니라 단서 ID — 예: clue("TRUTH_SCIENCE_NOTE")).</summary>
+        [YarnFunction("clue")]
+        public static bool Clue(string clueId) => State != null && State.Clues.Contains(clueId ?? "");
 
         private static string Str(IConvertible[] parameters, int index)
         {

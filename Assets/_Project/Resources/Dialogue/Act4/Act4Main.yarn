@@ -435,6 +435,9 @@ tags: act4 night truth
 <<if flag("NOTICE_TAKEN")>>
     사태 사흘 전. 학교에 온 공문. 음수대 사용 중지 요청. 처리 칸은 비어 있었다.
 <<endif>>
+<<if clue("TRUTH_SCIENCE_NOTE")>>
+    같은 날. 과학실 실험 노트. 정수장 견학 취소. 수질 검사 결과 이상.
+<<endif>>
 <<if flag("SHOWED_NOTICE") || flag("KEPT_NOTICE")>>
     사태 며칠 전. 교내 대기 공문. 그 위에 누군가 적은 보류 해제.
 <<endif>>
@@ -462,6 +465,9 @@ tags: act4 night truth
     그날 아침처럼 눈을 떼지 않았다. 다만 이번에는, 보는 데서 멈추지 않을 것이다.
 <<elseif flag("TOLD_FRIEND")>>
     {friend()}에게 처음 털어놓던 아침이 떠올랐다. 말하는 건, 한 번 해 보면 다음이 조금 쉬워진다.
+<<endif>>
+<<if flag("KEPT_NOTICE")>>
+    공책 사이에 끼워만 두었던 교내 대기 공문도 꺼내 맨 위에 올렸다. 언젠가 물어볼 수 있을 때까지, 라고 했었다. 날이 밝으면 선생님께 먼저 보여 드릴 것이다.
 <<endif>>
 종이들을 한 장도 빠짐없이 비닐에 넣고, 테이프로 세 번 감았다.
 <<if flag("RESCUE_ANNOUNCED")>>
@@ -564,6 +570,7 @@ tags: act4 night radio rescue friend
 {name()}: …이름은요? 그 사람 이름이 뭐예요?
 구조대: 신호가 약합니다. 다음 교신 때. 끝까지 버텨 주십시오.
 잡음만 남았다. 송신 버튼을 몇 번이고 눌렀다. 대답은 없었다.
+새벽고에 아는 사람이 있다는 사람. 그렇게 말해 줄 얼굴을 꼽아 보았다. 꼽을 것도 없었다.
 <<if seen("EVT_A2_LOCKED_HOUSE") > 0>>
     인근 주택가. 102호 문 앞에 반듯하게 세워져 있던 빈 생수병. 동그랗게 말려 올라간 '요' 자.
 <<endif>>
@@ -572,7 +579,7 @@ tags: act4 night radio rescue friend
 <<elseif flag("PROMISE_LATER")>>
     '다음에 가자'고 미뤘던 떡볶이가 떠올랐다. 그 애는 '내일은 무조건'이라고 했었다. 그 내일이, 1년 늦게 올지도 모른다.
 <<endif>>
-<<if seen("EVT_A3_DJ_SHOW") >= 3>>
+<<if seen("EVT_A3_DJ_SHOW") >= 2>>
     답장 느린 애한테. 라디오 방송국 문 밑에 그 쪽지를 밀어 넣고 간 사람.
 <<endif>>
 설마, 라는 말을 끝내 입 밖에 내지 못했다. 소리 내어 말하면 아닐 것 같아서.

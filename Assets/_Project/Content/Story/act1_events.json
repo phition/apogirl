@@ -164,7 +164,7 @@
 
     { "Id": "EVT_A1_EVE", "Kind": "Night", "Priority": 60, "Condition": { "WeekMin": 12, "WeekMax": 12, "Days": [ 3, 4, 5 ], "Phase": "Night" },
       "Choices": [
-        { "Id": "PROMISE", "Effect": { "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 2, "Trust": 1 } ], "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ] } },
+        { "Id": "PROMISE", "Effect": { "SetFlags": [ "EVE_PROMISE" ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 2, "Trust": 1 } ], "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ] } },
         { "Id": "PREPARE", "Effect": { "Defense": 3, "Vitals": [ { "Vital": "Fatigue", "Amount": 5 } ] } }
       ] },
 

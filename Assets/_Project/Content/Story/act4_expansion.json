@@ -107,7 +107,7 @@
         { "Id": "CLOSE", "Effect": { "SetFlags": [ "HR_CLOSED" ], "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 2 } ] } }
       ] },
     { "Id": "EVT_HR_WINTER_VISIT", "Kind": "Story", "Priority": 58,
-      "Condition": { "WeekMin": 42, "WeekMax": 47, "Phase": "Day", "FlagsAll": [ "RINGLEADER_MET", "FIRST_SNOW" ], "FlagsNone": [ "BULLY_RESCUED", "HR_WINTER_VISIT" ] },
+      "Condition": { "WeekMin": 42, "WeekMax": 47, "Phase": "Day", "FlagsAll": [ "FIRST_SNOW" ], "FlagsAny": [ "RINGLEADER_MET", "RINGLEADER_RUMOR" ], "FlagsNone": [ "BULLY_RESCUED", "HR_WINTER_VISIT" ] },
       "OnShow": { "SetFlags": [ "HR_WINTER_VISIT" ], "Vitals": [ { "Vital": "Stress", "Amount": 5 } ] },
       "Choices": [
         { "Id": "LET_IN", "Effect": { "SetFlags": [ "HR_WINTER_JOINED", "RINGLEADER_NIGHT" ], "Npcs": [ { "NpcId": "NPC_RINGLEADER", "SetStatus": "Joined", "Affinity": -5 } ],
