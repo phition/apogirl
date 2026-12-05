@@ -3443,6 +3443,7 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             _log.DebugUsed = true;
+            EnsureRoomBuilt(_rooms[index]);
             MoveTo(_rooms[index], x);
         }
 
