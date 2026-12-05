@@ -3435,6 +3435,25 @@ namespace ApoGirl.Exploration.Runtime
             MoveTo(_corridors[floor], x);
         }
 
+        /// <summary>디버그: 바깥 길(0 = 처음 만든 길)의 x 자리로 옮긴다 (캡처용).</summary>
+        public void DebugMoveToOutdoor(int index, float x)
+        {
+            if (index < 0 || index >= _outdoors.Count)
+            {
+                return;
+            }
+
+            _log.DebugUsed = true;
+            MoveTo(_outdoors[index], x);
+        }
+
+        /// <summary>디버그: 복도 층·방·바깥 길 수와 방 템플릿 (캡처용).</summary>
+        public string DebugAreaSummary()
+        {
+            var rooms = string.Join(",", _rooms.ConvertAll(r => r.Template != null ? r.Template.Id : "?"));
+            return $"corridors={_corridors.Count} outdoors={_outdoors.Count} rooms={_rooms.Count} [{rooms}]";
+        }
+
         /// <summary>디버그: 방 안의 x 자리로 옮긴다 (캡처용, 방 번호는 Rooms 차례).</summary>
         public void DebugMoveToRoom(int index, float x)
         {
