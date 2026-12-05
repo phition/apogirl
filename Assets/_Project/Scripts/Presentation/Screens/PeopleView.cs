@@ -99,9 +99,18 @@ namespace ApoGirl.Presentation.Screens
             return badge;
         }
 
+        /// <summary>
+        /// 동료 몸 상태 막대. centered(포만·수분, −100~+100)는 0이 빈 막대이고 크기만큼 찬다 —
+        /// 음수면 붉은 막대(.deficit)가 모자란 만큼 차올라 '비어 가는 것'보다 '모자람이 쌓이는 것'으로 읽힌다.
+        /// </summary>
         public static ProgressBar Bar(string iconKey, string css, bool centered, int value, string title)
         {
-            var bar = new ProgressBar { lowValue = centered ? -100 : 0, highValue = 100, value = value, title = title };
+            var bar = new ProgressBar { lowValue = 0, highValue = 100, value = centered ? Math.Abs(value) : value, title = title };
+            if (centered && value < 0)
+            {
+                bar.AddToClassList("deficit");
+            }
+
             bar.AddToClassList("vital-bar");
             bar.AddToClassList("person-bar");
             bar.AddToClassList(css);

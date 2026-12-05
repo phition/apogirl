@@ -1604,6 +1604,8 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .vital-bar .unity-progress-bar__progress { background-color: #7d7a45; border-radius: 2px; }
 .vital-hp .unity-progress-bar__progress { background-color: #5f9a62; }
 .vital-stress .unity-progress-bar__progress { background-color: #a8534d; }
+/* 동료 포만·수분이 음수: 모자란 만큼 붉은 막대가 차오른다 (PeopleUi.Bar) */
+.vital-bar.deficit .unity-progress-bar__progress { background-color: #c8443a; }
 .mini-flag { color: #f08f84; }
 
 /* ── 선생님 한마디: 칠판에 붙인 노란 포스트잇 ── */

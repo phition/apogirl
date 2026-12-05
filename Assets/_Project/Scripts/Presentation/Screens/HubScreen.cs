@@ -687,7 +687,7 @@ namespace ApoGirl.Presentation.Screens
                 var text = PeopleUi.Thanks(id, liked, _session.State.Calendar.Week * 7 + i);
                 if (!_session.HasMetTeacher || !_section.ShowBubble(id, text, i * 0.7f))
                 {
-                    hidden.Add(Loc.F("give.thanks_toast", Loc.T("npc." + id), text));
+                    hidden.Add(Loc.F("give.thanks_toast", Loc.T("npc." + id), HubSectionConfig.Spoken(id, text)));
                 }
             }
 
@@ -708,7 +708,7 @@ namespace ApoGirl.Presentation.Screens
             var text = HopeBubble(npcId);
             if (!_session.HasMetTeacher || !_section.ShowBubble(npcId, text, 0.4f, 3.6f))
             {
-                ShowToast(Loc.F("give.thanks_toast", Loc.T("npc." + npcId), text));
+                ShowToast(Loc.F("give.thanks_toast", Loc.T("npc." + npcId), HubSectionConfig.Spoken(npcId, text)));
             }
         }
 

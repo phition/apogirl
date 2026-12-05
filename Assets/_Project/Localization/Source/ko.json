@@ -2574,6 +2574,8 @@
     "bbs.chat_prompt": "말> ",
     "bbs.chat_line": "{0}> {1}",
     "bbs.post_date": "{0:00}.{1:00}",
+    "chatter.mute": "……",
+    "chatter.written_prefix": "(칠판에)",
     "chatter.NPC_TEACHER.general.0": "오늘은 바람이 덜 차다.",
     "chatter.NPC_TEACHER.general.1": "칠판 지우는 버릇은 안 없어지네.",
     "chatter.NPC_TEACHER.general.2": "목발도 이제 손에 익었어.",

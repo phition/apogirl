@@ -130,6 +130,12 @@ namespace ApoGirl.Presentation.Screens
 
             /// <summary>갈래가 열려 있을 때 평소 말 대신 그 갈래를 고를 확률.</summary>
             public float StateChance = 0.5f;
+
+            /// <summary>
+            /// 말을 못 하는 사람(선배): 단면도 말풍선과 그 대신 뜨는 알림이 모두 말줄임표(문구 chatter.mute)가 된다.
+            /// 칠판에 써서 보여 주는 말(문구 chatter.written_prefix로 시작)은 그대로 둔다.
+            /// </summary>
+            public List<string> MuteIds = new List<string> { "NPC_SURVIVOR_A" };
         }
 
         /// <summary>건물 왼쪽 바깥: 마당 바닥, 낮은 담, 교문. 외출하는 동료는 현관을 나와 ExitX까지 걸어가 사라진다.</summary>
@@ -270,6 +276,24 @@ namespace ApoGirl.Presentation.Screens
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetLoaded() => _loaded = null;
+
+        /// <summary>그 사람이 허브에서 하는 말: 말을 못 하는 사람(Chatter.MuteIds)이면 말줄임표, 칠판에 쓴 말은 그대로.</summary>
+        public static string Spoken(string id, string text)
+        {
+            var mute = Load().Chatter?.MuteIds;
+            if (string.IsNullOrEmpty(id) || mute == null || !mute.Contains(id))
+            {
+                return text;
+            }
+
+            var written = Loc.T("chatter.written_prefix");
+            if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(written) && written != "chatter.written_prefix" && text.StartsWith(written, StringComparison.Ordinal))
+            {
+                return text;
+            }
+
+            return Loc.T("chatter.mute");
+        }
 
         public static HubSectionConfig Load()
         {
@@ -2011,7 +2035,7 @@ namespace ApoGirl.Presentation.Screens
                 return false;
             }
 
-            var label = new Label(text) { pickingMode = PickingMode.Ignore };
+            var label = new Label(HubSectionConfig.Spoken(id, text)) { pickingMode = PickingMode.Ignore };
             label.AddToClassList("hub-bubble");
             label.AddToClassList("hidden");
             _actorLayer.Add(label);
