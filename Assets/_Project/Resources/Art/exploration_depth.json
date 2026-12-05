@@ -90,10 +90,12 @@
     { "Name": "바깥 길 (진입로·탈출로)", "Location": "", "Space": "Outdoor", "Floor": "#6E6E72", "Ceiling": "", "SeamGap": 0,
       "Line": "#C9C6B8", "LineAt": 0.55, "LinePx": 2, "LineDash": 1.4,
       "Pillar": "Pole", "PillarGap": [16, 24], "PillarStart": 7,
-      "Props": ["decor_cones", "decor_trashbags", "decor_hydrant", "decor_barrier", "decor_tires", "decor_scooter"], "PropGap": [8, 14], "PropStart": 4 },
+      "Silhouette": "#15171C", "PropSilhouette": "#181A20",
+      "Props": ["decor_cones", "decor_hydrant", "decor_barrier", "decor_scooter"], "PropGap": [10, 16], "PropStart": 4 },
 
     { "Name": "학교 옥상", "Location": "", "Space": "Rooftop", "Floor": "#9C9C98", "Ceiling": "", "SeamGap": 3.6,
       "Line": "#7F7B70", "LineAt": 0.15, "LinePx": 1,
-      "Props": ["decor_vent", "decor_bucket", "decor_pipes"], "PropGap": [14, 22], "PropStart": 6 }
+      "PropSilhouette": "#1A1B1F",
+      "Props": ["decor_bucket", "decor_pipes"], "PropGap": [16, 24], "PropStart": 6 }
   ]
 }

@@ -213,11 +213,11 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>
         /// 앞 겹 기둥 (Pillar 값):
         /// Beam = 바닥판 끝에서 천장 띠 끝까지 가는 기둥 + 머리의 보 (학교·관공서) · Column = 굵은 콘크리트 기둥, 넓어지는 머리와 발 (지하·창고·역)
-        /// Square = 가는 각기둥 (빌라·약국) · Pole = 하늘로 뻗는 전봇대와 완목 (바깥 길).
+        /// Square = 가는 각기둥 (빌라·약국) · Pole = 화면 위로 넘어가는 전봇대와 변압기 통 (바깥 길).
         /// </summary>
         private static void Pillar(Transform group, DepthStyle style, float x, float y, float h)
         {
-            var silhouette = DepthTable.ParseColor(Table.Silhouette, Color.black);
+            var silhouette = SilhouetteOf(style);
             var bottom = y + 0.15f - FloorDepth;
             var top = string.IsNullOrEmpty(style.Ceiling) ? y + h + 4f : y + h + 0.15f + CeilingDepth;
             var pillar = new GameObject("FgPillar");
@@ -245,9 +245,10 @@ namespace ApoGirl.Exploration.Runtime
 
                 case "Pole":
                 {
+                    // 완목은 하늘에서 십자가처럼 읽혀 뺐다 — 기둥은 화면 위로 넘어가고 변압기 통만 단다
                     const float width = 0.26f;
-                    Block(pillar.transform, "Pole", new Vector2(-width * 0.5f, bottom), new Vector2(width, top - bottom), silhouette);
-                    Block(pillar.transform, "Arm", new Vector2(-1.1f, y + h + 1.6f), new Vector2(2.2f, 0.12f), silhouette);
+                    var poleTop = y + h + 14f;
+                    Block(pillar.transform, "Pole", new Vector2(-width * 0.5f, bottom), new Vector2(width, poleTop - bottom), silhouette);
                     Block(pillar.transform, "Box", new Vector2(width * 0.5f, y + h + 0.6f), new Vector2(0.3f, 0.5f), silhouette);
                     break;
                 }
@@ -268,7 +269,7 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>화면 앞 천장 띠를 가로지르는 굵은 배관 한 줄과 걸쇠 (길어서 반투명 대상에서 빠진다).</summary>
         private static void FrontPipe(Transform group, DepthStyle style, float x0, float width, float y, float h, System.Random random)
         {
-            var silhouette = DepthTable.ParseColor(Table.Silhouette, Color.black);
+            var silhouette = SilhouetteOf(style);
             var pipeY = y + h + 0.15f + CeilingDepth * 0.35f;
             var center = x0 + width * 0.5f;
             var half = width * 0.5f + 40f;
@@ -308,7 +309,7 @@ namespace ApoGirl.Exploration.Runtime
             go.transform.localScale = new Vector3(random.Next(2) == 0 ? scale : -scale, scale, 1f);
             var renderer = go.AddComponent<SpriteRenderer>();
             renderer.sprite = sprite;
-            renderer.color = DepthTable.ParseColor(Table.PropSilhouette, Color.black);
+            renderer.color = DepthTable.ParseColor(string.IsNullOrEmpty(style.PropSilhouette) ? Table.PropSilhouette : style.PropSilhouette, Color.black);
             renderer.sortingOrder = FgOrder;
             if (Unlit != null)
             {
@@ -326,6 +327,10 @@ namespace ApoGirl.Exploration.Runtime
                 Block(parent, "Rim", position, size, DepthTable.ParseColor(style.Rim, Color.gray)).sortingOrder = FgOrder + 1;
             }
         }
+
+        /// <summary>기둥·배관 실루엣 색: 표 줄에 있으면 그것, 없으면 표 전체 값.</summary>
+        private static Color SilhouetteOf(DepthStyle style)
+            => DepthTable.ParseColor(string.IsNullOrEmpty(style.Silhouette) ? Table.Silhouette : style.Silhouette, Color.black);
 
         private static float Px(float pixels) => pixels / ExplorationArt.PixelsPerUnit;
 
@@ -416,6 +421,10 @@ namespace ApoGirl.Exploration.Runtime
 
         /// <summary>기둥·배관 모서리 빛 선 색 (어두운 곳에서 모양이 읽히게). 비면 없음.</summary>
         public string Rim = "";
+
+        /// <summary>이 줄만의 기둥·배관·물건 실루엣 색 (낮 하늘 아래처럼 새까마면 떠 보이는 곳). 비면 표 전체 값.</summary>
+        public string Silhouette = "";
+        public string PropSilhouette = "";
 
         /// <summary>앞에 놓을 물건 그림 키 (실루엣으로 모양이 읽히는 것만).</summary>
         public string[] Props = Array.Empty<string>();
