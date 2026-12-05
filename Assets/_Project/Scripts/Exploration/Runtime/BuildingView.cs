@@ -242,7 +242,8 @@ namespace ApoGirl.Exploration.Runtime
                 Rect(root, "WallR", new Vector2(room.Width, 0f), new Vector2(0.3f, h), new Color(0.1f, 0.1f, 0.11f), -3);
             }
 
-            DepthPreview.Room(root, room.Width, h, StableHash(room.Door.RoomId + "/depth"));   // 시안: 앞 겹 실루엣
+            // 공간감: 앞쪽 바닥판·천장 띠·앞 겹 (깊은 곳 특별한 방은 지하 방 줄)
+            DepthLayers.Room(root, _locationId, room.Template.Id, room.Door != null && _layout.IsDeep(room.Door.Floor), room.Width, h, StableHash(room.Door.RoomId + "/depth"));
 
             // 복도 쪽 창문: 너머로 복도의 실루엣이 보인다
             foreach (var window in room.Template.Windows)
@@ -282,6 +283,7 @@ namespace ApoGirl.Exploration.Runtime
             Rect(root, "Road", new Vector2(-40f, -0.15f), new Vector2(w + 80f, 0.3f), new Color(0.2f, 0.2f, 0.21f), -3);
             Rect(root, "EdgeL", new Vector2(-40f, -20f), new Vector2(40f - 0.2f, 60f), new Color(0.02f, 0.02f, 0.03f, 0.55f), 40);
             Rect(root, "EdgeR", new Vector2(w + 0.2f, -20f), new Vector2(40f, 60f), new Color(0.02f, 0.02f, 0.03f, 0.55f), 40);
+            DepthLayers.Outdoor(root, _locationId, w, h, StableHash(_locationId + (entry ? "depth_entry" : "depth_escape")));   // 공간감
 
             var rule = ExplorationArt.Decor(_locationId, entry ? "OUT_ENTRY" : "OUT_ESCAPE");
             if (rule != null)
@@ -436,7 +438,7 @@ namespace ApoGirl.Exploration.Runtime
                 var y = FloorY(floor);
                 Rect(_root, "DeepRock", new Vector2(-20f, y - 2f), new Vector2(length + 40f, h + 4f), new Color(0.025f, 0.025f, 0.03f), -10);
                 ExplorationArt.Tiled(_root, "DeepWall" + floor, DeepWallKey(), new Vector2(0f, y + 0.15f), new Vector2(length, h - 0.3f), -6, DeepWallColor);
-                DepthPreview.Deep(_root, y, length, h, StableHash(_locationId) + floor * 53, _locationId);   // 시안: 지하 앞 겹
+                DepthLayers.Deep(_root, _locationId, y, length, h, StableHash(_locationId) + floor * 53);   // 공간감 (exploration_depth.json)
                 var floorArt = ExplorationArt.Get("wall_floor_deep") != null;
                 if (floorArt)
                 {
@@ -598,7 +600,7 @@ namespace ApoGirl.Exploration.Runtime
                 }
 
                 ExplorationArt.Tiled(_root, "Corridor" + floor, _corridorWall, new Vector2(0f, y + 0.15f), new Vector2(length, h - 0.3f), -6, CorridorColor);
-                DepthPreview.Corridor(_root, y, length, h, StableHash(_locationId) + floor * 31);   // 시안: 앞 겹 실루엣
+                DepthLayers.Corridor(_root, _locationId, y, length, h, StableHash(_locationId) + floor * 31);   // 공간감 (exploration_depth.json)
                 for (var x = 3f; x < length - 1f; x += 7f)
                 {
                     ExplorationArt.Place(_root, "Lamp", "prop_ceiling_lamp", new Vector2(x, y + h - 0.15f), -3, Vector2.zero, Color.clear);
@@ -723,6 +725,7 @@ namespace ApoGirl.Exploration.Runtime
             ExplorationArt.Tiled(_root, "RoofTown", "roof_town", new Vector2(-8f, y), new Vector2(length + 16f, h), -8, new Color(0.42f, 0.46f, 0.5f));
             ExplorationArt.Tiled(_root, "RoofFence", "roof_fence", new Vector2(-0.6f, y), new Vector2(length + 1.2f, h), -6, new Color(0.5f, 0.52f, 0.54f, 0.5f));
             Rect(_root, "RoofFloor", new Vector2(-0.6f, y - 0.15f), new Vector2(length + 1.2f, 0.3f), new Color(0.36f, 0.36f, 0.35f), -3);
+            DepthLayers.Rooftop(_root, _locationId, y, length, h, StableHash(_locationId + "/roof"));   // 공간감
             foreach (var (x, key) in RooftopProps)
             {
                 if (x < length - 1f)

@@ -2677,6 +2677,7 @@ namespace ApoGirl.Exploration.Runtime
             _world = new GameObject("World").transform;
             _world.SetParent(transform, false);
             var layout = Location.Layout;
+            DepthTable.Reload();   // 공간감 표는 탐험마다 다시 읽는다
             _building = new BuildingView(_world, layout, Location.Id);
 
             for (var floor = 0; floor < layout.TotalFloors; floor++)
@@ -3622,7 +3623,7 @@ namespace ApoGirl.Exploration.Runtime
                 _playerRenderer.color = Blink(Hidden ? new Color(0.88f, 0.84f, 0.76f, 0.3f) : new Color(0.88f, 0.84f, 0.76f));
             }
 
-            DepthPreview.Focus = _player.position;   // 시안: 주인공 근처 앞 겹을 반투명하게
+            UpdateDepthFoci();
 
             var center = new Vector3(worldX, origin.y + 1.4f, 0f);
             if (_flashlight != null)
@@ -4297,10 +4298,10 @@ namespace ApoGirl.Exploration.Runtime
                 _hud?.ShowMessage(LookOn ? "exp.look_on" : "exp.look_off");
             }
 
-            // 시안: 앞 겹 실루엣(깊이감) 켜고 끄기
+            // 공간감(앞쪽 바닥판·천장 띠·앞 겹) 켜고 끄기
             if (keyboard.f10Key.wasPressedThisFrame)
             {
-                DepthPreview.On = !DepthPreview.On;
+                DepthLayers.On = !DepthLayers.On;
             }
         }
 
@@ -4741,6 +4742,24 @@ namespace ApoGirl.Exploration.Runtime
                     view.Marker.localPosition = new Vector3(origin.x + unit.X - 0.35f, origin.y + 2.15f, 0f);
                     view.Marker.localScale = new Vector3(Mathf.Max(0.05f, width), 0.12f, 1f);
                     view.MarkerRenderer.color = unit.State == ZombieState.Chase ? new Color(0.9f, 0.25f, 0.2f) : new Color(0.95f, 0.8f, 0.2f);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 앞 겹(기둥·물건 실루엣)이 가리면 안 되는 자리: 주인공, 지금 구역에 보이는 좀비·사람 — 그 근처 앞 겹은 반투명해진다.
+        /// </summary>
+        private void UpdateDepthFoci()
+        {
+            DepthLayers.Foci.Clear();
+            DepthLayers.Foci.Add(_player.position);
+            foreach (var view in _zombieViews)
+            {
+                var unit = view.Unit;
+                var here = unit.AreaId >= 0 && unit.AreaId < _areasById.Count && _areasById[unit.AreaId] == CurrentArea;
+                if (here && view.Body != null && view.Body.gameObject.activeInHierarchy)
+                {
+                    DepthLayers.Foci.Add(view.Body.position);
                 }
             }
         }
