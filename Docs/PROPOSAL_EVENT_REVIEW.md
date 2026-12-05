@@ -34,12 +34,12 @@
 | B2 선배 입구 | `npc_senior.json`·`Senior.yarn`으로 옮김, 01 우선순위 20 → 62, 02 거처 분기 | 주차 창(14~20주)·02의 거절 선택지·01의 닫히는 두 선택지 — 동료 수 합의 뒤 |
 | A1 유랑자 | `EVT_CLUB_BOND_WANDERER` 없앰, 딸·사탕 이야기는 `EVT_BOND_WANDERER_2` 끝으로 | 동아리 활동 4편의 `CLUB_WITH_NPC_WANDERER` 갈래·그림 표 `evt_club_*_wanderer` 줄 |
 | B5 완치 시도 | 새벽 문단을 성공·실패로, 박 선생님 가드, 51주 `CURE_FAILED` 한 줄 | 다음 날 아침 장면(C2)은 D10 뒤 |
-| B22 | 완치 성공 때 `TEACHER_BEDRIDDEN` 끔 | `TEACHER_REINFECTED`는 완치 뒤에도 켜져 있다(규칙 `TeacherIllFlags`·단면도가 읽는다). 상태 분기 없는 장면 목록은 그대로 |
+| B22 | 완치 성공 때 `TEACHER_BEDRIDDEN`·`TEACHER_APART` 끔 | `TEACHER_REINFECTED`는 완치 뒤에도 켜져 있다(규칙 `TeacherIllFlags`·단면도가 읽는다). 상태 분기 없는 장면 목록은 그대로 |
 | B4 거리 두기 | `TEACHER_APART`를 켜고 대본 21곳의 조건을 넓힘(3막에 쓰여 있던 방송실 갈래가 살아남), 새 문 너머 갈래 여섯 장면(재감염·고백·3막 피날레 차례·4막 시작·눕는 날·마지막 선택) | 수업·역할 규칙·단면도 자리는 그대로(D4). 갈래가 없는 장면: 양심 고백·김장·명절·소풍·`EVT_TALK_09~12` 등. C6은 그대로 남음 |
 | B19 | `EVT_DH_02_DOOR` 거절 식량 +2 → −2 | 노크 '못 들은 걸로'·악몽 장면·메모 |
 | B27 양심 | 세 줄 고침 | — |
 
-화면에서는 확인하지 못했다(대본은 Import와 테스트까지).
+확인한 것: Import Events 오류 0 · EditMode 704개 통과 · 이벤트 분기 지도 "출처 없는 조건 0". 화면에서는 확인하지 못했다 — 낮에 밀려 밤 칸에 뜨는 달력 장면의 글이 밤에도 어울리는지도 못 봤다.
 
 ## 1. 범위와 방법
 

@@ -439,7 +439,8 @@
               "TEACHER_CURED"
             ],
             "ClearFlags": [
-              "TEACHER_BEDRIDDEN"
+              "TEACHER_BEDRIDDEN",
+              "TEACHER_APART"
             ],
             "TeacherInfection": -100,
             "Hidden": [
@@ -522,7 +523,8 @@
             ],
             "ClearFlags": [
               "BLOOD_PACK",
-              "TEACHER_BEDRIDDEN"
+              "TEACHER_BEDRIDDEN",
+              "TEACHER_APART"
             ]
           },
           "OnFailure": {
