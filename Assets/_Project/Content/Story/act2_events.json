@@ -1947,6 +1947,29 @@
   ],
   "Lines": [
     {
+      "Id": "DIARY_A2_END",
+      "Kind": "Diary",
+      "Priority": 60,
+      "TextKey": "diary.a2_end",
+      "Condition": {
+        "FlagsAll": [
+          "ACT2_DONE"
+        ],
+        "WeekMin": 26,
+        "WeekMax": 26
+      }
+    },
+    {
+      "Id": "TC_A2_FINAL_WEEK",
+      "Kind": "TeacherComment",
+      "Priority": 46,
+      "TextKey": "tc.a2_final_week",
+      "Condition": {
+        "WeekMin": 26,
+        "WeekMax": 26
+      }
+    },
+    {
       "Id": "DIARY_A2_SUMMER",
       "Kind": "Diary",
       "Priority": 12,

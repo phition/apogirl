@@ -1805,6 +1805,29 @@
   ],
   "Lines": [
     {
+      "Id": "DIARY_A3_END",
+      "Kind": "Diary",
+      "Priority": 60,
+      "TextKey": "diary.a3_end",
+      "Condition": {
+        "FlagsAll": [
+          "ACT3_DONE"
+        ],
+        "WeekMin": 39,
+        "WeekMax": 39
+      }
+    },
+    {
+      "Id": "TC_A3_FINAL_WEEK",
+      "Kind": "TeacherComment",
+      "Priority": 46,
+      "TextKey": "tc.a3_final_week",
+      "Condition": {
+        "WeekMin": 39,
+        "WeekMax": 39
+      }
+    },
+    {
       "Id": "DIARY_A3_AUTUMN",
       "Kind": "Diary",
       "Priority": 12,

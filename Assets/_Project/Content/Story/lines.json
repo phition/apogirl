@@ -16,7 +16,7 @@
     { "Id": "DIARY_EARLY_SUMMER", "Kind": "Diary", "Priority": 5, "TextKey": "diary.early_summer", "Condition": { "WeekMin": 10, "WeekMax": 12 } },
     { "Id": "DIARY_HOPEFUL", "Kind": "Diary", "Priority": 15, "TextKey": "diary.hopeful", "Condition": { "Checks": [ { "Kind": "Hidden", "Key": "Hope", "Op": "GreaterOrEqual", "Value": 50 } ] } },
     { "Id": "DIARY_LONELY", "Kind": "Diary", "Priority": 15, "TextKey": "diary.lonely", "Condition": { "Checks": [ { "Kind": "Hidden", "Key": "Isolation", "Op": "GreaterOrEqual", "Value": 40 } ] } },
-    { "Id": "DIARY_ACT1_END", "Kind": "Diary", "Priority": 60, "TextKey": "diary.act1_end", "Condition": { "FlagsAll": [ "ACT1_DONE" ] } },
+    { "Id": "DIARY_ACT1_END", "Kind": "Diary", "Priority": 60, "TextKey": "diary.act1_end", "Condition": { "FlagsAll": [ "ACT1_DONE" ], "WeekMin": 13, "WeekMax": 13 } },
 
     { "Id": "TC_IDLE", "Kind": "TeacherComment", "Priority": 0, "TextKey": "tc.idle" },
     { "Id": "TC_W1", "Kind": "TeacherComment", "Priority": 50, "TextKey": "tc.w1", "Condition": { "WeekMax": 1 } },
