@@ -42,7 +42,7 @@
     { "Id": "EP_BYSTANDER", "Kind": "EndingEpilogue", "Group": "NPC_BYSTANDER", "Priority": 0, "TextKey": "line.ep_bystander",
       "Condition": { "NpcStatuses": [ { "NpcId": "NPC_BYSTANDER", "Status": "Joined" } ] } },
     { "Id": "EP_BYSTANDER_FRIEND", "Kind": "EndingEpilogue", "Group": "NPC_BYSTANDER", "Priority": 30, "TextKey": "line.ep_bystander_friend",
-      "Condition": { "FlagsAll": [ "BY_FAREWELL" ], "NpcStatuses": [ { "NpcId": "NPC_BYSTANDER", "Status": "Joined" } ] } },
+      "Condition": { "FlagsAll": [ "BY_FRIEND" ], "NpcStatuses": [ { "NpcId": "NPC_BYSTANDER", "Status": "Joined" } ] } },
 
     { "Id": "EP_RINGLEADER", "Kind": "EndingEpilogue", "Group": "NPC_RINGLEADER", "Priority": 0, "TextKey": "line.ep_ringleader",
       "Condition": { "NpcStatuses": [ { "NpcId": "NPC_RINGLEADER", "Status": "Joined" } ] } },

@@ -1548,6 +1548,9 @@
         "FlagsAll": [
           "DJ_CONTACT",
           "RESCUE_ANNOUNCED"
+        ],
+        "FlagsNone": [
+          "UBC_LAST_SHOW"
         ]
       },
       "Choices": [
