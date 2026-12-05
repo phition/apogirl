@@ -68,6 +68,82 @@ namespace ApoGirl.Exploration.Runtime
             }
         }
 
+        /// <summary>
+        /// 깊은 곳(지하) 한 층: 콘크리트 바닥판·안전선, 굵은 콘크리트 기둥, 화면 앞을 가로지르는 배관, 지역 물건 실루엣.
+        /// </summary>
+        public static void Deep(Transform parent, float y, float length, float h, int seed, string locationId)
+        {
+            var group = Group(parent, "Depth_Deep", new Rect(-20f, y - 0.2f, length + 40f, h + 0.4f));
+            var random = new System.Random(seed);
+            Planes(group, 0f, length, y, h, DeepFloor, 3.2f, DeepCeiling);
+
+            // 바닥의 노란 안전선 (하역장·주차장 바닥 칠)
+            var line = Plane(group, "SafetyLine", new Vector2(0f, y + 0.15f - FloorDepth * 0.32f), new Vector2(length, 2f / ExplorationArt.PixelsPerUnit), SafetyYellow);
+            ExplorationArt.Lit(line.GetComponent<SpriteRenderer>());
+
+            for (var x = 6f + (float)random.NextDouble() * 3f; x < length - 2f; x += 11f + (float)random.NextDouble() * 4f)
+            {
+                Column(group, x, y, h);
+            }
+
+            FrontPipe(group, length, y, h, random);
+
+            var props = DeepProps(locationId);
+            for (var x = 9f + (float)random.NextDouble() * 5f; x < length - 3f; x += 7f + (float)random.NextDouble() * 7f)
+            {
+                Prop(group, props[random.Next(props.Length)], x, y, random);
+            }
+        }
+
+        private static readonly Color DeepFloor = new Color(0.44f, 0.45f, 0.46f);
+        private static readonly Color DeepCeiling = new Color(0.25f, 0.26f, 0.27f);
+        private static readonly Color SafetyYellow = new Color(0.62f, 0.5f, 0.12f);
+
+        /// <summary>지역별 지하 물건: 실루엣으로 모양이 읽히는 것만.</summary>
+        private static string[] DeepProps(string locationId)
+        {
+            switch (locationId)
+            {
+                case "LOC_MART": return new[] { "decor_deep_pallet", "decor_cart", "decor_crates", "decor_bottlecrate", "decor_ramenbox", "decor_deep_pallet" };
+                case "LOC_SUBWAY": return new[] { "decor_deep_cart", "decor_deep_fan", "decor_trashbin" };
+                case "LOC_WATERWORKS": return new[] { "decor_deep_drums", "decor_deep_valve", "decor_bucket" };
+                case "LOC_POLICE": return new[] { "decor_deep_shelf", "decor_crates", "decor_bucket" };
+                default: return new[] { "decor_deep_drums", "decor_crates", "decor_cones" };
+            }
+        }
+
+        /// <summary>지하 콘크리트 기둥: 굵고, 천장 띠에서 넓어지는 머리. 바닥판 끝에서 천장 띠 끝까지.</summary>
+        private static void Column(Transform group, float x, float y, float h)
+        {
+            const float width = 1.15f;
+            var bottom = y + 0.15f - FloorDepth;
+            var top = y + h + 0.15f + CeilingDepth;
+            var column = new GameObject("FgColumn");
+            column.transform.SetParent(group, false);
+            column.transform.localPosition = new Vector3(x, 0f, 0f);
+            Block(column.transform, "Shaft", new Vector2(-width * 0.5f, bottom), new Vector2(width, top - bottom), Near);
+            Block(column.transform, "Capital", new Vector2(-width * 0.8f, top - 0.3f), new Vector2(width * 1.6f, 0.3f), Near);
+            Block(column.transform, "Foot", new Vector2(-width * 0.62f, bottom), new Vector2(width * 1.24f, 0.25f), Near);
+            Parallax(column, x, PillarParallax);
+        }
+
+        /// <summary>화면 앞 천장 띠를 가로지르는 굵은 배관 한 줄과 걸쇠 (길어서 반투명 대상에서 빠진다).</summary>
+        private static void FrontPipe(Transform group, float length, float y, float h, System.Random random)
+        {
+            var pipeY = y + h + 0.15f + CeilingDepth * 0.35f;
+            var pipe = new GameObject("FgPipe");
+            pipe.transform.SetParent(group, false);
+            pipe.transform.localPosition = new Vector3(length * 0.5f, 0f, 0f);
+            Block(pipe.transform, "Pipe", new Vector2(-length * 0.5f - 40f, pipeY), new Vector2(length + 80f, 0.2f), Near);
+            for (var x = -length * 0.5f - 40f + 2f; x < length * 0.5f + 40f; x += 4.5f + (float)random.NextDouble() * 1.5f)
+            {
+                Block(pipe.transform, "Hanger", new Vector2(x, pipeY + 0.2f), new Vector2(0.08f, CeilingDepth * 0.65f + 0.05f), Near);
+                Block(pipe.transform, "Clamp", new Vector2(x - 0.07f, pipeY - 0.03f), new Vector2(0.22f, 0.26f), Near);
+            }
+
+            Parallax(pipe, length * 0.5f, PillarParallax * 0.9f);
+        }
+
         /// <summary>방 하나.</summary>
         public static void Room(Transform parent, float width, float h, int seed)
         {
@@ -89,7 +165,7 @@ namespace ApoGirl.Exploration.Runtime
         }
 
         /// <summary>앞쪽 바닥판(아래로 갈수록 가까워 어두워짐)·벽 밑 그늘·줄눈, 천장 띠.</summary>
-        private static void Planes(Transform group, float x0, float width, float y, float h, Color floor, float seamGap)
+        private static void Planes(Transform group, float x0, float width, float y, float h, Color floor, float seamGap, Color? ceiling = null)
         {
             var top = y + 0.15f;   // 벽 밑(발 줄)부터: 바닥 슬래브의 검은 줄을 덮는다
             // 아래로 갈수록(가까울수록) 어두워지는 도트 디더 그러데이션 한 장
@@ -110,7 +186,7 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             // 천장 띠: 천장 줄 위, 위로 갈수록 가까워 어두워짐
-            Gradient(group, "CeilingBand", CeilingSprite, new Vector2(x0, y + h + 0.15f), new Vector2(width, CeilingDepth), Ceiling);
+            Gradient(group, "CeilingBand", CeilingSprite, new Vector2(x0, y + h + 0.15f), new Vector2(width, CeilingDepth), ceiling ?? Ceiling);
         }
 
         private static Sprite _floorSprite;
@@ -284,6 +360,11 @@ namespace ApoGirl.Exploration.Runtime
                 }
 
                 var bounds = renderer.bounds;
+                if (bounds.size.x > 6f)
+                {
+                    continue;   // 화면을 가로지르는 배관은 늘 주인공 위라 그대로
+                }
+
                 var near = focus > bounds.min.x - DepthPreview.NearRange && focus < bounds.max.x + DepthPreview.NearRange;
                 var c = renderer.color;
                 c.a = Mathf.MoveTowards(c.a, near ? DepthPreview.NearAlpha : 1f, step);

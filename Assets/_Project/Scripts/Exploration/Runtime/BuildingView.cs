@@ -436,6 +436,7 @@ namespace ApoGirl.Exploration.Runtime
                 var y = FloorY(floor);
                 Rect(_root, "DeepRock", new Vector2(-20f, y - 2f), new Vector2(length + 40f, h + 4f), new Color(0.025f, 0.025f, 0.03f), -10);
                 ExplorationArt.Tiled(_root, "DeepWall" + floor, DeepWallKey(), new Vector2(0f, y + 0.15f), new Vector2(length, h - 0.3f), -6, DeepWallColor);
+                DepthPreview.Deep(_root, y, length, h, StableHash(_locationId) + floor * 53, _locationId);   // 시안: 지하 앞 겹
                 var floorArt = ExplorationArt.Get("wall_floor_deep") != null;
                 if (floorArt)
                 {
