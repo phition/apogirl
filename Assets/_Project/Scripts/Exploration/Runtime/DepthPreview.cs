@@ -95,8 +95,10 @@ namespace ApoGirl.Exploration.Runtime
             }
         }
 
-        private static readonly Color DeepFloor = new Color(0.44f, 0.45f, 0.46f);
-        private static readonly Color DeepCeiling = new Color(0.25f, 0.26f, 0.27f);
+        private static readonly Color DeepFloor = new Color(0.7f, 0.71f, 0.74f);   // 늘 어두운 곳이라 밝게 둬야 실루엣이 읽힌다
+        private static readonly Color DeepCeiling = new Color(0.5f, 0.52f, 0.55f);
+        /// <summary>비상등 빛이 모서리에 살짝 닿은 선 (빛을 받지 않는 재질 — 어둠 속에서도 모양이 읽히게).</summary>
+        private static readonly Color DeepRim = new Color(0.07f, 0.1f, 0.085f, 1f);
         private static readonly Color SafetyYellow = new Color(0.62f, 0.5f, 0.12f);
 
         /// <summary>지역별 지하 물건: 실루엣으로 모양이 읽히는 것만.</summary>
@@ -124,6 +126,7 @@ namespace ApoGirl.Exploration.Runtime
             Block(column.transform, "Shaft", new Vector2(-width * 0.5f, bottom), new Vector2(width, top - bottom), Near);
             Block(column.transform, "Capital", new Vector2(-width * 0.8f, top - 0.3f), new Vector2(width * 1.6f, 0.3f), Near);
             Block(column.transform, "Foot", new Vector2(-width * 0.62f, bottom), new Vector2(width * 1.24f, 0.25f), Near);
+            Block(column.transform, "Rim", new Vector2(width * 0.5f - 2f / ExplorationArt.PixelsPerUnit, bottom + 0.25f), new Vector2(2f / ExplorationArt.PixelsPerUnit, top - bottom - 0.55f), DeepRim).sortingOrder = FgOrder + 1;
             Parallax(column, x, PillarParallax);
         }
 
@@ -135,6 +138,7 @@ namespace ApoGirl.Exploration.Runtime
             pipe.transform.SetParent(group, false);
             pipe.transform.localPosition = new Vector3(length * 0.5f, 0f, 0f);
             Block(pipe.transform, "Pipe", new Vector2(-length * 0.5f - 40f, pipeY), new Vector2(length + 80f, 0.2f), Near);
+            Block(pipe.transform, "PipeRim", new Vector2(-length * 0.5f - 40f, pipeY + 0.2f - 2f / ExplorationArt.PixelsPerUnit), new Vector2(length + 80f, 2f / ExplorationArt.PixelsPerUnit), DeepRim).sortingOrder = FgOrder + 1;
             for (var x = -length * 0.5f - 40f + 2f; x < length * 0.5f + 40f; x += 4.5f + (float)random.NextDouble() * 1.5f)
             {
                 Block(pipe.transform, "Hanger", new Vector2(x, pipeY + 0.2f), new Vector2(0.08f, CeilingDepth * 0.65f + 0.05f), Near);
@@ -285,7 +289,7 @@ namespace ApoGirl.Exploration.Runtime
             Parallax(go, x, PropParallax);
         }
 
-        private static void Block(Transform parent, string name, Vector2 position, Vector2 size, Color color)
+        private static SpriteRenderer Block(Transform parent, string name, Vector2 position, Vector2 size, Color color)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
@@ -299,6 +303,8 @@ namespace ApoGirl.Exploration.Runtime
             {
                 renderer.sharedMaterial = Unlit;
             }
+
+            return renderer;
         }
 
         private static void Parallax(GameObject go, float centerX, float factor)
