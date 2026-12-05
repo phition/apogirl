@@ -4281,6 +4281,12 @@ namespace ApoGirl.Exploration.Runtime
                 ToggleLook();
                 _hud?.ShowMessage(LookOn ? "exp.look_on" : "exp.look_off");
             }
+
+            // 시안: 앞 겹 실루엣(깊이감) 켜고 끄기
+            if (keyboard.f10Key.wasPressedThisFrame)
+            {
+                DepthPreview.On = !DepthPreview.On;
+            }
         }
 
         /// <summary>디버그 (F6): 무작위 아이템 하나를 배낭에.</summary>

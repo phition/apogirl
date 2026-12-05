@@ -242,6 +242,8 @@ namespace ApoGirl.Exploration.Runtime
                 Rect(root, "WallR", new Vector2(room.Width, 0f), new Vector2(0.3f, h), new Color(0.1f, 0.1f, 0.11f), -3);
             }
 
+            DepthPreview.Room(root, room.Width, h, StableHash(room.Door.RoomId + "/depth"));   // 시안: 앞 겹 실루엣
+
             // 복도 쪽 창문: 너머로 복도의 실루엣이 보인다
             foreach (var window in room.Template.Windows)
             {
@@ -595,6 +597,7 @@ namespace ApoGirl.Exploration.Runtime
                 }
 
                 ExplorationArt.Tiled(_root, "Corridor" + floor, _corridorWall, new Vector2(0f, y + 0.15f), new Vector2(length, h - 0.3f), -6, CorridorColor);
+                DepthPreview.Corridor(_root, y, length, h, StableHash(_locationId) + floor * 31);   // 시안: 앞 겹 실루엣
                 for (var x = 3f; x < length - 1f; x += 7f)
                 {
                     ExplorationArt.Place(_root, "Lamp", "prop_ceiling_lamp", new Vector2(x, y + h - 0.15f), -3, Vector2.zero, Color.clear);
