@@ -355,6 +355,7 @@ MonoBehaviour:
         Conscience: 0
         SetFlags:
         - DISTANCE_ROUTE
+        - TEACHER_APART
         ClearFlags: []
         AddClues: []
         EndingTags: []

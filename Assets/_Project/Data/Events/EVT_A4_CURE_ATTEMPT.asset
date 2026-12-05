@@ -155,7 +155,9 @@ MonoBehaviour:
         SetFlags:
         - CURE_ATTEMPTED
         - TEACHER_CURED
-        ClearFlags: []
+        ClearFlags:
+        - TEACHER_BEDRIDDEN
+        - TEACHER_APART
         AddClues: []
         EndingTags: []
         Npcs: []
@@ -281,6 +283,8 @@ MonoBehaviour:
         - TEACHER_CURED
         ClearFlags:
         - BLOOD_PACK
+        - TEACHER_BEDRIDDEN
+        - TEACHER_APART
         AddClues: []
         EndingTags: []
         Npcs: []
