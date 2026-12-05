@@ -14,9 +14,20 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>켜져 있는가 (F10).</summary>
         public static bool On = true;
 
+        /// <summary>앞쪽 바닥판 깊이·천장 띠 높이 (그림 화소 — 도트 격자에 맞춘다).</summary>
+        private const int FloorPx = 42;
+        private const int CeilingPx = 22;
+
         /// <summary>앞쪽 바닥판 깊이·천장 띠 높이 (유닛).</summary>
-        public const float FloorDepth = 1.15f;
-        public const float CeilingDepth = 0.6f;
+        public const float FloorDepth = FloorPx / ExplorationArt.PixelsPerUnit;
+        public const float CeilingDepth = CeilingPx / ExplorationArt.PixelsPerUnit;
+
+        /// <summary>주인공 발 자리 (월드). 앞 겹이 이 근처를 가리면 반투명해진다 — ExpeditionDirector가 매 프레임 채운다.</summary>
+        public static Vector3 Focus;
+
+        /// <summary>주인공 근처 앞 겹의 불투명도, 그 거리 (유닛).</summary>
+        public const float NearAlpha = 0.28f;
+        public const float NearRange = 1.2f;
 
         /// <summary>바닥판·천장 띠는 층 가리개(45) 바로 위, 앞 겹은 그보다 앞.</summary>
         private const int PlaneOrder = 46;
@@ -79,16 +90,9 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>앞쪽 바닥판(아래로 갈수록 가까워 어두워짐)·벽 밑 그늘·줄눈, 천장 띠.</summary>
         private static void Planes(Transform group, float x0, float width, float y, float h, Color floor, float seamGap)
         {
-            const int bands = 7;
             var top = y + 0.15f;   // 벽 밑(발 줄)부터: 바닥 슬래브의 검은 줄을 덮는다
-            for (var i = 0; i < bands; i++)
-            {
-                var t = i / (float)(bands - 1);
-                var c = Color.Lerp(floor, floor * 0.22f, t);
-                c.a = 1f;
-                var bandHeight = FloorDepth / bands;
-                Plane(group, "FrontFloor", new Vector2(x0, top - (i + 1) * bandHeight), new Vector2(width, bandHeight + 0.01f), c);
-            }
+            // 아래로 갈수록(가까울수록) 어두워지는 도트 디더 그러데이션 한 장
+            Gradient(group, "FrontFloor", FloorSprite, new Vector2(x0, top - FloorDepth), new Vector2(width, FloorDepth), floor);
 
             // 벽과 바닥이 만나는 곳의 그늘 한 줄
             Plane(group, "WallFoot", new Vector2(x0, top - 0.05f), new Vector2(width, 0.05f), floor * 0.5f);
@@ -105,12 +109,58 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             // 천장 띠: 천장 줄 위, 위로 갈수록 가까워 어두워짐
-            for (var i = 0; i < 4; i++)
+            Gradient(group, "CeilingBand", CeilingSprite, new Vector2(x0, y + h + 0.15f), new Vector2(width, CeilingDepth), Ceiling);
+        }
+
+        private static Sprite _floorSprite;
+        private static Sprite _ceilingSprite;
+
+        /// <summary>바닥판: 위(벽 밑) 밝음 → 아래(가까운 곳) 어두움.</summary>
+        private static Sprite FloorSprite => _floorSprite != null ? _floorSprite : _floorSprite = DitherRamp(FloorPx, 0.2f, 1f, "DepthFloorRamp");
+
+        /// <summary>천장 띠: 아래(천장 줄) 밝음 → 위(가까운 곳) 어두움.</summary>
+        private static Sprite CeilingSprite => _ceilingSprite != null ? _ceilingSprite : _ceilingSprite = DitherRamp(CeilingPx, 0.85f, 0.25f, "DepthCeilingRamp");
+
+        /// <summary>
+        /// 세로 그러데이션을 몇 단계 밝기로 줄이고 단계 사이를 4×4 베이어 디더로 메운 4화소 폭 타일 (점 필터 — 도트 격자 그대로).
+        /// bottom·top은 맨 아래·맨 위 화소의 밝기.
+        /// </summary>
+        private static Sprite DitherRamp(int height, float bottom, float top, string name)
+        {
+            const int levels = 6;
+            int[,] bayer = { { 0, 8, 2, 10 }, { 12, 4, 14, 6 }, { 3, 11, 1, 9 }, { 15, 7, 13, 5 } };
+            var tex = new Texture2D(4, height, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Repeat, name = name };
+            for (var py = 0; py < height; py++)
             {
-                var c = Color.Lerp(Ceiling, Ceiling * 0.3f, i / 3f);
-                c.a = 1f;
-                Plane(group, "CeilingBand", new Vector2(x0, y + h + 0.15f + i * CeilingDepth / 4f), new Vector2(width, CeilingDepth / 4f + 0.01f), c);
+                var v = Mathf.Lerp(bottom, top, py / (float)(height - 1));
+                var scaled = v * levels;
+                var low = Mathf.Floor(scaled);
+                for (var px = 0; px < 4; px++)
+                {
+                    var threshold = (bayer[py % 4, px] + 0.5f) / 16f;
+                    var level = scaled - low > threshold ? low + 1f : low;
+                    var g = Mathf.Clamp01(level / levels);
+                    tex.SetPixel(px, py, new Color(g, g, g, 1f));
+                }
             }
+
+            tex.Apply();
+            var sprite = Sprite.Create(tex, new Rect(0, 0, 4, height), Vector2.zero, ExplorationArt.PixelsPerUnit, 0, SpriteMeshType.FullRect);
+            sprite.name = name;
+            return sprite;
+        }
+
+        private static void Gradient(Transform group, string name, Sprite sprite, Vector2 position, Vector2 size, Color color)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(group, false);
+            go.transform.localPosition = position;
+            var renderer = ExplorationArt.Lit(go.AddComponent<SpriteRenderer>());
+            renderer.sprite = sprite;
+            renderer.drawMode = SpriteDrawMode.Tiled;
+            renderer.size = size;
+            renderer.color = color;
+            renderer.sortingOrder = PlaneOrder;
         }
 
         private static GameObject Plane(Transform parent, string name, Vector2 position, Vector2 size, Color color)
@@ -204,16 +254,39 @@ namespace ApoGirl.Exploration.Runtime
 
             var local = transform.parent.InverseTransformPoint(cam.transform.position);
             var show = DepthPreview.On && Bounds.Contains(new Vector2(local.x, local.y));
-            if (show == _shown && _renderers != null)
+            if (show != _shown || _renderers == null)
             {
-                return;
+                _shown = show;
+                _renderers = GetComponentsInChildren<SpriteRenderer>(true);
+                foreach (var renderer in _renderers)
+                {
+                    renderer.enabled = show;
+                }
             }
 
-            _shown = show;
-            _renderers = GetComponentsInChildren<SpriteRenderer>(true);
+            if (show)
+            {
+                FadeNearFocus();
+            }
+        }
+
+        /// <summary>앞 겹(기둥·소품)이 주인공 근처를 가리면 반투명하게 (화면에 보이는 자리 기준).</summary>
+        private void FadeNearFocus()
+        {
+            var focus = DepthPreview.Focus.x;
+            var step = Time.unscaledDeltaTime * 5f;
             foreach (var renderer in _renderers)
             {
-                renderer.enabled = show;
+                if (renderer == null || renderer.sortingOrder < 50)
+                {
+                    continue;   // 바닥판·천장 띠는 그대로
+                }
+
+                var bounds = renderer.bounds;
+                var near = focus > bounds.min.x - DepthPreview.NearRange && focus < bounds.max.x + DepthPreview.NearRange;
+                var c = renderer.color;
+                c.a = Mathf.MoveTowards(c.a, near ? DepthPreview.NearAlpha : 1f, step);
+                renderer.color = c;
             }
         }
     }

@@ -3622,6 +3622,8 @@ namespace ApoGirl.Exploration.Runtime
                 _playerRenderer.color = Blink(Hidden ? new Color(0.88f, 0.84f, 0.76f, 0.3f) : new Color(0.88f, 0.84f, 0.76f));
             }
 
+            DepthPreview.Focus = _player.position;   // 시안: 주인공 근처 앞 겹을 반투명하게
+
             var center = new Vector3(worldX, origin.y + 1.4f, 0f);
             if (_flashlight != null)
             {
