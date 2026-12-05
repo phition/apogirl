@@ -36,8 +36,9 @@ namespace ApoGirl.Exploration.Runtime
         private const float PillarParallax = -0.55f;
         private const float PropParallax = -0.4f;
 
-        private static readonly Color Near = new Color(0.035f, 0.035f, 0.045f, 1f);
-        private static readonly Color PropColor = new Color(0.06f, 0.06f, 0.075f, 1f);
+        // 빛을 받지 않으니 밤에는 주변보다 밝게 뜬다 — 거의 검정으로 (밤 복도 확인 2026-12-05)
+        private static readonly Color Near = new Color(0f, 0f, 0.005f, 1f);
+        private static readonly Color PropColor = new Color(0.012f, 0.012f, 0.018f, 1f);
         private static readonly Color CorridorFloor = new Color(0.62f, 0.56f, 0.47f);
         private static readonly Color RoomFloor = new Color(0.66f, 0.52f, 0.38f);
         private static readonly Color Ceiling = new Color(0.42f, 0.40f, 0.37f);
