@@ -119,7 +119,8 @@ MonoBehaviour:
           Amount: 1
         SleepDebt: 0
         Conscience: 0
-        SetFlags: []
+        SetFlags:
+        - EVE_PROMISE
         ClearFlags: []
         AddClues: []
         EndingTags: []

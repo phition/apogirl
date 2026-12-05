@@ -19,7 +19,7 @@ MonoBehaviour:
     Condition:
       WeekMin: 0
       WeekMax: 0
-      Days: 
+      Days: 010000000200000003000000i
       Phase: 2
       Seasons: 
       Month: 0
@@ -28,6 +28,7 @@ MonoBehaviour:
       ActionIds: []
       FlagsAll:
       - TEACHER_REINFECTED
+      - TEACHER_CONFESSED
       - DJ_CONTACT
       FlagsAny: []
       FlagsNone:

@@ -19,7 +19,7 @@ MonoBehaviour:
     Condition:
       WeekMin: 0
       WeekMax: 0
-      Days: 
+      Days: 030000000400000005000000i
       Phase: 2
       Seasons: 
       Month: 0

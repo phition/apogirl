@@ -19,7 +19,7 @@ MonoBehaviour:
     Condition:
       WeekMin: 0
       WeekMax: 0
-      Days: 
+      Days: 050000000600000007000000i
       Phase: 0
       Seasons: 
       Month: 0
@@ -28,6 +28,7 @@ MonoBehaviour:
       ActionIds: []
       FlagsAll:
       - TEACHER_REINFECTED
+      - TEACHER_CONFESSED
       FlagsAny: []
       FlagsNone:
       - NURSE_DIAGNOSIS

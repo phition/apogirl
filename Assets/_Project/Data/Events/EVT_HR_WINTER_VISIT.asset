@@ -27,9 +27,10 @@ MonoBehaviour:
       ActionCategories: 
       ActionIds: []
       FlagsAll:
-      - RINGLEADER_MET
       - FIRST_SNOW
-      FlagsAny: []
+      FlagsAny:
+      - RINGLEADER_MET
+      - RINGLEADER_RUMOR
       FlagsNone:
       - BULLY_RESCUED
       - HR_WINTER_VISIT
