@@ -945,7 +945,6 @@ namespace ApoGirl.Core.Definitions
             new ClubLikeDef { NpcId = "NPC_RINGLEADER", Activity = "SPORTS" },
             new ClubLikeDef { NpcId = "NPC_BYSTANDER", Activity = "SINGING" },
             new ClubLikeDef { NpcId = "NPC_SURVIVOR_A", Activity = "SINGING" },
-            new ClubLikeDef { NpcId = "NPC_WANDERER", Activity = "BOARDGAME" },
         };
 
         // ── 전력 = 유지력 (2026-11-22) ──

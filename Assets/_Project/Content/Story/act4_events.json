@@ -438,6 +438,9 @@
               "CURE_ATTEMPTED",
               "TEACHER_CURED"
             ],
+            "ClearFlags": [
+              "TEACHER_BEDRIDDEN"
+            ],
             "TeacherInfection": -100,
             "Hidden": [
               {
@@ -518,7 +521,8 @@
               }
             ],
             "ClearFlags": [
-              "BLOOD_PACK"
+              "BLOOD_PACK",
+              "TEACHER_BEDRIDDEN"
             ]
           },
           "OnFailure": {

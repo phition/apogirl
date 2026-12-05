@@ -27,7 +27,7 @@ tags: act3 night family
 파출소 옥상에서 강이 보였다. 다리 한가운데에 버스 두 대가 가로로 서 있었다. 누가 일부러 세운 자리였다.
 그 너머에 우리 아파트 단지가 있었다. 여기서는 동 번호가 안 읽혔다. 손가락으로 세었다. 왼쪽에서 셋째.
 칠 층. 베란다. 너무 멀어서 창문인지 그림자인지도 알 수 없었다.
-<<if flag("TEACHER_ISOLATED") || flag("TEACHER_LEFT_BEHIND")>>
+<<if flag("TEACHER_ISOLATED") || flag("TEACHER_APART") || flag("TEACHER_LEFT_BEHIND")>>
     돌아와서 아무에게도 말하지 않았다. 다리는 막혔고, 강변은 낮에도 밤에도 못 지나간다. 그건 내가 제일 잘 안다.
     가겠다는 게 아니었다. 그냥, 보였다. 집이.
 <<else>>
@@ -37,7 +37,7 @@ tags: act3 night family
     {name()}: 그냥… 보였다고요. 집이.
 <<endif>>
 -> 한참 운다 #choice:CRY
-    <<if flag("TEACHER_ISOLATED") || flag("TEACHER_LEFT_BEHIND")>>
+    <<if flag("TEACHER_ISOLATED") || flag("TEACHER_APART") || flag("TEACHER_LEFT_BEHIND")>>
         강 쪽 벽을 보고 앉아서 울었다. 벽 너머에 강이 있는 것처럼.
         보이는 데 있으면, 저쪽에서도 여기가 보인다. 불 하나 켜진 학교가. 그렇게 생각하기로 했다.
     <<else>>

@@ -809,7 +809,8 @@
           "Effect": {
             "TeacherReinfect": true,
             "SetFlags": [
-              "DISTANCE_ROUTE"
+              "DISTANCE_ROUTE",
+              "TEACHER_APART"
             ],
             "Hidden": [
               {
@@ -890,7 +891,8 @@
           "Effect": {
             "TeacherReinfect": true,
             "SetFlags": [
-              "DISTANCE_ROUTE"
+              "DISTANCE_ROUTE",
+              "TEACHER_APART"
             ],
             "Hidden": [
               {

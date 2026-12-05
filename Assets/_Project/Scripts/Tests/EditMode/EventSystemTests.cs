@@ -202,6 +202,60 @@ namespace ApoGirl.Tests.EditMode
             Assert.IsNotNull(EventScheduler.Pick(state, db, DayRest(1), new FixedRandom(0.0, 0.0)), "다음 주엔 초기화");
         }
 
+        private static EventContext NightRest(int day = 1) => new EventContext
+        {
+            Phase = DayPhase.Night, Day = day, ActionId = TestContent.RestDay, ActionCategory = ActionCategory.Rest,
+        };
+
+        private static EventDef DayCalendar(string id, int priority) => new EventDef
+        {
+            Id = id, Kind = EventKind.Calendar, Priority = priority,
+            Condition = new ConditionDef { Month = 3, DayOfMonth = 18, Phase = PhaseFilter.Day },   // 1주차 3일
+        };
+
+        [Test]
+        public void Scheduler_DayOnlyCalendarEvent_BumpedInDaySlot_GetsTheNightSlot()
+        {
+            var db = Db(new[] { DayCalendar("EVT_CAL", 50), Story("EVT_RETURN", 90, new ConditionDef { Phase = PhaseFilter.Day }) });
+            var state = TestContent.NewGame(db);
+
+            var day = EventScheduler.Pick(state, db, DayRest(3), new FixedRandom());
+            Assert.AreEqual("EVT_RETURN", day.Id, "낮 칸은 우선순위가 높은 이벤트가 가져간다");
+            EventResolver.Begin(state, day, DayRest(3), db.Balance, new StateDelta());
+
+            var night = EventScheduler.Pick(state, db, NightRest(3), new FixedRandom());
+            Assert.AreEqual("EVT_CAL", night?.Id, "밀린 날짜 이벤트는 같은 날 밤 칸에 뜬다");
+            EventResolver.Begin(state, night, NightRest(3), db.Balance, new StateDelta());
+
+            Assert.IsNull(EventScheduler.Pick(state, db, NightRest(3), new FixedRandom()), "한 번 뜬 뒤에는 다시 안 뜬다");
+        }
+
+        [Test]
+        public void Scheduler_CarriedCalendarEvent_OnlyThatDay_AndStillCompetesByPriority()
+        {
+            var db = Db(new[] { DayCalendar("EVT_CAL", 50), Story("EVT_NIGHT", 60, new ConditionDef { Phase = PhaseFilter.Night, Days = { 3 } }) });
+            var state = TestContent.NewGame(db);
+
+            Assert.IsNull(EventScheduler.Pick(state, db, NightRest(2), new FixedRandom()), "전날 밤에는 안 뜬다");
+            Assert.AreEqual("EVT_NIGHT", EventScheduler.Pick(state, db, NightRest(3), new FixedRandom()).Id, "밤 칸에서도 우선순위로 겨룬다");
+            Assert.IsNull(EventScheduler.Pick(state, db, NightRest(4), new FixedRandom()), "다음 날로는 넘어가지 않는다");
+            Assert.IsNull(EventScheduler.Pick(state, db, DayRest(4), new FixedRandom()));
+        }
+
+        [Test]
+        public void Scheduler_CarriedCalendarEvent_KeepsItsOtherConditions()
+        {
+            var flagged = DayCalendar("EVT_CAL", 50);
+            flagged.Condition.FlagsAll.Add("NEEDED");
+            var undated = Story("EVT_DAY_ONLY", 10, new ConditionDef { Phase = PhaseFilter.Day });
+            var db = Db(new[] { flagged, undated });
+            var state = TestContent.NewGame(db);
+
+            Assert.IsNull(EventScheduler.Pick(state, db, NightRest(3), new FixedRandom()), "다른 조건이 안 맞으면 안 뜨고, 날짜 없는 낮 이벤트는 넘어가지 않는다");
+            state.Flags.Add("NEEDED");
+            Assert.AreEqual("EVT_CAL", EventScheduler.Pick(state, db, NightRest(3), new FixedRandom())?.Id);
+        }
+
         [Test]
         public void Scheduler_WithoutRandomCandidates_DoesNotConsumeRandom()
         {

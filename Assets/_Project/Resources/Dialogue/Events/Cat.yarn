@@ -28,7 +28,7 @@ tags: cat
     이름이 있어야 할 것 같았다. 급식실 앞에서 만났으니까.
     {name()}: 급식. 너 이제 급식이야.
     급식은 대답 대신 하품을 했다.
-    <<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_LEFT_BEHIND")>>
+    <<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_APART") && !flag("TEACHER_LEFT_BEHIND")>>
         윤 선생님: 급식이라니. 작명 센스가… 아니다, 좋다. 잘 어울려.
     <<endif>>
 -> 오늘은 그냥 둔다 #choice:LEAVE

@@ -979,10 +979,6 @@
       "Image": "Events/evt_club_bond_senior"
     },
     {
-      "Event": "EVT_CLUB_BOND_WANDERER",
-      "Image": "Events/evt_club_bond_wanderer"
-    },
-    {
       "Event": "EVT_A1_TUTORIAL_DONE",
       "Image": "Events/evt_a1_tutorial_done"
     },

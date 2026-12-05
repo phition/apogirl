@@ -62,5 +62,5 @@
 
 ## 참고
 
-- `ASKED_TEACHER_LEG`·`MOCK_EXAM_*`·`SURVIVOR_A_*`는 M3 예시 이벤트(`Content/Events/m3_samples.json`)에서 켜진다. 이 이벤트들이 지금 게임에 그대로 남아야 하는지부터 본다.
+- `ASKED_TEACHER_LEG`·`MOCK_EXAM_*`는 M3 예시 이벤트(`Content/Events/m3_samples.json`)에서, `SURVIVOR_A_*`는 선배 만남 장면(2026-12-05에 `Content/Story/npc_senior.json`으로 옮김)에서 켜진다. 이 이벤트들이 지금 게임에 그대로 남아야 하는지부터 본다.
 - 깃발을 되살리면 지도를 다시 만들어 이 목록에서 빠지는지 확인한다.

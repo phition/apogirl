@@ -1,12 +1,4 @@
 {
-  "Npcs": [
-    {
-      "Id": "NPC_SURVIVOR_A",
-      "DefaultRole": "scout",
-      "StartAffinity": 0,
-      "StartTrust": 0
-    }
-  ],
   "Events": [
     {
       "Id": "EVT_CAL_MOCK_EXAM",
@@ -97,67 +89,6 @@
           "OnFailure": {
             "Resources": [ { "Resource": "Food", "Amount": -3 } ],
             "Vitals": [ { "Vital": "Hp", "Amount": -6 }, { "Vital": "Stress", "Amount": 5 } ]
-          }
-        }
-      ]
-    },
-    {
-      "Id": "EVT_NPC_SURVIVOR_A_01",
-      "Kind": "Story",
-      "Priority": 20,
-      "Condition": {
-        "WeekMin": 14,
-        "WeekMax": 20,
-        "ActionCategories": [ "Expedition" ],
-        "NpcStatuses": [ { "NpcId": "NPC_SURVIVOR_A", "Status": "Unknown" } ]
-      },
-      "OnShow": {
-        "Npcs": [ { "NpcId": "NPC_SURVIVOR_A", "SetStatus": "Met" } ]
-      },
-      "Choices": [
-        {
-          "Id": "INVITE",
-          "NextEventId": "EVT_NPC_SURVIVOR_A_02",
-          "Effect": {
-            "Npcs": [ { "NpcId": "NPC_SURVIVOR_A", "Affinity": 5, "Trust": 3 } ],
-            "Hidden": [ { "Hidden": "Humanity", "Amount": 2 } ],
-            "EndingTags": [ { "Tag": "TAG_COMMUNITY", "Amount": 1 } ]
-          }
-        },
-        {
-          "Id": "SHARE",
-          "Costs": [ { "Resource": "Food", "Amount": 2 } ],
-          "Effect": {
-            "Npcs": [ { "NpcId": "NPC_SURVIVOR_A", "Affinity": 3, "Trust": 1 } ],
-            "Hidden": [ { "Hidden": "Humanity", "Amount": 1 } ],
-            "SetFlags": [ "SURVIVOR_A_LEFT_WITH_FOOD" ]
-          }
-        },
-        {
-          "Id": "LEAVE",
-          "Effect": { "Conscience": 1,
-            "Hidden": [ { "Hidden": "Isolation", "Amount": 2 } ],
-            "SetFlags": [ "SURVIVOR_A_IGNORED" ]
-          }
-        }
-      ]
-    },
-    {
-      "Id": "EVT_NPC_SURVIVOR_A_02",
-      "Kind": "Story",
-      "Condition": { "WeekMin": 99 },
-      "Choices": [
-        {
-          "Id": "ACCEPT",
-          "Effect": {
-            "Npcs": [ { "NpcId": "NPC_SURVIVOR_A", "SetStatus": "Joined", "SetRole": "SCOUT", "Trust": 2 } ],
-            "Resources": [ { "Resource": "Intel", "Amount": 2 } ]
-          }
-        },
-        {
-          "Id": "DECLINE",
-          "Effect": {
-            "Npcs": [ { "NpcId": "NPC_SURVIVOR_A", "SetStatus": "Left", "Affinity": -2 } ]
           }
         }
       ]

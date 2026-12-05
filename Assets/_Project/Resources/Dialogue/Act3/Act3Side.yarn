@@ -173,7 +173,7 @@ tags: act3 calendar
     <<else>>
         국어 영역 1번부터. 반도 못 풀었지만, 끝까지 앉아 있었다. 100분 동안.
     <<endif>>
-<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_LEFT_BEHIND")>>
+<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_APART") && !flag("TEACHER_LEFT_BEHIND")>>
     돌아와서 이야기하자 선생님이 창밖을 보았다.
     <<if exam_score() >= 80>>
         윤 선생님: {exam_score()}점? 잠깐, 시험지 좀 줘 봐. …진짜네.
@@ -231,11 +231,11 @@ tags: act3 night teacher
 title: EVT_TALK_11
 tags: act3 night teacher
 ---
-<<if flag("TEACHER_ISOLATED")>>
+<<if flag("TEACHER_ISOLATED") || flag("TEACHER_APART")>>
     방송실 문 아래 틈으로 종이 한 장이 밀려 나왔다. 문 너머에서 선생님이 말했다.
 <<endif>>
 윤 선생님: 수업 계획을 세웠다. 남은 주 수에 맞춰서.
-<<if flag("TEACHER_ISOLATED")>>
+<<if flag("TEACHER_ISOLATED") || flag("TEACHER_APART")>>
     종이에 주차별 단원이 적혀 있었다. 마지막 줄에는 '마지막 수업 — 주제 자유'.
 <<else>>
     칠판에 주차별 단원이 적혀 있었다. 마지막 줄에는 '마지막 수업 — 주제 자유'.

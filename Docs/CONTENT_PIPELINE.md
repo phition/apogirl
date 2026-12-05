@@ -36,6 +36,7 @@ SO 에셋과 문자열 테이블은 생성물이라 직접 고치지 않는다.
   - 밤 휴식 대화: `"Phase": "Night"`, `"ActionCategories": ["Rest"]`
   - 탐험 직후: `"ActionCategories": ["Expedition"]`
 - **학사력**: `"Month"`·`"DayOfMonth"`로 지정한다. 1주차 1일은 3월 16일이다(`BalanceConfig.StartMonth/StartDayOfMonth`). 48주차가 2월이다.
+  - 그날에만 맞는 조건이라, 그 칸에서 우선순위가 더 높은 이벤트에 밀리면 사라진다. 다만 **낮 전용(`"Phase": "Day"`) 1회성 날짜 이벤트**는 같은 날 밤 칸에서 한 번 더 겨룬다(`EventScheduler.IsCarriedCalendar`, 2026-12-05 — 행동 조건이 붙은 것은 제외). 칸 제한이 없으면 원래 낮·밤 두 번 겨루고, 밤 전용은 넘길 칸이 없다.
 - **1회성·반복**: `Once` 기본값은 true다. 반복 이벤트는 `"Once": false`와 `CooldownWeeks`를 함께 쓴다.
 - **선택지**
   - `Condition`이 맞지 않으면 숨긴다. `Costs`를 낼 수 없으면 비활성으로 보인다.

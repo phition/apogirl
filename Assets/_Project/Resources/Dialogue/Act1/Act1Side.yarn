@@ -159,7 +159,7 @@ tags: calendar
 title: EVT_CAL_BIRTHDAY
 tags: calendar
 ---
-<<if flag("TEACHER_ISOLATED")>>
+<<if flag("TEACHER_ISOLATED") || flag("TEACHER_APART")>>
     아침에 일어나니 격리한 교실 문틈으로 쪽지 한 장이 밀려 나와 있었다. 글씨가 많이 떨렸다.
     '생일 축하해. 문은 열지 말고, 대신 크게 말해 줘. 다 들려. — 윤'
     문 앞에 앉아 큰 소리로 고맙다고 말했다. 문 너머에서 작게 웃는 소리가 났다.
@@ -314,7 +314,7 @@ tags: crisis
     <<if flag("TEACHER_LEFT_BEHIND")>>
         선생님을 부르려다, 이제 부를 사람이 없다는 걸 떠올렸다.
         대신 선생님이 하던 말을 소리 내어 따라 했다. 문 열려 있어. 봐, 열려 있지?
-    <<elseif flag("TEACHER_ISOLATED")>>
+    <<elseif flag("TEACHER_ISOLATED") || flag("TEACHER_APART")>>
         닫힌 문 너머로 작게 불렀다. 대답은 금방 왔다.
         윤 선생님: …응. 여기 있어. 문은 닫혀 있어도, 나는 여기 있어.
     <<elseif flag("TEACHER_BEDRIDDEN")>>

@@ -306,7 +306,7 @@ tags: act1 story
 -> 약품만 챙긴다 #choice:SUPPLIES
     붕대와 소독약을 가방에 넣었다. 파일은 그대로 두었다.
     쪽지에게 속으로 미안하다고 했다. 지금은 선생님 다리에 감을 붕대가 먼저였다.
-<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_LEFT_BEHIND")>>
+<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_APART") && !flag("TEACHER_LEFT_BEHIND")>>
     돌아와서 보건실 이야기를 하자 선생님이 잠깐 웃었다.
     윤 선생님: 아래 칸은 내가 먼저 다녀갔어. 손이 거기까지밖에 안 닿더라.
 <<endif>>
@@ -439,7 +439,7 @@ tags: act1 night
 다음 날 아침, 교문 옆 게시판에 공책 한 장을 붙였다. 3월 급식 식단표 위에, 비 맞지 않게 비닐을 덮어서.
 '아빠. 나 여기 있어. 본관 1층. 낮에 와. 밤에는 오지 마.'
 쓰고 나서 한 줄을 더 썼다. '김치찌개 먹고 싶어.'
-<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_LEFT_BEHIND")>>
+<<if !flag("TEACHER_ISOLATED") && !flag("TEACHER_APART") && !flag("TEACHER_LEFT_BEHIND")>>
     윤 선생님: 밖에서 보이는 자리라 조심은 해야 해. …그래도 붙여 두자. 아버님이 오시면 제일 먼저 볼 자리니까.
 <<endif>>
 ===

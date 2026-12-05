@@ -11,6 +11,7 @@ namespace ApoGirl.Core.Events
     /// <summary>
     /// 슬롯이 끝날 때 일어날 이벤트를 고른다.
     /// 1) 스토리·학사력·밤 이벤트: 조건이 맞는 것 중 우선순위가 가장 높은 하나.
+    ///    낮 전용 날짜 이벤트가 낮에 못 떴으면 그날 밤 칸에 한 번 더 후보가 된다 (<see cref="IsCarriedCalendar"/>).
     /// 2) 없으면 랜덤·위기 이벤트: 빈도 상한(하루·주) 이내에서 확률로 굴리고 가중치 추첨.
     /// 랜덤 후보가 없으면 난수를 쓰지 않는다 (기존 난수열 보존).
     /// </summary>
@@ -31,7 +32,8 @@ namespace ApoGirl.Core.Events
                     continue;
                 }
 
-                if (!IsAvailable(state, ev) || !ConditionEvaluator.IsMet(state, ev.Condition, context, balance))
+                if (!IsAvailable(state, ev)
+                    || (!ConditionEvaluator.IsMet(state, ev.Condition, context, balance) && !IsCarriedCalendar(state, ev, context, balance)))
                 {
                     continue;
                 }
@@ -62,6 +64,29 @@ namespace ApoGirl.Core.Events
             }
 
             return WeightedPick(randoms, random);
+        }
+
+        /// <summary>
+        /// 낮 칸에만 뜨는 날짜 이벤트(수능날·시험·체육대회 등)가 그날 낮에 뜨지 못했으면 같은 날 밤 칸에 한 번 더 후보가 된다.
+        /// 날짜 조건은 그날에만 맞아서, 낮 칸에서 우선순위가 더 높은 이벤트에 밀리면 그 판에서 사라지기 때문이다 (사용자 결정 2026-12-05).
+        /// 밤에도 우선순위로 겨루니 다른 이벤트의 차례는 그대로다. 1회성이고 행동 조건이 없는 것만.
+        /// </summary>
+        public static bool IsCarriedCalendar(GameState state, EventDef ev, EventContext context, BalanceConfig balance)
+        {
+            var condition = ev.Condition;
+            if (context == null || context.Phase != DayPhase.Night || condition == null || condition.Phase != PhaseFilter.Day)
+            {
+                return false;
+            }
+
+            if (!ev.Once || ev.IsRandom || condition.Month <= 0 || condition.DayOfMonth <= 0
+                || condition.ActionIds.Count > 0 || condition.ActionCategories.Count > 0)
+            {
+                return false;
+            }
+
+            var day = new EventContext { Phase = DayPhase.Day, Day = context.Day, ActionId = context.ActionId, ActionCategory = context.ActionCategory };
+            return ConditionEvaluator.IsMet(state, condition, day, balance);
         }
 
         /// <summary>1회성·쿨다운 검사.</summary>
