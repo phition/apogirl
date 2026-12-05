@@ -3434,6 +3434,18 @@ namespace ApoGirl.Exploration.Runtime
             MoveTo(_corridors[floor], x);
         }
 
+        /// <summary>디버그: 방 안의 x 자리로 옮긴다 (캡처용, 방 번호는 Rooms 차례).</summary>
+        public void DebugMoveToRoom(int index, float x)
+        {
+            if (index < 0 || index >= _rooms.Count)
+            {
+                return;
+            }
+
+            _log.DebugUsed = true;
+            MoveTo(_rooms[index], x);
+        }
+
         /// <summary>디버그: 후처리·빛 기둥 켜고 끄기 (전후 비교·캡처용).</summary>
         public void ToggleLook()
         {
