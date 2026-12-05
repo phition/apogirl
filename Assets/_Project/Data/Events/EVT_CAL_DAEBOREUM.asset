@@ -121,7 +121,8 @@ MonoBehaviour:
           Amount: 2
         SleepDebt: 0
         Conscience: 0
-        SetFlags: []
+        SetFlags:
+        - DAEBOREUM_WISH
         ClearFlags: []
         AddClues: []
         EndingTags: []

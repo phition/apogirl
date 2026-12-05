@@ -17,9 +17,9 @@ MonoBehaviour:
     Id: EVT_BY_05_FAREWELL
     Kind: 2
     Condition:
-      WeekMin: 50
+      WeekMin: 48
       WeekMax: 0
-      Days: 
+      Days: 0300000005000000i
       Phase: 2
       Seasons: 
       Month: 0
@@ -124,7 +124,8 @@ MonoBehaviour:
           Amount: 2
         SleepDebt: 0
         Conscience: 0
-        SetFlags: []
+        SetFlags:
+        - BY_FRIEND
         ClearFlags: []
         AddClues: []
         EndingTags: []

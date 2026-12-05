@@ -30,7 +30,8 @@ MonoBehaviour:
       - DJ_CONTACT
       - RESCUE_ANNOUNCED
       FlagsAny: []
-      FlagsNone: []
+      FlagsNone:
+      - UBC_LAST_SHOW
       CluesAll: []
       Checks: []
       AnyChecks: []

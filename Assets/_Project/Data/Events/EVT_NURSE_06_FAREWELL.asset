@@ -17,9 +17,9 @@ MonoBehaviour:
     Id: EVT_NURSE_06_FAREWELL
     Kind: 2
     Condition:
-      WeekMin: 50
+      WeekMin: 46
       WeekMax: 0
-      Days: 
+      Days: 0200000005000000i
       Phase: 2
       Seasons: 
       Month: 0

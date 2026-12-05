@@ -17,9 +17,9 @@ MonoBehaviour:
     Id: EVT_HR_05_FAREWELL
     Kind: 2
     Condition:
-      WeekMin: 50
+      WeekMin: 49
       WeekMax: 0
-      Days: 
+      Days: 0200000004000000i
       Phase: 2
       Seasons: 
       Month: 0
