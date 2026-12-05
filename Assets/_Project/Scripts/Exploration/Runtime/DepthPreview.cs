@@ -61,7 +61,7 @@ namespace ApoGirl.Exploration.Runtime
         {
             var group = Group(parent, "Depth_Room", new Rect(-20f, -0.2f, width + 40f, h + 0.4f));
             var random = new System.Random(seed);
-            Planes(group, -2.5f, width + 5f, 0f, h, RoomFloor, 1.6f);
+            Planes(group, -2.3f, width + 4.6f, 0f, h, RoomFloor, 1.6f);   // 1점 투시 방의 옆벽 바깥 끝에 맞춤
             for (var x = 2.5f + (float)random.NextDouble() * 2f; x < width - 1.5f; x += 4.5f + (float)random.NextDouble() * 3f)
             {
                 Prop(group, RoomProps[random.Next(RoomProps.Length)], x, 0f, random);
