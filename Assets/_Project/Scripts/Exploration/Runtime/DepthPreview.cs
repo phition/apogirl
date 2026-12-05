@@ -27,9 +27,9 @@ namespace ApoGirl.Exploration.Runtime
 
         private static readonly Color Near = new Color(0.035f, 0.035f, 0.045f, 1f);
         private static readonly Color PropColor = new Color(0.06f, 0.06f, 0.075f, 1f);
-        private static readonly Color CorridorFloor = new Color(0.30f, 0.27f, 0.23f);
-        private static readonly Color RoomFloor = new Color(0.34f, 0.27f, 0.20f);
-        private static readonly Color Ceiling = new Color(0.16f, 0.155f, 0.15f);
+        private static readonly Color CorridorFloor = new Color(0.62f, 0.56f, 0.47f);
+        private static readonly Color RoomFloor = new Color(0.66f, 0.52f, 0.38f);
+        private static readonly Color Ceiling = new Color(0.42f, 0.40f, 0.37f);
 
         /// <summary>실루엣으로도 모양이 읽히는 것들.</summary>
         private static readonly string[] CorridorProps = { "decor_plant", "decor_chair_fallen", "decor_trashbin", "decor_extinguisher", "decor_bucket", "decor_cones", "decor_stool" };
@@ -80,18 +80,18 @@ namespace ApoGirl.Exploration.Runtime
         private static void Planes(Transform group, float x0, float width, float y, float h, Color floor, float seamGap)
         {
             const int bands = 7;
-            var top = y - 0.15f;
+            var top = y + 0.15f;   // 벽 밑(발 줄)부터: 바닥 슬래브의 검은 줄을 덮는다
             for (var i = 0; i < bands; i++)
             {
                 var t = i / (float)(bands - 1);
-                var c = Color.Lerp(floor, floor * 0.28f, t);
+                var c = Color.Lerp(floor, floor * 0.22f, t);
                 c.a = 1f;
                 var bandHeight = FloorDepth / bands;
                 Plane(group, "FrontFloor", new Vector2(x0, top - (i + 1) * bandHeight), new Vector2(width, bandHeight + 0.01f), c);
             }
 
             // 벽과 바닥이 만나는 곳의 그늘 한 줄
-            Plane(group, "WallFoot", new Vector2(x0, top - 0.06f), new Vector2(width, 0.06f), floor * 0.45f);
+            Plane(group, "WallFoot", new Vector2(x0, top - 0.05f), new Vector2(width, 0.05f), floor * 0.5f);
 
             var seams = new GameObject("FloorSeams");
             seams.transform.SetParent(group, false);
@@ -123,7 +123,7 @@ namespace ApoGirl.Exploration.Runtime
         private static void Pillar(Transform group, float x, float y, float h)
         {
             const float width = 0.7f;
-            var bottom = y - 0.15f - FloorDepth;
+            var bottom = y + 0.15f - FloorDepth;
             var top = y + h + 0.15f + CeilingDepth;
             var pillar = new GameObject("FgPillar");
             pillar.transform.SetParent(group, false);
@@ -144,7 +144,7 @@ namespace ApoGirl.Exploration.Runtime
 
             var go = new GameObject("FgProp_" + key);
             go.transform.SetParent(group, false);
-            go.transform.localPosition = new Vector3(x, y - 0.15f - FloorDepth * (0.75f + (float)random.NextDouble() * 0.2f), 0f);
+            go.transform.localPosition = new Vector3(x, y + 0.15f - FloorDepth * (0.75f + (float)random.NextDouble() * 0.2f), 0f);
             go.transform.localScale = new Vector3(random.Next(2) == 0 ? 1.5f : -1.5f, 1.5f, 1f);
             var renderer = go.AddComponent<SpriteRenderer>();
             renderer.sprite = sprite;
