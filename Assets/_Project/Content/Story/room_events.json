@@ -1,7 +1,5 @@
 {
   "Events": [
-    { "Id": "EVT_SYS_ROOM_OFFICE", "Kind": "Story", "Priority": 30,
-      "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "ActionIds": [ "ACT_EXP_DAY_SCHOOL", "ACT_EXP_NIGHT_SCHOOL" ], "FlagsAll": [ "SEARCHED_OFFICE" ] } },
 
     { "Id": "EVT_ROOM_SCIENCE_OPEN", "Kind": "Story", "Priority": 58,
       "Condition": { "WeekMin": 2, "Days": [ 7 ], "Phase": "Night", "FlagsAll": [ "SEARCHED_SCIENCE" ], "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ],

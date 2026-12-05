@@ -113,10 +113,7 @@
         { "Id": "SKIP", "Effect": { "Stats": [ { "Stat": "Willpower", "Amount": 1 } ] } }
       ] },
     { "Id": "EVT_CAL_LIBERATION", "Kind": "Calendar", "Priority": 54, "Condition": { "Month": 8, "DayOfMonth": 15 },
-      "OnShow": { "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 1 } ] } },
+      "OnShow": { "Hidden": [ { "Hidden": "Hope", "Amount": 1 } ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 1 } ] } }
 
-    { "Id": "EVT_RND_A2_TROPICAL_NIGHT", "Kind": "Random", "Priority": 0, "Once": false, "CooldownWeeks": 4, "Weight": 1,
-      "Condition": { "Phase": "Night", "Seasons": [ "Summer" ] },
-      "OnShow": { "Vitals": [ { "Vital": "Fatigue", "Amount": 3 }, { "Vital": "Hydration", "Amount": -5 } ] } }
   ]
 }

@@ -175,12 +175,18 @@ tags: act2 night teacher cure
 title: EVT_RND_A2_MOSQUITO
 tags: act2 random
 ---
-<<if seen("EVT_RND_A2_MOSQUITO") % 3 == 1>>
+<<if seen("EVT_RND_A2_MOSQUITO") % 5 == 1>>
     밤새 모기가 귓가에서 앵앵거렸다.
     불을 켜면 사라지고, 끄면 다시 왔다.
-<<elseif seen("EVT_RND_A2_MOSQUITO") % 3 == 2>>
+<<elseif seen("EVT_RND_A2_MOSQUITO") % 5 == 2>>
+    열대야였다. 창문을 열면 모기가, 닫으면 숨이 막혔다.
+    젖은 수건을 목에 두르고 바닥에 누웠다. 시멘트 바닥만 조금 서늘했다.
+<<elseif seen("EVT_RND_A2_MOSQUITO") % 5 == 3>>
     자다가 내 뺨을 내가 때렸다. 손바닥에는 아무것도 없었다.
     윤 선생님: 잡았어? …못 잡았구나. 소리로 알아.
+<<elseif seen("EVT_RND_A2_MOSQUITO") % 5 == 4>>
+    밤인데도 더위가 식지 않았다. 창문을 다 열어 두었더니 바람보다 모기가 먼저 들어왔다.
+    누가 부채질하는 소리만 밤새 이어졌다.
 <<else>>
     빗물 받아 둔 통에 장구벌레가 생겼다. 그날 밤부터 모기가 두 배로 늘었다.
     정수하기 전에 뚜껑부터 덮자고, 일기장 맨 위에 적었다.
@@ -193,6 +199,9 @@ tags: act2 random
 -> 그냥 참는다 #choice:ENDURE
     아침에 일어나니 팔에 열두 군데를 물려 있었다. 셌다.
     {name()}: 비상식량 평가에 하나 추가. 나. 모기 기준 별 다섯 개.
+    <<if seen("EVT_RND_A2_MOSQUITO") > 3>>
+        여름이 끝나긴 할까. 그런 생각을 하다 보면 아침이 왔다.
+    <<endif>>
 ===
 
 title: EVT_RND_A2_GENERATOR

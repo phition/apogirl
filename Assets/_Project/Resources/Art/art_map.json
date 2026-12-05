@@ -275,20 +275,8 @@
       "Image": "Events/evt_a4_night_before"
     },
     {
-      "Event": "EVT_SYS_ROOM_NURSE",
-      "Image": "Backgrounds/bg_infirmary"
-    },
-    {
-      "Event": "EVT_SYS_ROOM_SCIENCE",
-      "Image": "Backgrounds/bg_science"
-    },
-    {
       "Event": "EVT_SYS_ROOM_BROADCAST",
       "Image": "Backgrounds/bg_broadcast"
-    },
-    {
-      "Event": "EVT_SYS_ROOM_OFFICE",
-      "Image": "Backgrounds/bg_staffroom"
     },
     {
       "Event": "EVT_ROOM_SCIENCE_OPEN",
@@ -1304,10 +1292,6 @@
       "Image": "Events/evt_favorite_found"
     },
     {
-      "Event": "EVT_RND_A2_TROPICAL_NIGHT",
-      "Image": "Events/evt_rnd_a2_tropical_night"
-    },
-    {
       "Event": "EVT_RND_RATS",
       "Image": "Events/evt_rnd_rats"
     },
@@ -1322,10 +1306,6 @@
     {
       "Event": "EVT_TALK_08",
       "Image": "Events/evt_talk_08"
-    },
-    {
-      "Event": "EVT_RND_A3_REQUEST",
-      "Image": "Events/evt_a3_radio"
     },
     {
       "Event": "EVT_RND_A4_GREETING",

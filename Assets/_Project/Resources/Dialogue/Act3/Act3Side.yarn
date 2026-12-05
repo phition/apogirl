@@ -167,6 +167,11 @@ tags: act3 calendar
     맨 끝 책상의 수험표에는 사진 옆에 작은 별 스티커가 붙어 있었다. 행운을 빌어 준 누군가가 있었던 것이다.
 -> 남아 있던 시험지를 풀어 본다 #choice:SOLVE
     연필을 깎아 책상 위에 올려놓았다. 감독관도 종소리도 없지만, 1교시 국어 영역부터.
+    <<if flag("MOCK_EXAM_TORN")>>
+        봄에는 첫 모의고사 시험지를 찢었다. 오늘은 찢지 않기로 했다.
+    <<elseif flag("MOCK_EXAM_SOLVED")>>
+        봄에 창고에서 첫 모의고사를 풀던 날처럼, 시간을 쟀다.
+    <<endif>>
     <<mock_exam>>
     <<if exam_score() >= 0>>
         다섯 교시를 끝까지 앉아 있었다. 혼자 채점해 보니 {exam_score()}점.
@@ -315,32 +320,6 @@ tags: act3 random
     <<if seen("EVT_RND_A3_COLD_NIGHT") > 2>>
         난로 앞자리 규칙이 생겼다. 가장 늦게 들어온 사람이 제일 앞.
     <<endif>>
-===
-
-title: EVT_RND_A3_REQUEST
-tags: act3 random radio
----
-<<if seen("EVT_RND_A3_REQUEST") % 3 == 1>>
-    DJ: 오늘은 신청곡 받습니다. 3번 채널, 아무나.
-    DJ: 조건은 하나. 슬픈 노래는 안 돼요. 요즘은 다들 충분히 슬프니까.
-<<elseif seen("EVT_RND_A3_REQUEST") % 3 == 2>>
-    DJ: 신청곡 시간이에요. 지난주엔 신호가 세 군데서 왔어요. 세 군데나요.
-    DJ: 이 도시에 아직 노래 듣는 사람이 셋 이상 있다는 거예요. 오늘의 좋은 소식.
-<<else>>
-    DJ: 오늘은 신청곡 대신 신청 사연도 받아요. 노래가 기억 안 나면 제목만 말해도 돼요.
-    DJ: 제가 불러 드릴게요. …못 불러도 웃지 마세요.
-<<endif>>
--> 신청곡을 보낸다 #choice:REQUEST
-    {name()}: 새벽고등학교요. 아무 노래나… 신나는 걸로요.
-    <<if seen("EVT_RND_A3_REQUEST") > 1>>
-        DJ: 또 새벽고! 단골 생겼네. 오늘도 신나는 걸로 갑니다.
-    <<else>>
-        DJ: 새벽고! 반가워요. 오늘 밤은 이 노래로 갑니다.
-    <<endif>>
-    지직거리는 노래에 맞춰 누군가 발로 박자를 맞췄다.
--> 전력을 아끼려고 끈다 #choice:SKIP
-    무전기 불이 꺼지자 교실이 조용해졌다.
-    끄기 직전, DJ가 누군가의 신청곡 제목을 읽는 게 들렸다. 끝까지 듣지 못했다.
 ===
 
 title: EVT_RND_A3_TRACKS

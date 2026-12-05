@@ -241,20 +241,3 @@ tags: calendar summer
 <<endif>>
 ===
 
-title: EVT_RND_A2_TROPICAL_NIGHT
-tags: act2 random summer
----
-<<if seen("EVT_RND_A2_TROPICAL_NIGHT") % 3 == 1>>
-    열대야였다. 창문을 열면 모기가, 닫으면 숨이 막혔다.
-    젖은 수건을 목에 두르고 바닥에 누웠다. 시멘트 바닥만 조금 서늘했다.
-<<elseif seen("EVT_RND_A2_TROPICAL_NIGHT") % 3 == 2>>
-    밤인데도 더위가 식지 않았다. 누가 부채질하는 소리만 밤새 이어졌다.
-    새벽녘에야 바람이 한 줄기 들어왔다. 그 바람에 다들 한꺼번에 잠들었다.
-<<else>>
-    너무 더워서 급식실 스테인리스 조리대에 등을 대고 누웠다. 쇠가 차가워서, 그것만으로 살 것 같았다.
-    윤 선생님: 내일 아침에 다 같이 등 배기겠다.
-<<endif>>
-<<if seen("EVT_RND_A2_TROPICAL_NIGHT") > 2>>
-    여름이 끝나긴 할까. 그런 생각을 하다 보면 아침이 왔다.
-<<endif>>
-===

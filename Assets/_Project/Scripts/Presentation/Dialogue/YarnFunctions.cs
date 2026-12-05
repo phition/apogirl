@@ -44,6 +44,7 @@ namespace ApoGirl.Presentation.Dialogue
                 ["illness"] = _ => Illness(),
                 ["ill"] = p => Ill(Str(p, 0)),
                 ["ill_cost"] = _ => (float)IllCost(),
+                ["powered"] = p => Powered(Str(p, 0)),
             };
 
         private static GameState State => GameApp.Session?.State;
@@ -190,6 +191,14 @@ namespace ApoGirl.Presentation.Dialogue
         {
             var balance = GameApp.Session?.Definitions?.Balance;
             return State != null && balance != null ? IllnessRules.MedicineCost(State, balance) : 0;
+        }
+
+        /// <summary>이 전기 기기가 지금 켜져 있는지 (예: powered("CONSOLE") — 방송 콘솔이 꺼진 밤에는 듣기만 한다).</summary>
+        [YarnFunction("powered")]
+        public static bool Powered(string applianceId)
+        {
+            var balance = GameApp.Session?.Definitions?.Balance;
+            return State != null && balance != null && PowerRules.IsPowered(State, balance, applianceId ?? "");
         }
 
         private static string Str(IConvertible[] parameters, int index)

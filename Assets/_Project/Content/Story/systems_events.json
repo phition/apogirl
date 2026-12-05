@@ -23,12 +23,8 @@
     { "Id": "EVT_SYS_STORAGE_NIGHT", "Kind": "Night", "Priority": 46,
       "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "Phase": "Night", "FlagsAll": [ "STAYED_STORAGE" ] } },
 
-    { "Id": "EVT_SYS_ROOM_NURSE", "Kind": "Story", "Priority": 30,
-      "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "ActionIds": [ "ACT_EXP_DAY_SCHOOL", "ACT_EXP_NIGHT_SCHOOL" ], "FlagsAll": [ "SEARCHED_NURSE" ] } },
     { "Id": "EVT_SYS_ROOM_HOMEEC", "Kind": "Story", "Priority": 30,
       "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "ActionIds": [ "ACT_EXP_DAY_SCHOOL", "ACT_EXP_NIGHT_SCHOOL" ], "FlagsAll": [ "SEARCHED_HOMEEC" ] } },
-    { "Id": "EVT_SYS_ROOM_SCIENCE", "Kind": "Story", "Priority": 30,
-      "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "ActionIds": [ "ACT_EXP_DAY_SCHOOL", "ACT_EXP_NIGHT_SCHOOL" ], "FlagsAll": [ "SEARCHED_SCIENCE" ] } },
     { "Id": "EVT_SYS_ROOM_COMPUTER", "Kind": "Story", "Priority": 30,
       "Condition": { "WeekMax": 39, "FlagsNone": [ "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND" ], "ActionIds": [ "ACT_EXP_DAY_SCHOOL", "ACT_EXP_NIGHT_SCHOOL" ], "FlagsAll": [ "SEARCHED_COMPUTER" ] } },
     { "Id": "EVT_SYS_ROOM_MUSIC", "Kind": "Story", "Priority": 30,

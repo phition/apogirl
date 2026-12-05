@@ -174,6 +174,12 @@
     { "Id": "EVT_A1_REVIEW", "Kind": "Story", "Priority": 100, "ReviewAct": 1, "ReviewFromWeek": 1, "Condition": { "WeekMin": 13, "WeekMax": 13, "Days": [ 7 ], "Phase": "Night" },
       "OnShow": { "SetFlags": [ "ACT1_DONE" ] } },
 
+    { "Id": "EVT_CAL_MOCK_EXAM", "Kind": "Calendar", "Priority": 50, "Condition": { "Month": 3, "DayOfMonth": 26, "Phase": "Day" },
+      "OnShow": { "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 1 } ] },
+      "Choices": [
+        { "Id": "SOLVE", "Effect": { "Stats": [ { "Stat": "Intellect", "Amount": 1 } ], "Vitals": [ { "Vital": "Stress", "Amount": 2 } ], "SetFlags": [ "MOCK_EXAM_SOLVED" ] } },
+        { "Id": "TEAR", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -6 } ], "Hidden": [ { "Hidden": "Hope", "Amount": -1 } ], "SetFlags": [ "MOCK_EXAM_TORN" ] } }
+      ] },
     { "Id": "EVT_CAL_MIDTERM", "Kind": "Calendar", "Priority": 50, "Condition": { "Month": 4, "DayOfMonth": 27, "Phase": "Day" },
       "Choices": [
         { "Id": "TEST", "Effect": { "Stats": [ { "Stat": "Intellect", "Amount": 1 }, { "Stat": "Willpower", "Amount": 1 } ], "Vitals": [ { "Vital": "Stress", "Amount": 2 } ] } },
@@ -192,6 +198,11 @@
     { "Id": "EVT_CAL_BIRTHDAY", "Kind": "Calendar", "Priority": 80, "Condition": { "IsBirthday": true },
       "OnShow": { "Hidden": [ { "Hidden": "Hope", "Amount": 2 } ], "Vitals": [ { "Vital": "Stress", "Amount": -10 } ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 4 } ] } },
 
+    { "Id": "EVT_NIGHT_TEACHER_TALK_01", "Kind": "Night", "Priority": 10, "Condition": { "WeekMin": 1, "Phase": "Night", "ActionCategories": [ "Rest" ], "Days": [ 2, 3, 4, 5, 6 ] },
+      "Choices": [
+        { "Id": "ASK", "Effect": { "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 3 } ], "Hidden": [ { "Hidden": "Isolation", "Amount": -2 } ], "SetFlags": [ "ASKED_TEACHER_LEG" ] } },
+        { "Id": "FINE", "Effect": { "Hidden": [ { "Hidden": "Isolation", "Amount": 1 } ], "Vitals": [ { "Vital": "Stress", "Amount": -3 } ] } }
+      ] },
     { "Id": "EVT_TALK_02", "Kind": "Night", "Priority": 22, "Condition": { "ActionIds": [ "ACT_NIGHT_TALK" ], "FlagsNone": [ "TALK_02" ] },
       "OnShow": { "SetFlags": [ "TALK_02" ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 2 } ] } },
     { "Id": "EVT_TALK_03", "Kind": "Night", "Priority": 21, "Condition": { "ActionIds": [ "ACT_NIGHT_TALK" ], "FlagsAll": [ "TALK_02" ], "FlagsNone": [ "TALK_03" ] },
@@ -220,6 +231,12 @@
       "Choices": [
         { "Id": "WRITE", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -8 } ], "Hidden": [ { "Hidden": "SelfAwareness", "Amount": 1 } ] } },
         { "Id": "WAKE_TEACHER", "Effect": { "Vitals": [ { "Vital": "Stress", "Amount": -12 } ], "Npcs": [ { "NpcId": "NPC_TEACHER", "Affinity": 2 } ] } }
+      ] },
+    { "Id": "EVT_CRISIS_FOOD_SPOIL", "Kind": "Crisis", "Weight": 1, "Once": false, "CooldownWeeks": 3, "Condition": { "WeekMin": 2, "Seasons": [ "Spring", "Summer" ], "Checks": [ { "Kind": "Resource", "Key": "Food", "Op": "GreaterOrEqual", "Value": 6 } ] },
+      "Choices": [
+        { "Id": "THROW", "Effect": { "Resources": [ { "Resource": "Food", "Amount": -3 } ] } },
+        { "Id": "SALVAGE", "HasCheck": true, "Check": { "BaseRate": 0.35, "StatWeights": [ { "Stat": "Craft", "Weight": 0.006 } ], "UsesProficiency": true, "Proficiency": "Cooking", "ProficiencyWeight": 0.08 },
+          "Effect": { "Resources": [ { "Resource": "Food", "Amount": -1 } ] }, "OnFailure": { "Resources": [ { "Resource": "Food", "Amount": -3 } ], "Vitals": [ { "Vital": "Hp", "Amount": -6 }, { "Vital": "Stress", "Amount": 5 } ] } }
       ] },
     { "Id": "EVT_RND_RATS", "Kind": "Crisis", "Once": false, "CooldownWeeks": 4, "Weight": 1, "Condition": { "WeekMin": 3, "Checks": [ { "Kind": "Resource", "Key": "Food", "Op": "GreaterOrEqual", "Value": 8 } ] },
       "Choices": [

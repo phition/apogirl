@@ -1,7 +1,7 @@
 # 켜기만 하고 읽지 않는 깃발 (2026-12-04)
 
-이벤트 분기 지도(`python Tools/EventMap/build_event_map.py` → `Builds/EventMap/event_map.html`, "점검" → "켜기만 하고 안 쓰는 플래그")에서 뽑은 40개.
-이벤트 데이터 조건·대본(`flag()`)·코드·후일담과 코멘트 줄(`Lines`)·그림 표를 모두 찾았고, 깃발을 켜는 파일 밖에서는 읽는 곳이 없다(`ASKED_TEACHER_LEG`만 PlayMode 스모크 테스트에 한 번 나온다).
+이벤트 분기 지도(`python Tools/EventMap/build_event_map.py` → `Builds/EventMap/event_map.html`, "점검" → "켜기만 하고 안 쓰는 플래그")에서 뽑은 40개 (2026-12-05 이벤트 정리 2단계 뒤 37개 — 모의고사 둘·선생님 다리 하나는 읽는 곳이 생겨 뺐다).
+이벤트 데이터 조건·대본(`flag()`)·코드·후일담과 코멘트 줄(`Lines`)·그림 표를 모두 찾았고, 깃발을 켜는 파일 밖에서는 읽는 곳이 없다.
 
 - 쓰는 때: 서사 보강 10번(이벤트 정리, [PROPOSAL_NARRATIVE_FILL.md](PROPOSAL_NARRATIVE_FILL.md)) — 실제 플레이 질문지 결과를 받은 뒤.
 - 그릇 원칙: 되살릴 때는 새 대화창 이벤트를 만들지 않고, 기존 장면의 한 줄·후일담 줄·허브 말풍선·결과 카드 한 줄로 받는다.
@@ -39,9 +39,7 @@
 | 선배 | `SV_NOTEBOOK` | `EVT_SV_02_SCAR` (28) | 공책과 연필을 건넨다 | |
 | | `SV_ASKED` | `EVT_SV_03_RECOGNIZED` (40) | 그 남자에게 선배에 대해 묻는다 | |
 | 생존자 A (M3 예시) | `SURVIVOR_A_IGNORED` · `SURVIVOR_A_LEFT_WITH_FOOD` | `EVT_NPC_SURVIVOR_A_01` (14) | 못 본 척 / 먹을 것만 나눠 준다 | |
-| 모의고사 (M3 예시) | `MOCK_EXAM_SOLVED` · `MOCK_EXAM_TORN` | `EVT_CAL_MOCK_EXAM` | 시간 재고 푼다 / 찢어 버린다 | |
-| 선생님 대화 | `ASKED_TEACHER_LEG` (M3 예시) | `EVT_NIGHT_TEACHER_TALK_01` | "다리… 괜찮으세요?" | |
-| | `FAMILY_TOLD_MOM` | `EVT_TALK_FAMILY` (19~) | 엄마 얘기를 한다 (아빠 쪽 `FAMILY_TOLD_DAD`는 쓰임) | |
+| 선생님 대화 | `FAMILY_TOLD_MOM` | `EVT_TALK_FAMILY` (19~) | 엄마 얘기를 한다 (아빠 쪽 `FAMILY_TOLD_DAD`는 쓰임) | |
 | 고양이 | `CAT_PASSED` | `EVT_CAT_2` (11~) | 오늘은 그냥 둔다 | |
 | 도현 | `DH_PLAN` | `EVT_DH_01_KNOCK` (4) | 내일 가 보자고 한다 | |
 | 편지 | `KEPT_LETTER` | `EVT_RND_LETTER` | 가방에 넣어 온다 | |
@@ -62,5 +60,5 @@
 
 ## 참고
 
-- `ASKED_TEACHER_LEG`·`MOCK_EXAM_*`는 M3 예시 이벤트(`Content/Events/m3_samples.json`)에서, `SURVIVOR_A_*`는 선배 만남 장면(2026-12-05에 `Content/Story/npc_senior.json`으로 옮김)에서 켜진다. 이 이벤트들이 지금 게임에 그대로 남아야 하는지부터 본다.
+- `SURVIVOR_A_*`는 선배 만남 장면(2026-12-05에 `Content/Story/npc_senior.json`으로 옮김)에서 켜진다. M3 예시 파일(`m3_samples.json`)은 2026-12-05에 없앴고 남은 셋은 `act1_events.json`으로 옮겼다 — `ASKED_TEACHER_LEG`는 8주 고백 장면(`EVT_A1_TEACHER_FIRST_DAY`)이, `MOCK_EXAM_*`는 수능날(`EVT_CAL_SUNEUNG`)이 읽는다.
 - 깃발을 되살리면 지도를 다시 만들어 이 목록에서 빠지는지 확인한다.

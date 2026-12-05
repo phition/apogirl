@@ -56,7 +56,7 @@ namespace ApoGirl.Systems.Content
     }
 
     /// <summary>
-    /// 이벤트·NPC 원본 JSON (Assets/_Project/Content/Events/*.json) 읽기.
+    /// 이벤트·NPC 원본 JSON (Assets/_Project/Content/**/*.json) 읽기.
     /// 필드 이름은 C# 정의와 같고, enum은 이름 문자열로 쓴다. 모르는 필드는 오타로 보고 오류를 낸다.
     /// </summary>
     public static class ContentJson

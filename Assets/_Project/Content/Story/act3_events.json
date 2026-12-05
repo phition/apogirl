@@ -1688,57 +1688,6 @@
       ]
     },
     {
-      "Id": "EVT_RND_A3_REQUEST",
-      "Kind": "Random",
-      "Priority": 0,
-      "Once": false,
-      "CooldownWeeks": 5,
-      "Weight": 1,
-      "Condition": {
-        "Phase": "Night",
-        "FlagsAll": [
-          "DJ_CONTACT"
-        ]
-      },
-      "Choices": [
-        {
-          "Id": "REQUEST",
-          "RequiresAppliance": "CONSOLE",
-          "Effect": {
-            "Hidden": [
-              {
-                "Hidden": "Hope",
-                "Amount": 1
-              }
-            ],
-            "Vitals": [
-              {
-                "Vital": "Stress",
-                "Amount": -5
-              }
-            ],
-            "Factions": [
-              {
-                "FactionId": "FAC_UBC",
-                "Standing": 3
-              }
-            ]
-          }
-        },
-        {
-          "Id": "SKIP",
-          "Effect": {
-            "Resources": [
-              {
-                "Resource": "Battery",
-                "Amount": 1
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
       "Id": "EVT_RND_A3_TRACKS",
       "Kind": "Crisis",
       "Priority": 0,
