@@ -11018,6 +11018,14 @@ MonoBehaviour:
     m_Localized: "\uC774\uBD88\uC744 \uACB9\uACB9\uC774 \uB36E\uACE0 \uB09C\uB85C\uB97C \uC870\uAE08 \uB354 \uB560\uB2E4. (\uC5F0\uB8CC 1, \uC774\uBC88 \uC8FC \uB35C \uC2EC\uD574\uC9D0)"
     m_Metadata:
       m_Items: []
+  - m_Id: 6002725308612608
+    m_Localized: "\u2026\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6002725455413248
+    m_Localized: "(\uCE60\uD310\uC5D0)"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
