@@ -30,6 +30,7 @@ MonoBehaviour:
       FlagsAny: []
       FlagsNone:
       - TEACHER_REINFECTED
+      - TEACHER_CURED
       CluesAll: []
       Checks: []
       AnyChecks: []

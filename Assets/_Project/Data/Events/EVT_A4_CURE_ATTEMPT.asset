@@ -158,6 +158,7 @@ MonoBehaviour:
         ClearFlags:
         - TEACHER_BEDRIDDEN
         - TEACHER_APART
+        - TEACHER_REINFECTED
         AddClues: []
         EndingTags: []
         Npcs: []
@@ -285,6 +286,7 @@ MonoBehaviour:
         - BLOOD_PACK
         - TEACHER_BEDRIDDEN
         - TEACHER_APART
+        - TEACHER_REINFECTED
         AddClues: []
         EndingTags: []
         Npcs: []
