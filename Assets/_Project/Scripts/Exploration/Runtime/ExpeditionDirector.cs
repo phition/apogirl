@@ -3434,6 +3434,19 @@ namespace ApoGirl.Exploration.Runtime
             MoveTo(_corridors[floor], x);
         }
 
+        /// <summary>디버그: 방 안의 x 자리로 옮긴다 (캡처용, 방 번호는 Rooms 차례).</summary>
+        public void DebugMoveToRoom(int index, float x)
+        {
+            if (index < 0 || index >= _rooms.Count)
+            {
+                return;
+            }
+
+            _log.DebugUsed = true;
+            EnsureRoomBuilt(_rooms[index]);
+            MoveTo(_rooms[index], x);
+        }
+
         /// <summary>디버그: 후처리·빛 기둥 켜고 끄기 (전후 비교·캡처용).</summary>
         public void ToggleLook()
         {
@@ -3608,6 +3621,8 @@ namespace ApoGirl.Exploration.Runtime
                 _player.localScale = new Vector3(_facingRight ? PlayerWidth : -PlayerWidth, height, 1f);
                 _playerRenderer.color = Blink(Hidden ? new Color(0.88f, 0.84f, 0.76f, 0.3f) : new Color(0.88f, 0.84f, 0.76f));
             }
+
+            DepthPreview.Focus = _player.position;   // 시안: 주인공 근처 앞 겹을 반투명하게
 
             var center = new Vector3(worldX, origin.y + 1.4f, 0f);
             if (_flashlight != null)
@@ -4280,6 +4295,12 @@ namespace ApoGirl.Exploration.Runtime
             {
                 ToggleLook();
                 _hud?.ShowMessage(LookOn ? "exp.look_on" : "exp.look_off");
+            }
+
+            // 시안: 앞 겹 실루엣(깊이감) 켜고 끄기
+            if (keyboard.f10Key.wasPressedThisFrame)
+            {
+                DepthPreview.On = !DepthPreview.On;
             }
         }
 
