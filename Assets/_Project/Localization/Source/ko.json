@@ -86,7 +86,7 @@
     "give.heating.none": "— 모자라 난방을 못 한다 (스트레스·독감 걱정)",
     "give.heating.tip.Cold": "이불을 겹쳐 덮고 버틴다. 이번 주 스트레스가 {0}% 더 오른다",
     "give.heating.tip.Chilly": "난로를 아껴 땐다. 이번 주 스트레스가 {0}% 더 오른다",
-    "give.heating.tip.Warm": "난로를 넉넉히 땐다. 겨울 식량 ×{0}이 없고, 비닐하우스도 겨울에 줄지 않는다",
+    "give.heating.tip.Warm": "난로를 넉넉히 땐다. 겨울 식량 배율(×{0})이 없고, 비닐하우스도 겨울에 줄지 않는다",
     "heating.Cold": "춥게 지낸다",
     "heating.Chilly": "쌀쌀하게 지낸다",
     "heating.Warm": "따뜻하게 지낸다",
