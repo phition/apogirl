@@ -178,6 +178,65 @@ namespace ApoGirl.Core.Planning
 
             return hints.OrderByDescending(h => h.Priority).ThenBy(h => h.IsEncounter).ThenBy(h => h.LocationId, StringComparer.Ordinal).ToList();
         }
+
+        /// <summary>
+        /// 그 지역에 아직 이야기가 남았는가 (이번 주가 아니어도): 아직 안 본 이야기 이벤트가 그 지역 탐험이나 그 지역에서만 켜지는 깃발
+        /// (방 수색 <see cref="DoorDef.SearchFlag"/>·옥상 <see cref="BuildingLayoutDef.RooftopFlag"/>)을 기다리고, 마감 주가 지나지 않았고,
+        /// 나머지 조건(깃발·수치·사람)이 지금 맞는다 — 시작 주·요일·날짜·계절은 앞으로 올 수 있으니 보지 않는다. 만날 사람(대화 조우)이 기다려도 남은 것.
+        /// 상태를 바꾸지 않는다.
+        /// </summary>
+        public static bool HasPendingStory(GameState state, IDefinitionDatabase db, string locationId)
+        {
+            if (!db.TryGetLocation(locationId, out var location))
+            {
+                return true;   // 지역 정의가 없으면(지역을 안 넣은 시험 DB) 알 수 없으니 남은 것으로 — 후보에서 빼지 않는다
+            }
+
+            var runIds = new HashSet<string>(db.Actions.Where(a => a.IsExpedition && a.LocationId == locationId).Select(a => a.Id));
+            var localFlags = new HashSet<string>(location.Layout.Doors.Select(d => d.SearchFlag).Append(location.Layout.RooftopFlag)
+                .Where(f => !string.IsNullOrEmpty(f) && !state.Flags.Contains(f)));
+            var week = state.Calendar.Week;
+            foreach (var ev in db.Events)
+            {
+                var c = ev.Condition;
+                if (ev.IsRandom || c == null || !EventScheduler.IsAvailable(state, ev)
+                    || (c.WeekMax > 0 && week > c.WeekMax) || c.FlagsNone.Any(state.Flags.Contains))
+                {
+                    continue;
+                }
+
+                var waitsHere = c.ActionIds.Any(runIds.Contains) || c.FlagsAll.Any(localFlags.Contains) || c.FlagsAny.Any(localFlags.Contains);
+                if (!waitsHere)
+                {
+                    continue;
+                }
+
+                // 지금 맞아야 하는 것만 남긴 조건 (이 지역에서 켤 깃발은 켜질 것으로 본다)
+                var rest = new ConditionDef
+                {
+                    FlagsAll = c.FlagsAll.Where(f => !localFlags.Contains(f)).ToList(),
+                    FlagsAny = c.FlagsAny.Any(localFlags.Contains) ? new List<string>() : c.FlagsAny,
+                    CluesAll = c.CluesAll,
+                    Checks = c.Checks,
+                    AnyChecks = c.AnyChecks,
+                    NpcStatuses = c.NpcStatuses,
+                };
+                try
+                {
+                    if (ConditionEvaluator.IsMet(state, rest, new EventContext { Phase = DayPhase.Day, Day = 1 }, db.Balance))
+                    {
+                        return true;
+                    }
+                }
+                catch (ArgumentException)
+                {
+                    // 잘못된 키는 검증 도구가 잡는다
+                }
+            }
+
+            return location.DayVariant.Encounters.Concat(location.NightVariant.Encounters).Any(e =>
+                !string.IsNullOrEmpty(e.DialogueNode) && !e.Collectible && e.FlagsAll.All(state.Flags.Contains) && !e.FlagsNone.Any(state.Flags.Contains));
+        }
     }
 
     /// <summary>
@@ -215,6 +274,7 @@ namespace ApoGirl.Core.Planning
             private readonly ICollection<int> _keep;
             private readonly List<PlannedSlot> _slots;
             private readonly HashSet<int> _guaranteed = new HashSet<int>();
+            private HashSet<string> _storyDone;
 
             public readonly TeacherResult Result = new TeacherResult();
 
@@ -997,8 +1057,20 @@ namespace ApoGirl.Core.Planning
             /// <summary>열린 지역 탐험의 지역들 (튜토리얼 제외).</summary>
             private IEnumerable<string> Locations() =>
                 _db.Actions.Where(a => a.IsExpedition && !string.IsNullOrEmpty(a.LocationId) && a.LocationId != "LOC_TUTORIAL"
-                                       && PlanEditing.IsUnlocked(_state, _db, a) && !BotPlanner.Exhausted(_state, _db, a))
+                                       && PlanEditing.IsUnlocked(_state, _db, a) && !BotPlanner.Exhausted(_state, _db, a) && !StoryDone(a.LocationId))
                     .Select(a => a.LocationId).Distinct();
+
+            /// <summary>이야기가 남았을 때만 가는 지역(BalanceConfig.TeacherStoryOnlyLocations, 교실동)인데 남은 이야기가 없다 — 자원 탐험 후보에서 뺀다.</summary>
+            private bool StoryDone(string locationId)
+            {
+                if (_storyDone == null)
+                {
+                    _storyDone = new HashSet<string>((_balance.TeacherStoryOnlyLocations ?? new List<string>())
+                        .Where(l => !StoryHints.HasPendingStory(_state, _db, l)));
+                }
+
+                return _storyDone.Contains(locationId);
+            }
 
             private string BestLocation(ResourceType resource) =>
                 Locations().Select(l => (Location: l, Yield: Yield(l, resource)))

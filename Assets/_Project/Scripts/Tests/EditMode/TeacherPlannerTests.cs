@@ -35,6 +35,34 @@ namespace ApoGirl.Tests.EditMode
                 });
         }
 
+        /// <summary>교실동 지역 정의를 덧붙인 콘텐츠 DB (방 수색·옥상 깃발만 — 실제 배치는 에디터의 LocationBuilder가 만든다).
+        /// 상자는 고갈되지 않게 두어 상자 수가 아니라 남은 이야기만 본다.</summary>
+        private static InMemoryDefinitionDatabase SchoolDb()
+        {
+            var content = ContentJson.LoadFolder(ContentPipelineTests.ProjectPath(ContentJson.ContentFolder));
+            var school = new LocationDef { Id = "LOC_SCHOOL_INTERIOR", DepletingContainers = false };
+            school.Layout.RooftopFlag = "REACHED_ROOFTOP";
+            foreach (var flag in SchoolSearchFlags)
+            {
+                school.Layout.Doors.Add(new DoorDef { RoomId = flag, SearchFlag = flag });
+            }
+
+            return new InMemoryDefinitionDatabase(
+                new BalanceConfig(), content.Actions, content.ExpeditionModels, content.Items, content.LootTables,
+                new[] { school }, content.Enemies, content.Events, content.Npcs,
+                new DefinitionExtras
+                {
+                    Traits = content.Traits, Facilities = content.Facilities, Lines = content.Lines, Prologue = content.Prologue ?? new PrologueDef(),
+                    Endings = content.Endings, Roles = content.Roles, StartBonuses = content.StartBonuses, Factions = content.Factions,
+                    Advice = content.Advice,
+                });
+        }
+
+        private static readonly string[] SchoolSearchFlags =
+        {
+            "SEARCHED_1F_END", "SEARCHED_NURSE", "SEARCHED_HOMEEC", "SEARCHED_COMPUTER", "SEARCHED_SCIENCE", "SEARCHED_MUSIC", "SEARCHED_BROADCAST", "SEARCHED_OFFICE",
+        };
+
         private static BotConfigDef Config() => BotConfigJson.Load(ContentPipelineTests.ProjectPath(BotConfigJson.DefaultPath));
 
         /// <summary>
@@ -536,6 +564,40 @@ namespace ApoGirl.Tests.EditMode
                     Directory.Delete(directory, true);
                 }
             }
+        }
+
+        /// <summary>
+        /// 이야기가 남았을 때만 가는 교실동 (사용자 결정 2026-12-06): 방을 다 뒤지고 교실동 이야기를 다 봤으면 식량·물이 바닥이어도
+        /// 선생님 추천에 교실동 탐험이 없다. 뒤질 방이 하나라도 남아 그 방 이야기를 기다리면 남은 것으로 본다.
+        /// </summary>
+        [Test]
+        public void SchoolWithNoStoryLeft_IsNotRecommended()
+        {
+            var db = SchoolDb();
+            var state = Week(db, 10);
+            var runs = new HashSet<string>(db.Actions.Where(a => a.IsExpedition && a.LocationId == "LOC_SCHOOL_INTERIOR").Select(a => a.Id));
+            var local = new HashSet<string>(SchoolSearchFlags.Append("REACHED_ROOFTOP"));
+            foreach (var flag in local)
+            {
+                state.Flags.Add(flag);
+            }
+
+            foreach (var ev in db.Events.Where(e => e.Condition != null && (e.Condition.ActionIds.Any(runs.Contains)
+                                                     || e.Condition.FlagsAll.Any(local.Contains) || e.Condition.FlagsAny.Any(local.Contains))))
+            {
+                state.Events.Records[ev.Id] = new EventRecord { Count = 1, LastWeek = state.Calendar.Week - 1 };
+            }
+
+            Assert.IsFalse(StoryHints.HasPendingStory(state, db, "LOC_SCHOOL_INTERIOR"), "방도 이야기도 다 끝났다");
+            state.Base.SetResource(ResourceType.Food, 0);
+            state.Base.SetResource(ResourceType.Water, 0);
+            var result = TeacherPlanner.Recommend(state, db);
+            Assert.IsFalse(state.Plan.Slots.Any(s => runs.Contains(s.ActionId ?? "")), "이야기가 끝난 교실동은 추천하지 않는다: " + PlanText(state, result));
+
+            // 음악실을 아직 안 뒤졌다면 그 방 이야기가 남았다
+            state.Flags.Remove("SEARCHED_MUSIC");
+            state.Events.Records.Remove("EVT_SYS_ROOM_MUSIC");
+            Assert.IsTrue(StoryHints.HasPendingStory(state, db, "LOC_SCHOOL_INTERIOR"), "뒤질 방이 남아 이야기가 기다린다");
         }
     }
 }

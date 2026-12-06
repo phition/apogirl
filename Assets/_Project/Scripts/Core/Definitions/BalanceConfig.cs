@@ -1315,6 +1315,10 @@ namespace ApoGirl.Core.Definitions
         public int TeacherMinExpeditions = 1;
         public int TeacherMaxExpeditions = 3;
 
+        /// <summary>이야기가 남았을 때만 추천하는 지역 (사용자 결정 2026-12-06): 남은 이야기(StoryHints.HasPendingStory)가 없으면
+        /// 상자도 사실상 비었으니 부족·의약품·기본 탐험 후보에서 뺀다. 이야기가 이번 주를 기다리면 이야기 탐험으로는 넣는다.</summary>
+        public List<string> TeacherStoryOnlyLocations = new List<string> { "LOC_SCHOOL_INTERIOR" };
+
         /// <summary>고정 칸과 별도로 넣는 일상 칸 수.</summary>
         public int TeacherMinDaily = 1;
 
