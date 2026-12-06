@@ -388,6 +388,8 @@ namespace ApoGirl.Tests.EditMode
         {
             var balance = new BalanceConfig();
             var state = Fresh(balance, 48);
+            state.Heating = HeatingLevel.Warm;   // 겨울 난방 보정은 빼고 병·부상만 본다 (HeatingTests)
+            state.Base.SetResource(ResourceType.Fuel, balance.HeatingWarmFuel);
             Assert.AreEqual(0f, StressRules.Bonus(state, balance), 1e-5f);
 
             IllnessRules.Start(state, balance, Flu, new StateDelta());
