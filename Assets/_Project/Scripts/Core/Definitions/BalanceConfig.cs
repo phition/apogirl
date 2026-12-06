@@ -1390,11 +1390,21 @@ namespace ApoGirl.Core.Definitions
 
         // ── M7-2 후반 압박 (M7-f, 문서 9.0 "자원 압박이 서서히 상승") ──
 
-        /// <summary>겨울(40~52주) 식량 소모 배율. 무리 하루 소모를 소수점까지 누적해 나눠 쓴다 (2 × 1.3 → 주 18).</summary>
+        /// <summary>겨울(40~52주) 식량 소모 배율. 무리 하루 소모를 소수점까지 누적해 나눠 쓴다 (2 × 1.3 → 주 18). 따뜻하게 지낸 주에는 곱하지 않는다 (HeatingRules).</summary>
         public float WinterFoodMultiplier = 1.2f;
 
-        /// <summary>겨울 주간 난방 연료. 모자라면 NoHeatStress.</summary>
-        public int WinterWeeklyFuel = 2;
+        // ── 겨울 난방 (사용자 결정 2026-12-06): 배분 화면에서 식단처럼 고르고, 주의 첫 칸(1일 낮, 아침 식사 전)에 연료를 쓴다 ──
+
+        /// <summary>한 주 난방 연료: 춥게·쌀쌀하게·따뜻하게. 모자라면 낼 수 있는 단계로 내려가고, 춥게도 못 내면 난방 없음(NoHeatStress).</summary>
+        public int HeatingColdFuel = 2;
+        public int HeatingChillyFuel = 3;
+        public int HeatingWarmFuel = 4;
+
+        /// <summary>그 주 행동·탐험 스트레스 보정 (양심의 무게처럼 더한다): 춥게 +10%, 쌀쌀하게 +5%. 난방 없음은 춥게와 같다.</summary>
+        public float HeatingColdStress = 0.1f;
+        public float HeatingChillyStress = 0.05f;
+
+        /// <summary>난방을 못 한 주: 첫 칸에 스트레스가 이만큼 오르고 그 주 독감 배율(IllnessDef.NoHeatMultiplier)이 붙는다.</summary>
         public int NoHeatStress = 4;
 
         /// <summary>주간 정산: 식량이 이 값을 넘으면 넘는 양의 FoodSpoilageRate만큼 상한다 (올림).</summary>

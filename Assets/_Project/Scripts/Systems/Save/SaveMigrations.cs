@@ -31,6 +31,7 @@ namespace ApoGirl.Systems.Save
                 yield return new V18ToV19();
                 yield return new V19ToV20();
                 yield return new V20ToV21();
+                yield return new V21ToV22();
             }
         }
 
@@ -356,6 +357,19 @@ namespace ApoGirl.Systems.Save
         private sealed class V20ToV21 : ISaveMigration
         {
             public int FromVersion => 20;
+
+            public void Migrate(JObject root)
+            {
+            }
+        }
+
+        /// <summary>
+        /// v22 (겨울 난방, 사용자 결정 2026-12-06): 고른 난방 Heating(쌀쌀하게), 거점의 이번 주 난방 Base.Heated·HeatedWeek(안 땜).
+        /// 모두 기본값이라 옮길 것이 없다 — 옛 판이 겨울 주 한가운데였다면 다음 주 첫 칸부터 난방을 땐다.
+        /// </summary>
+        private sealed class V21ToV22 : ISaveMigration
+        {
+            public int FromVersion => 21;
 
             public void Migrate(JObject root)
             {

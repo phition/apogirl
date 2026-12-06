@@ -131,6 +131,11 @@ namespace ApoGirl.Tests.EditMode
             house.Flags.Add(UpkeepRules.FlagRoofGarden);
             house.Flags.Add(GardenRules.FlagGreenhouse);
             Assert.AreEqual(balance.GreenhouseFood * balance.GreenhouseWinterRatio, GardenRules.WeeklyYield(house, balance), 1e-4, "비닐하우스는 겨울에 반");
+            house.Heating = HeatingLevel.Warm;
+            house.Base.Resources[ResourceType.Fuel] = balance.HeatingWarmFuel;
+            Assert.AreEqual(balance.GreenhouseFood, GardenRules.WeeklyYield(house, balance), 1e-4, "따뜻하게 지내는 겨울 주는 그대로");
+            house.Base.Resources[ResourceType.Fuel] = balance.HeatingWarmFuel - 1;
+            Assert.AreEqual(balance.GreenhouseFood * balance.GreenhouseWinterRatio, GardenRules.WeeklyYield(house, balance), 1e-4, "연료가 모자라면 따뜻하지 않다");
             house.Calendar.Week = 20;
             Assert.AreEqual(balance.GreenhouseFood, GardenRules.WeeklyYield(house, balance), 1e-4);
             Assert.Greater(balance.GreenhouseFood, balance.RoofGardenFood);

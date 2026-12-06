@@ -146,6 +146,7 @@ namespace ApoGirl.Core.Rules
             var raw = state.Base.GetResource(ResourceType.RawWater);
             var carry = state.Base.GardenCarry;
             var unpicked = state.Base.GardenUnpicked;
+            var warm = HeatingRules.IsWarm(state, balance);   // 따뜻하게 지내는 겨울 주는 겨울 배율 없음
             foreach (var day in Mornings(state))
             {
                 // 식량 줄: 자동 정수기 → 살림 동료 정수·스프링클러·수확 (식사 전, WeekRunner 순서)
@@ -157,7 +158,7 @@ namespace ApoGirl.Core.Rules
                 stock += garden.Food;
                 result.Garden += garden.Food;
 
-                var need = UpkeepRules.DailyFoodNeed(state.Calendar.Week, day, perDay, balance);
+                var need = UpkeepRules.DailyFoodNeed(state.Calendar.Week, day, perDay, balance, warm: warm);
                 if (day % 2 == 0)
                 {
                     var step = (state.Calendar.Week - 1) * (CalendarState.DaysPerWeek / 2) + day / 2;

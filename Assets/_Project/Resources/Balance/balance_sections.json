@@ -674,8 +674,17 @@
     {
       "Title": "M7-2 후반 압박 (M7-f, 문서 9.0 \"자원 압박이 서서히 상승\")",
       "Fields": [
-        "WinterFoodMultiplier",
-        "WinterWeeklyFuel",
+        "WinterFoodMultiplier"
+      ]
+    },
+    {
+      "Title": "겨울 난방 (사용자 결정 2026-12-06): 배분 화면에서 식단처럼 고르고, 주의 첫 칸(1일 낮, 아침 식사 전)에 연료를 쓴다",
+      "Fields": [
+        "HeatingColdFuel",
+        "HeatingChillyFuel",
+        "HeatingWarmFuel",
+        "HeatingColdStress",
+        "HeatingChillyStress",
         "NoHeatStress",
         "FoodSpoilageThreshold",
         "FoodSpoilageRate"

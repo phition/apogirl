@@ -152,18 +152,49 @@
           "Note": "40~52주"
         },
         {
-          "Field": "WinterWeeklyFuel",
-          "Group": "겨울·부패",
-          "Name": "겨울 난방 연료",
+          "Field": "HeatingColdFuel",
+          "Group": "겨울 난방",
+          "Name": "춥게 지낸다 연료",
           "Unit": "개/주",
           "When": "NextWeek"
         },
         {
+          "Field": "HeatingChillyFuel",
+          "Group": "겨울 난방",
+          "Name": "쌀쌀하게 지낸다 연료",
+          "Unit": "개/주",
+          "When": "NextWeek"
+        },
+        {
+          "Field": "HeatingWarmFuel",
+          "Group": "겨울 난방",
+          "Name": "따뜻하게 지낸다 연료",
+          "Unit": "개/주",
+          "When": "NextWeek",
+          "Note": "겨울 식량 배율·비닐하우스 감소 없음"
+        },
+        {
+          "Field": "HeatingColdStress",
+          "Group": "겨울 난방",
+          "Name": "춥게 스트레스 보정",
+          "Unit": "비율",
+          "When": "Now",
+          "Note": "난방 없음도 같다"
+        },
+        {
+          "Field": "HeatingChillyStress",
+          "Group": "겨울 난방",
+          "Name": "쌀쌀하게 스트레스 보정",
+          "Unit": "비율",
+          "When": "Now"
+        },
+        {
           "Field": "NoHeatStress",
-          "Group": "겨울·부패",
+          "Group": "겨울 난방",
           "Name": "난방 없을 때 스트레스",
           "Unit": "/주",
-          "When": "NextWeek"
+          "When": "NextWeek",
+          "Note": "주 첫 칸"
         },
         {
           "Field": "FoodSpoilageThreshold",

@@ -9,7 +9,7 @@ namespace ApoGirl.Core.State
     public sealed class GameState
     {
         /// <summary>현재 세이브 포맷 버전. 마이그레이션 시 증가시킨다.</summary>
-        public const int CurrentSaveVersion = 21;
+        public const int CurrentSaveVersion = 22;
 
         public int SaveVersion { get; set; } = CurrentSaveVersion;
         public GameStatus Status { get; set; } = GameStatus.Playing;
@@ -75,6 +75,9 @@ namespace ApoGirl.Core.State
 
         /// <summary>약 아끼기 (배분 화면, 질병 P3): 켜면 밤 휴식이 주인공의 병에 약을 자동으로 쓰지 않는다 (부상은 그대로). v20에서 추가.</summary>
         public bool SaveMedicine { get; set; }
+
+        /// <summary>겨울 난방 (배분 화면, 식단처럼 고르고 다음 주에도 남는다, HeatingRules). v22에서 추가.</summary>
+        public HeatingLevel Heating { get; set; } = HeatingLevel.Chilly;
 
         /// <summary>진행 중인 제작 (Docs/CRAFTING_PROPOSAL.md C1). 주 안에서만 쓰고 주가 끝나면 늘 비어 있다. v14에서 추가.</summary>
         public CraftingState Crafting { get; set; } = new CraftingState();
@@ -372,8 +375,12 @@ namespace ApoGirl.Core.State
         /// <summary>지난 주간 정산에서 상한 식량 (다음 주 식중독 배율). v18에서 추가.</summary>
         public int LastSpoiled { get; set; }
 
-        /// <summary>지난 주간 정산에서 겨울 난방 연료가 모자랐는가 (다음 주 독감 배율). v18에서 추가.</summary>
+        /// <summary>이번 주 첫 칸에 겨울 난방 연료가 모자라 난방을 못 했는가 (그 주 독감 배율, HeatingRules). v18에서 추가.</summary>
         public bool LastNoHeat { get; set; }
+
+        /// <summary>이번 겨울 주에 실제로 땐 난방 (연료가 모자라면 고른 것보다 낮다)과 그 주차. 주차가 지금 주가 아니면 아직 안 땐 것. v22에서 추가.</summary>
+        public HeatingLevel Heated { get; set; }
+        public int HeatedWeek { get; set; }
     }
 
     public sealed class ItemStack

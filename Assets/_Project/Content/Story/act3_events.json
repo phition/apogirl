@@ -1554,6 +1554,27 @@
       ]
     },
     {
+      "Id": "EVT_TALK_WINTER_FUEL",
+      "Kind": "Night",
+      "Priority": 24,
+      "Condition": {
+        "WeekMin": 33,
+        "WeekMax": 39,
+        "ActionIds": [
+          "ACT_NIGHT_TALK",
+          "ACT_CARE_TEACHER"
+        ],
+        "FlagsNone": [
+          "TALK_WINTER_FUEL"
+        ]
+      },
+      "OnShow": {
+        "SetFlags": [
+          "TALK_WINTER_FUEL"
+        ]
+      }
+    },
+    {
       "Id": "EVT_TALK_11",
       "Kind": "Night",
       "Priority": 23,

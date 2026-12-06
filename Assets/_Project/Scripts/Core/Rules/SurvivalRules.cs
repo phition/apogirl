@@ -102,7 +102,7 @@ namespace ApoGirl.Core.Rules
         public static int DailyFoodNeed(GameState state, BalanceConfig balance, int foodSaving = 0)
         {
             var perDay = DietUnits(state.FoodDiet, balance) * Headcount(state, balance);
-            var need = DailyFoodNeed(state.Calendar.Week, state.Calendar.Day, perDay, balance);
+            var need = DailyFoodNeed(state.Calendar.Week, state.Calendar.Day, perDay, balance, warm: HeatingRules.IsWarm(state, balance));
             return state.Calendar.Day % 2 == 0 ? Math.Max(0, need - foodSaving) : need;
         }
 
@@ -113,14 +113,15 @@ namespace ApoGirl.Core.Rules
             return DietUnits(state.WaterDiet, balance) * headcount + (state.Base.Weather == WeatherType.Heat ? balance.HeatExtraWater * headcount : 0);
         }
 
-        /// <summary>그 식단을 한 주 지키는 데 드는 양 (배분 화면 안내용: 겨울은 넣고 날씨·절약은 뺀다).</summary>
+        /// <summary>그 식단을 한 주 지키는 데 드는 양 (배분 화면 안내용: 겨울은 넣고(따뜻하게 지내면 빼고) 날씨·절약은 뺀다).</summary>
         public static int WeeklyNeed(GameState state, BalanceConfig balance, ResourceType resource, DietLevel level)
         {
             var perDay = DietUnits(level, balance) * Headcount(state, balance);
+            var warm = HeatingRules.IsWarm(state, balance);
             var total = 0;
             for (var day = 1; day <= CalendarState.DaysPerWeek; day++)
             {
-                total += resource == ResourceType.Food ? DailyFoodNeed(state.Calendar.Week, day, perDay, balance) : perDay;
+                total += resource == ResourceType.Food ? DailyFoodNeed(state.Calendar.Week, day, perDay, balance, warm: warm) : perDay;
             }
 
             return total;
@@ -189,11 +190,14 @@ namespace ApoGirl.Core.Rules
             if (band.Stress != 0) EffectApplier.ChangeVital(state, VitalType.Stress, band.Stress, balance, delta);
         }
 
-        /// <summary>하루 식량 perDay에 겨울·난이도 배율을 하루 단위로 나눠 쓴다 (소수점 누적: 2 × 1.3 → 2,3,2,3,3,2,3).</summary>
-        public static int DailyFoodNeed(int week, int day, int perDay, BalanceConfig balance, float difficultyMultiplier = 1f)
+        /// <summary>
+        /// 하루 식량 perDay에 겨울·난이도 배율을 하루 단위로 나눠 쓴다 (소수점 누적: 2 × 1.3 → 2,3,2,3,3,2,3).
+        /// warm = 따뜻하게 지내는 주 (겨울 배율을 곱하지 않는다, HeatingRules).
+        /// </summary>
+        public static int DailyFoodNeed(int week, int day, int perDay, BalanceConfig balance, float difficultyMultiplier = 1f, bool warm = false)
         {
             var multiplier = (double)difficultyMultiplier;
-            if (CalendarRules.GetSeason(week) == Season.Winter && balance.WinterFoodMultiplier > 1f)
+            if (!warm && CalendarRules.GetSeason(week) == Season.Winter && balance.WinterFoodMultiplier > 1f)
             {
                 multiplier *= balance.WinterFoodMultiplier;
             }
@@ -201,24 +205,11 @@ namespace ApoGirl.Core.Rules
             return DifficultyRules.DailyShare(perDay, multiplier, day);
         }
 
-        /// <summary>주간 정산: 청결 저하, 겨울 난방 연료, 식량 부패 (전력은 유지력이라 줄지 않는다).</summary>
+        /// <summary>주간 정산: 청결 저하, 식량 부패 (전력은 유지력이라 줄지 않는다). 겨울 난방 연료는 주의 첫 칸에 쓴다 (HeatingRules).</summary>
         public static void ApplyWeekly(GameState state, BalanceConfig balance, StateDelta delta)
         {
             EffectApplier.ChangeVital(state, VitalType.Cleanliness, -balance.CleanlinessWeeklyDecay, balance, delta);
             GiveRules.ApplyWeekly(state, balance);
-
-            // M7-2: 겨울 난방 (모자랐으면 다음 주 독감 배율, IllnessRules)
-            state.Base.LastNoHeat = false;
-            if (CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter && balance.WinterWeeklyFuel > 0)
-            {
-                var fuel = state.Base.GetResource(ResourceType.Fuel);
-                EffectApplier.ChangeResource(state, ResourceType.Fuel, -Math.Min(fuel, balance.WinterWeeklyFuel), delta);
-                if (fuel < balance.WinterWeeklyFuel)
-                {
-                    EffectApplier.ChangeVital(state, VitalType.Stress, balance.NoHeatStress, balance, delta);
-                    state.Base.LastNoHeat = true;
-                }
-            }
 
             // 거점 생산: 빗물통(비 오는 주), 밭(거두지 못한 몫)
             // 생활용수: 물탱크·화장실에 남은 물 (그대로는 못 마신다)

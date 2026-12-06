@@ -69,6 +69,9 @@ namespace ApoGirl.Core.Simulation
         /// <summary>아침 식사에서 식량·물이 모자라 식단을 못 지켰다 (그날 스트레스).</summary>
         public bool DietShort;
 
+        /// <summary>겨울 주의 첫 칸에 땐 난방 (HeatingRules, None = 연료가 모자라 못 땜). 겨울 첫 칸이 아니면 null.</summary>
+        public HeatingLevel? Heating;
+
         /// <summary>아침에 자동 정수기가 거른 식수 (제작 P5), 정수기가 전기가 없어 멈췄는가.</summary>
         public int MorningPurified;
         public bool PurifierStopped;
@@ -231,6 +234,12 @@ namespace ApoGirl.Core.Simulation
             var slot = _state.Plan.Slots[index];
             var outcome = new SlotOutcome { Week = calendar.Week, Day = calendar.Day, Phase = calendar.Phase };
             var delta = outcome.Delta;
+
+            if (index == 0)
+            {
+                // 겨울 난방 (사용자 결정 2026-12-06): 주의 첫 칸, 아침 식사 전에 고른 만큼 연료를 땐다 (따뜻하게 지내면 그 주 겨울 식량 배율 없음)
+                outcome.Heating = HeatingRules.ApplyWeekStart(_state, Balance, delta);
+            }
 
             if (calendar.Phase == DayPhase.Day)
             {

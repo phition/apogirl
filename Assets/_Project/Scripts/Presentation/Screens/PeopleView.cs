@@ -733,6 +733,11 @@ namespace ApoGirl.Presentation.Screens
             _diet.Add(title);
             _diet.Add(DietRow(state, balance, ResourceType.Food, state.FoodDiet));
             _diet.Add(DietRow(state, balance, ResourceType.Water, state.WaterDiet));
+            if (HeatingRules.IsWinter(state.Calendar.Week))
+            {
+                _diet.Add(HeatingRow(state, balance));
+            }
+
             var note = new Label(Loc.F("give.diet.note", balance.FoodSatietyPerUnit, balance.WaterHydrationPerUnit, balance.SatietyDailyDrain,
                 balance.DietShortStressMin, balance.DietShortStressMax));
             note.AddToClassList("give-diet-note");
@@ -782,13 +787,71 @@ namespace ApoGirl.Presentation.Screens
 
             var need = UpkeepRules.WeeklyNeed(state, balance, resource, current);
             var have = state.Base.GetResource(resource);
-            var winter = resource == ResourceType.Food && CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter && balance.WinterFoodMultiplier > 1f;
+            var winter = resource == ResourceType.Food && CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter && balance.WinterFoodMultiplier > 1f
+                         && !HeatingRules.IsWarm(state, balance);   // 따뜻하게 지내면 겨울 배율 없음
             var info = new Label(Loc.F("give.diet.need", need, have) + (winter ? " " + Loc.F("give.diet.winter", balance.WinterFoodMultiplier.ToString("0.##")) : ""));
             info.AddToClassList("give-diet-need");
             info.EnableInClassList("short", have < need);
             row.Add(info);
             return row;
         }
+
+        private static readonly HeatingLevel[] HeatingLevels = { HeatingLevel.Cold, HeatingLevel.Chilly, HeatingLevel.Warm };
+
+        /// <summary>겨울 난방 (식단과 같은 모양): 춥게·쌀쌀하게·따뜻하게, 주의 첫 칸에 연료를 땐다 (HeatingRules).</summary>
+        private VisualElement HeatingRow(GameState state, BalanceConfig balance)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("give-diet-row");
+            var name = new Label(Loc.T("give.heating"));
+            name.AddToClassList("give-diet-name");
+            StoryArt.SetIcon(name, StoryArt.Icon("res." + ResourceType.Fuel), 22f);
+            row.Add(name);
+            foreach (var level in HeatingLevels)
+            {
+                var chosen = level;
+                var button = new Button(() =>
+                {
+                    _session.SetHeating(chosen);
+                    Build();
+                })
+                {
+                    text = Loc.F("give.heating.choice", Loc.T("heating." + level), HeatingRules.Fuel(level, balance)),
+                    tooltip = HeatingTip(level, balance),
+                };
+                button.AddToClassList("give-choice");
+                button.EnableInClassList("selected", level == state.Heating);
+                row.Add(button);
+            }
+
+            // 연료 안내: 쓸 양 / 가진 양, 모자라면 실제로 땔 단계
+            var have = state.Base.GetResource(ResourceType.Fuel);
+            var need = HeatingRules.Fuel(state.Heating, balance);
+            var actual = HeatingRules.Current(state, balance) ?? state.Heating;
+            var text = Loc.F("give.heating.need", need, have);
+            if (actual != state.Heating)
+            {
+                text += " " + (actual == HeatingLevel.None ? Loc.T("give.heating.none") : Loc.F("give.heating.down", Loc.T("heating." + actual)));
+            }
+
+            var info = new Label(text);
+            info.AddToClassList("give-diet-need");
+            info.EnableInClassList("short", have < need);
+            row.Add(info);
+            return row;
+        }
+
+        private static string HeatingTip(HeatingLevel level, BalanceConfig balance)
+        {
+            switch (level)
+            {
+                case HeatingLevel.Cold: return Loc.F("give.heating.tip.Cold", Pct(balance.HeatingColdStress));
+                case HeatingLevel.Chilly: return Loc.F("give.heating.tip.Chilly", Pct(balance.HeatingChillyStress));
+                default: return Loc.F("give.heating.tip.Warm", balance.WinterFoodMultiplier.ToString("0.##"));
+            }
+        }
+
+        private static int Pct(float ratio) => (int)Math.Round(ratio * 100f, MidpointRounding.AwayFromZero);
 
         private VisualElement Row(GameState state, BalanceConfig balance, string id, List<string> candidates)
         {

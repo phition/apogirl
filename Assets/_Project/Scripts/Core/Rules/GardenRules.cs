@@ -23,13 +23,13 @@ namespace ApoGirl.Core.Rules
         public static bool HasField(GameState state) =>
             state.Flags.Contains(UpkeepRules.FlagRoofGarden) || state.Flags.Contains(FlagGreenhouse);
 
-        /// <summary>이번 주 한 주 생산: 비닐하우스면 GreenhouseFood(겨울엔 비율), 텃밭이면 RoofGardenFood(겨울엔 0).</summary>
+        /// <summary>이번 주 한 주 생산: 비닐하우스면 GreenhouseFood(겨울엔 비율, 따뜻하게 지내는 주는 그대로), 텃밭이면 RoofGardenFood(겨울엔 0).</summary>
         public static float WeeklyYield(GameState state, BalanceConfig balance)
         {
             var winter = CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter;
             if (state.Flags.Contains(FlagGreenhouse))
             {
-                return balance.GreenhouseFood * (winter ? balance.GreenhouseWinterRatio : 1f);
+                return balance.GreenhouseFood * (winter && !HeatingRules.IsWarm(state, balance) ? balance.GreenhouseWinterRatio : 1f);
             }
 
             return state.Flags.Contains(UpkeepRules.FlagRoofGarden) && !winter ? balance.RoofGardenFood : 0f;

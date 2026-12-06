@@ -302,7 +302,7 @@ namespace ApoGirl.Tests.EditMode
             state.Player.Illness.Remedies.Add(IllnessRules.RemedySaltWater);
             state.Player.Illness.WarmWeek = 45;
 
-            Assert.AreEqual(21, GameState.CurrentSaveVersion);
+            Assert.GreaterOrEqual(GameState.CurrentSaveVersion, 21);
             var serializer = new GameStateSerializer();
             var loaded = serializer.Deserialize(serializer.Serialize(state));
             CollectionAssert.Contains(loaded.Player.Illness.Remedies, IllnessRules.RemedySaltWater);

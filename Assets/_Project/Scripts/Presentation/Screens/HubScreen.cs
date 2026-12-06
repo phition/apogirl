@@ -1566,6 +1566,12 @@ namespace ApoGirl.Presentation.Screens
                     home.Add(Loc.T(outcome.Intrusion.Held ? "dayreport.intrusion_held" : "dayreport.intrusion_lost"));
                 }
 
+                var heating = HeatingLine(outcome);
+                if (heating.Length > 0)
+                {
+                    home.Add(heating);
+                }
+
                 if (outcome.MorningPurified > 0)
                 {
                     home.Add(Loc.F("result.purifier", outcome.MorningPurified));
@@ -1633,6 +1639,20 @@ namespace ApoGirl.Presentation.Screens
             }
         }
 
+        /// <summary>겨울 주 첫 칸의 난방 한 줄 (땐 단계·연료, 못 땠으면 그 말). 그 칸이 아니면 빈 글.</summary>
+        private string HeatingLine(SlotOutcome outcome)
+        {
+            if (outcome.Heating == null)
+            {
+                return "";
+            }
+
+            var level = outcome.Heating.Value;
+            return level == HeatingLevel.None
+                ? Loc.T("result.heating_none")
+                : Loc.F("result.heating", Loc.T("heating." + level), HeatingRules.Fuel(level, _session.Definitions.Balance));
+        }
+
         /// <summary>결과 한 줄(티커)에 쓰는 칸 내용: 판정(제작이면 제작 단계)·변화 몇 개·함께한 사람·정수기·동아리·방송·동료 외출.</summary>
         private string SlotDetail(SlotOutcome outcome, int maxDeltas)
         {
@@ -1644,6 +1664,13 @@ namespace ApoGirl.Presentation.Screens
             if (together.Length > 0)
             {
                 detail += "  · " + together;
+            }
+
+            // 겨울 난방: 주의 첫 칸에 땐 단계와 연료
+            var heating = HeatingLine(outcome);
+            if (heating.Length > 0)
+            {
+                detail += "  · " + heating;
             }
 
             // 자동 정수기 (제작 P5): 아침에 거른 물, 정전으로 멈춤

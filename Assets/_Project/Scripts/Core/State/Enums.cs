@@ -65,6 +65,18 @@ namespace ApoGirl.Core.State
         Well = 3,
     }
 
+    /// <summary>
+    /// 겨울 난방 (사용자 결정 2026-12-06): 배분 화면에서 식단처럼 고른다. 주의 첫 칸에 연료를 쓴다 —
+    /// 춥게·쌀쌀하게·따뜻하게 (HeatingRules). None = 연료가 모자라 난방을 못 했다 (고르는 값은 아니다).
+    /// </summary>
+    public enum HeatingLevel
+    {
+        None = 0,
+        Cold = 1,
+        Chilly = 2,
+        Warm = 3,
+    }
+
     /// <summary>생존 상태 수치 (문서 5.2). 모두 0~100.</summary>
     public enum VitalType
     {

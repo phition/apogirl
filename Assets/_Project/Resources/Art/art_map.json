@@ -1232,6 +1232,10 @@
       "Image": "Events/evt_talk_11"
     },
     {
+      "Event": "EVT_TALK_WINTER_FUEL",
+      "Image": "Events/evt_rnd_a3_cold_night"
+    },
+    {
       "Event": "EVT_CRISIS_LEAVE_NURSE",
       "Image": "Events/evt_crisis_leave_nurse"
     },

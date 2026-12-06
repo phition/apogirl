@@ -530,6 +530,18 @@ namespace ApoGirl.Systems.Session
             StateChanged?.Invoke();
         }
 
+        /// <summary>겨울 난방 (배분 화면, 계획 단계에서만, HeatingRules). 다음 주에도 남는다.</summary>
+        public void SetHeating(HeatingLevel level)
+        {
+            if (!IsPlanning || level == HeatingLevel.None || State.Heating == level)
+            {
+                return;
+            }
+
+            State.Heating = level;
+            StateChanged?.Invoke();
+        }
+
         /// <summary>약 아끼기 (배분 화면, 질병 P3, 계획 단계에서만). 다음 주에도 남는다.</summary>
         public void SetSaveMedicine(bool save)
         {

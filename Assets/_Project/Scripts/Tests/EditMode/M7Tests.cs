@@ -133,9 +133,9 @@ namespace ApoGirl.Tests.EditMode
         }
 
         [Test]
-        public void Weekly_SpoilsExcessFood_AndBurnsWinterFuel()
+        public void Weekly_SpoilsExcessFood_ButLeavesWinterFuelToWeekStart()
         {
-            var balance = new BalanceConfig { FoodSpoilageThreshold = 60, FoodSpoilageRate = 0.2f, WinterWeeklyFuel = 2, NoHeatStress = 6 };
+            var balance = new BalanceConfig { FoodSpoilageThreshold = 60, FoodSpoilageRate = 0.2f, NoHeatStress = 6 };
             Assert.AreEqual(0, UpkeepRules.SpoiledFood(60, balance));
             Assert.AreEqual(1, UpkeepRules.SpoiledFood(61, balance), "올림");
             Assert.AreEqual(8, UpkeepRules.SpoiledFood(100, balance));
@@ -148,12 +148,11 @@ namespace ApoGirl.Tests.EditMode
             Assert.AreEqual(92, state.Base.GetResource(ResourceType.Food));
             Assert.AreEqual(5, state.Base.GetResource(ResourceType.Fuel), "겨울이 아니면 난방 없음");
 
+            // 겨울 난방은 주간 정산이 아니라 주의 첫 칸에 땐다 (HeatingRules, HeatingTests)
             state.Calendar.Week = 45;
-            state.Base.SetResource(ResourceType.Fuel, 1);
-            var stress = state.Player.Vitals.Stress;
+            state.Base.SetResource(ResourceType.Fuel, 5);
             UpkeepRules.ApplyWeekly(state, balance, new StateDelta());
-            Assert.AreEqual(0, state.Base.GetResource(ResourceType.Fuel));
-            Assert.AreEqual(stress + 6, state.Player.Vitals.Stress, "연료가 모자라면 추위 스트레스");
+            Assert.AreEqual(5, state.Base.GetResource(ResourceType.Fuel), "주간 정산은 연료를 쓰지 않는다");
         }
 
         // ── 헤드리스 조우 ──

@@ -149,6 +149,9 @@ namespace ApoGirl.Core.Rules
             bonus += IllnessRules.StressBonus(state, balance);
 
             bonus += Math.Max(0, player.Conscience) * balance.StressPerConscience;
+
+            // 겨울 난방 (사용자 결정 2026-12-06): 춥게·난방 없음 +10%, 쌀쌀하게 +5%
+            bonus += HeatingRules.StressBonus(state, balance);
             bonus += StatRules.StageValue(balance.SleepDebtStressMultiplier, sleepDebt) - 1f;
             return Math.Max(0f, bonus);
         }

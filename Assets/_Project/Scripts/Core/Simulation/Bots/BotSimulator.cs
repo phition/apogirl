@@ -313,6 +313,8 @@ namespace ApoGirl.Core.Simulation.Bots
                 return;
             }
 
+            // 겨울 난방: 남은 겨울을 버틸 만큼만 따뜻하게 (식단보다 먼저 — 따뜻하면 겨울 식량 배율이 빠진다)
+            state.Heating = HeatingRules.Suggest(state, db.Balance);
             state.FoodDiet = UpkeepRules.SuggestDiet(state, db.Balance, ResourceType.Food);
             state.WaterDiet = UpkeepRules.SuggestDiet(state, db.Balance, ResourceType.Water);
         }
