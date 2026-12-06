@@ -574,7 +574,7 @@ namespace ApoGirl.Tests.EditMode
         public void SchoolWithNoStoryLeft_IsNotRecommended()
         {
             var db = SchoolDb();
-            var state = Week(db, 10);
+            var state = Week(db, 10, seed: 41);   // 지역을 넣은 DB라 다른 시험과 주차 캐시를 나눠 쓰지 않게 따로 시드
             var runs = new HashSet<string>(db.Actions.Where(a => a.IsExpedition && a.LocationId == "LOC_SCHOOL_INTERIOR").Select(a => a.Id));
             var local = new HashSet<string>(SchoolSearchFlags.Append("REACHED_ROOFTOP"));
             foreach (var flag in local)
