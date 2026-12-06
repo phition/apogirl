@@ -1272,6 +1272,9 @@ namespace ApoGirl.Presentation.Screens
             var title = new Label(room.Open ? RoomName(room.Def) : Loc.T("hub.room_locked"));
             title.AddToClassList("hub-room-panel-title");
             _roomPanel.Add(title);
+            var close = new Button(HideRoomPanel) { text = Loc.T("hud.close") }; // 오른쪽 위 [✕] — 바깥을 눌러도 닫힌다
+            close.AddToClassList("hub-room-panel-close");
+            _roomPanel.Add(close);
 
             var art = room.Open && !string.IsNullOrEmpty(room.Def.Art) ? StoryArt.Load(room.Def.Art) : null;
             VisualElement picture = null;

@@ -914,7 +914,8 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
     border-color: var(--accent);
     border-radius: 6px;
 }
-.hub-room-panel-title { -unity-font-style: bold; color: var(--accent); font-size: 17px; margin-bottom: 4px; }
+.hub-room-panel-title { -unity-font-style: bold; color: var(--accent); font-size: 17px; margin-bottom: 4px; padding-right: 26px; }
+.hub-room-panel-close { position: absolute; top: 5px; right: 5px; width: 24px; height: 22px; padding: 0; margin: 0; font-size: 13px; border-radius: 11px; } /* 방 패널 오른쪽 위 [✕] */
 .hub-room-panel-note { color: var(--text-dim); font-size: 14px; margin-bottom: 4px; }
 .hub-room-action { -unity-text-align: middle-left; height: 32px; margin: 2px 0; }
 
@@ -1664,6 +1665,12 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .drawer { border-color: var(--wood-dark); }
 .drawer-head, .board-head { padding-bottom: 4px; border-bottom-width: 1px; border-color: var(--chalk-line); }
 .drawer-left.diary .drawer-head { border-bottom-width: 0; }
+/* 생활기록부: 제목 '생활기록부'와 주차·날짜 줄 사이를 반으로 (머리 아래 여백 9 + 날짜 위 여백 4 → 2) — 아래 내용이 그만큼 올라온다 */
+.drawer-left.diary .drawer-head { padding-bottom: 0; margin-bottom: 0; }
+#drawer-left .diary-date { margin-top: 2px; }
+/* 스티커 이름 바로 아래에 별을 붙인다 (라벨 위아래 여백을 걷어 선생님의 한마디가 그만큼 올라온다) */
+#drawer-left .diary-sticker-name { margin-bottom: 0; padding-bottom: 0; }
+#drawer-left .diary-sticker-level { margin-top: 0; padding-top: 0; padding-bottom: 0; }
 .drawer-title, .board-title { color: var(--text); font-size: 22px; }
 .drawer-close { border-radius: 15px; }
 .section-header { color: var(--accent); }
