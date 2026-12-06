@@ -1671,6 +1671,10 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 /* 스티커 이름 바로 아래에 별을 붙인다 (라벨 위아래 여백을 걷어 선생님의 한마디가 그만큼 올라온다) */
 #drawer-left .diary-sticker-name { margin-bottom: 0; padding-bottom: 0; }
 #drawer-left .diary-sticker-level { margin-top: 0; padding-top: 0; padding-bottom: 0; }
+/* 선생님의 한마디: 머리와 본문 사이 여백을 걷고 밑줄을 글 끝에 살짝 겹친다 — 부상·병·사진이 다 있는 판에서도 스크롤 없이 */
+#drawer-left .diary-teacher-head { padding-bottom: 0; margin-bottom: 0; }
+#drawer-left .diary-teacher-text { margin-top: 0; padding-top: 2px; }
+#drawer-left .diary-underline { margin-top: -6px; }
 .drawer-title, .board-title { color: var(--text); font-size: 22px; }
 .drawer-close { border-radius: 15px; }
 .section-header { color: var(--accent); }
