@@ -34,17 +34,34 @@
 
 ### 0.2 먼저 할 것 — 한 컷 시험 (P0)
 
-겹치기는 아직 한 번도 해 보지 않은 방식이라, **추석 컷 한 장으로 먼저 시험**하고 나머지를 제출하기를 권한다.
+겹치기는 아직 한 번도 해 보지 않은 방식이라, **추석 컷 한 장으로 먼저 시험**하고 나머지를 제출한다 (사용자 결정 2026-12-08: 결정 1의 (가)로 시험).
 
-1. 2.1의 `evt_cal_chuseok_base.png` (예지·도현을 지운 판)
-2. 3절의 `evt_cal_chuseok_add_nurse.png` (박 선생님을 더한 판)
+| 받을 것 | 프롬프트 | 참고 이미지 |
+|---|---|---|
+| `evt_cal_chuseok_base.png` — 예지·도현을 지운 판 | 2.1의 첫 블록 | `ArtInbox/illustrations/events_정리/사용중/evt_cal_chuseok.png` |
+| `evt_cal_chuseok_add_nurse.png` — 박 선생님을 더한 판 | 3절의 첫 블록 | ① 같은 원화 ② `ArtInbox/illustrations/char_nurse_sheet.png` |
 
-이 둘을 받으면 내가 원화와 겹쳐 사람별 겹을 오려 보고, 경계가 티 나는지·편집 모델이 그림의 다른 곳을 건드렸는지를 보고한다. 모델은 `nano_banana_2_1`과 `seedream_v5_pro` 둘 다 한 번씩 뽑아 비교하면 좋다. 시험이 안 되면 결정 1의 (나)나 (다)로 바꾼다.
+- 모델은 `nano_banana_2_1`과 `seedream_v5_pro` 둘 다 한 번씩 뽑아 비교한다(그러면 4장). 파일 이름 끝에 `_nb`·`_sd`를 붙여 `ArtInbox/illustrations/layers21/`에 넣는다.
+- 참고 이미지는 게임에 들어간 jpg가 아니라 **원본 png**(2688×1520)를 넣는다 — 겹치기 컷 44장과 도서관 컷 모두 `events_정리/사용중/`에 원본이 있다. 차이도 이 원본과 낸다.
+- 받으면 `code_temp/apogirl/tools/h21/cut/layer_cut.py`로 바로 오린다. 내는 것: 맞춘 바탕, 사람 겹(둘레만 자른 png + 자리값), 조합마다 겹쳐 본 그림, 차이 지도, 숫자 보고.
+
+**볼 숫자.** 편집 모델은 지운 자리 말고도 그림 전체를 조금씩 바꾼다(떨림). 도구는 크기·자리(반 화소까지)·색을 원화에 맞춘 뒤 차이를 낸다.
+
+| 숫자 | 뜻 | 가짜 바탕으로 미리 돌려 본 값 (떨림 없음 → 약 → 보통 → 셈) |
+|---|---|---|
+| 떨림 가운데값 | 안 바뀌어야 할 곳의 색 차이(0~441) | 0 → 1.5 → 2.6 → 4.5 |
+| 떨림 상위 1% | 선·무늬가 밀린 정도 | 0.1 → 7 → 16 → 25 |
+| 엉뚱하게 바뀐 넓이 | 사람 자리가 아닌데 사람처럼 잡힌 화소 | 0 → 0 → 0 → 21,000 |
+| 이음매 | 겹 가장자리 바로 밖의 차이 | 5.1 → 5.8 → 6.5 → 7.5 |
+
+가짜 바탕(원화에서 두 사람 자리를 흐리게 메우고 떨림을 입힌 것)으로는 '보통'까지 사람이 깔끔하게 오려졌고, '셈'(그림 전체를 다시 그린 수준)에서 엉뚱한 곳이 잡히기 시작했다. 진짜 편집 결과가 어느 단계인지는 받아 봐야 안다 — **떨림 가운데값 3 이하·엉뚱한 넓이 0**이면 (가)로 가고, 넘으면 모델을 바꾸거나 (나)·(다)로 간다.
+
+**겹치는 두 사람 (시험에서 같이 본다).** 갈리는 동료 둘이 서로 겹쳐 그려진 컷은, 앞사람이 없는 판에서 **뒷사람의 가려졌던 부분이 원화에 없어** 구멍이 난다. 추석 컷은 예지의 치맛자락과 도현의 무릎이 조금 맞닿는다(약 1,000화소). 도구가 맞닿은 넓이를 재서 알려 주고, 눈에 띄는 컷만 "앞사람 한 명만 지운 판"을 한 장 더 받는다(뒷사람이 온전히 그려진다) — 몇 컷이 해당하는지는 바탕을 받아야 알 수 있다.
 
 ### 0.3 결정 필요
 
 1. **겹을 만드는 법**
-   - **(가) 바탕 한 장만 받고, 사람 겹은 원화와 바탕의 차이로 내가 오린다 (추천).** 원화의 화소를 그대로 쓰니 인물이 원화와 똑같고 요청이 가장 적다. 약점: 편집 모델이 그림 전체를 조금씩 바꾸면 겹의 가장자리가 티 날 수 있다 — 0.2의 시험으로 확인한다.
+   - **(가) 바탕 한 장만 받고, 사람 겹은 원화와 바탕의 차이로 내가 오린다 (추천 — 사용자 결정 2026-12-08: 이 안으로 시험한다).** 원화의 화소를 그대로 쓰니 인물이 원화와 똑같고 요청이 가장 적다. 약점: 편집 모델이 그림 전체를 조금씩 바꾸면 겹의 가장자리가 티 날 수 있다 — 0.2의 시험으로 확인한다.
    - (나) 사람마다 "그 사람만 남기고 나머지는 흰 배경" 판을 한 장씩 더 받는다. 겹이 깔끔하지만 장수가 겹 수만큼 늘고(+61), 인물이 다시 그려져 원화와 조금 달라진다.
    - (다) 겹 없이 조합마다 통 그림을 받는다. 가장 안전하지만 두 명이면 3장·세 명이면 7장이라 93장이 되고 빌드 용량이 늘어난다.
 2. **안 그려진 동료 더하기(3절)의 범위** — 명절 네 컷만(추천, 12장) / 겹치기 컷 전부 / 하지 않는다(원화에 그려진 사람만 빠진다).
@@ -80,7 +97,7 @@
 
 **모델·규격.**
 
-- 편집 모델(`nano_banana_2_1` 또는 `seedream_v5_pro`)에 **그 컷의 원화를 참고 이미지로** 넣는다. `gpt_image_2_6`은 그림 전체를 새로 그리는 편이라 차이를 내기에 불리할 수 있다 — 시험에서 비교한다.
+- 편집 모델(`nano_banana_2_1` 또는 `seedream_v5_pro`)에 **그 컷의 원화를 참고 이미지로** 넣는다 — 게임의 jpg가 아니라 원본 png(`ArtInbox/illustrations/events_정리/사용중/{컷}.png`). `gpt_image_2_6`은 그림 전체를 새로 그리는 편이라 차이를 내기에 불리할 수 있다 — 시험에서 비교한다.
 - 16:9, 2k 이상, png. 프롬프트는 블록을 그대로 붙이면 된다(안전 문구까지 들어 있다).
 - 인물은 원화에서의 모습으로 가리켰다(옷이 평소와 다른 컷이 있다). 모델이 엉뚱한 사람을 지우면 "the boy"·"the woman"처럼 더 짧게 줄여 다시 뽑는다.
 
@@ -96,61 +113,61 @@
 ### 2.1 P1 — 달력·명절·단순 사건 (10장)
 
 **`evt_cal_chuseok_base.png`** — 추석 옥상 — 왼쪽 예지·도현 · 바탕 + 겹 2 · 쓰는 이벤트 `CAL_CHUSEOK`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_chuseok.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_chuseok.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the girl with long dark hair tied low sitting at the far left hugging her knees; (2) the laughing boy in the green track jacket holding up a piece of food. Where they sat, show the empty straw mat and the concrete rooftop floor. The low table with the food stays. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_kimjang_base.png`** — 김장 — 왼쪽 도현·오른쪽 예지 · 바탕 + 겹 2 · 쓰는 이벤트 `CAL_KIMJANG`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_kimjang.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_kimjang.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy in the green track jacket and apron at the left; (2) the girl with two low pigtails in an apron, second from the right. Only the bob-haired girl (center) and the man (right) remain around the big red basin. Where the others were, show the kitchen counter, the stool and the tiled floor. The basin and the cabbages stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_dongji_base.png`** — 동지 팥죽 — 뒤쪽 도현·오른쪽 박 선생님 · 바탕 + 겹 2 · 쓰는 이벤트 `CAL_DONGJI`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_dongji.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_dongji.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the smiling boy standing in the background between the girl and the man; (2) the woman in the white coat sitting at the right, laughing behind her hand. Where they were, show the dark classroom window and an empty chair. The lantern, the pot on the burner and the crutch stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_daeboreum_base.png`** — 대보름 운동장 — 가운데 도현·예지 · 바탕 + 겹 2 · 쓰는 이벤트 `CAL_DAEBOREUM`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_daeboreum.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_daeboreum.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy in the green padded jacket and scarf standing behind the fire barrel; (2) the girl in the beige puffer jacket standing in the middle. Where they stood, show the snowy schoolyard and the school building. The fire barrel, the sack of nuts and the crutches stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_rnd_a2_generator_base.png`** — 발전기 고장 — 오른쪽 도현·박 선생님 · 바탕 + 겹 2 · 쓰는 이벤트 `RND_A2_GENERATOR`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_rnd_a2_generator.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_rnd_a2_generator.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the teenage boy in the green track jacket with white stripes (short messy black hair, small bandage on his forehead); (2) the woman in the white coat sitting at the far right. Where they sat, show two empty chairs at the desks. The food trays, the flashlight beam and the dark windows stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_rnd_a3_cold_night_base.png`** — 추운 밤(겨울 연료 이야기도 같은 그림) — 오른쪽 도현·박 선생님 · 바탕 + 겹 2 · 쓰는 이벤트 `RND_A3_COLD_NIGHT`, `TALK_WINTER_FUEL`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_rnd_a3_cold_night.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_rnd_a3_cold_night.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy in the green track jacket sitting with his knees up; (2) the woman in the khaki vest huddled at the far right. Where they sat, show the blankets and bedding on the floor. The lantern and the bucket stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_final_exam_base.png`** — 기말고사 — 뒤 책상 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `CAL_FINAL_EXAM`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_final_exam.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_final_exam.png`
 ```
 Edit the reference image. Completely remove the boy in the green track suit writing at the desk in the back, as if that person had never been in the picture. Show his desk and chair empty, with no exam paper on it. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_vacation_base.png`** — 방학식 — 왼쪽 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `CAL_VACATION`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_vacation.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_vacation.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket leaning back in his chair at the left with his hands behind his head, as if that person had never been in the picture. Show his chair and desk empty, pushed in by the window. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_summer_festival_base.png`** — 여름 축제(옥상 별) — 오른쪽 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `CAL_SUMMER_FESTIVAL`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_summer_festival.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_summer_festival.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket lying on his back at the right with his hands behind his head, as if that person had never been in the picture. Show the empty straw mat and the rooftop railing where he lay. The lantern and the wooden bat stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_cal_chobok_base.png`** — 초복 — 왼쪽 도현(주인공이 국을 건네는 손을 고쳐야 한다) · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `CAL_CHOBOK`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_cal_chobok.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_chobok.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket at the left holding out a bowl, as if that person had never been in the picture. The girl now ladles the soup into the bowl in her own other hand, with no arm reaching in from the left. Where he sat, show the straw mat, the fan and the lantern. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
@@ -158,181 +175,181 @@ Edit the reference image. Completely remove the boy in the green track jacket at
 ### 2.2 P2 — 이야기 줄기의 무리 컷·치료 줄기
 
 **`evt_a1_raid_warning_base.png`** — 1막 습격 경고 — 오른쪽 담요 속 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A1_RAID_WARNING`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a1_raid_warning.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a1_raid_warning.png`
 ```
 Edit the reference image. Completely remove the boy huddled under the plaid blanket at the right, by the cabinet, as if that person had never been in the picture. The plaid blanket lies folded on the floor by the cabinet. The kneeling girl rests her outstretched hand on the stacked desks instead of reaching toward him. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_opening_base.png`** — 2막 시작 — 매트 위 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_OPENING`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_opening.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_opening.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket sitting beside the girl, holding a hand fan, as if that person had never been in the picture. The hand fan lies on the blue gym mat where he sat. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_cafeteria_base.png`** — 급식실 — 오른쪽 앞 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_CAFETERIA`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_cafeteria.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_cafeteria.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket eating at the right front, as if that person had never been in the picture. His chair is empty and pushed in, and his food tray is gone. The girl at the left and the older man across the table stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_plan_next_base.png`** — 다음 계획 — 오른쪽 도현(손전등 빛은 남긴다) · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_PLAN_NEXT`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_plan_next.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_plan_next.png`
 ```
 Edit the reference image. Completely remove the yawning boy in the green track jacket standing at the right with a flashlight, as if that person had never been in the picture. The flashlight now stands on the table by the tin cup, still lighting the floor plan the same way. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_storm_base.png`** — 폭풍 — 책상 미는 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_STORM`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_storm.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_storm.png`
 ```
 Edit the reference image. Completely remove the boy in the green jacket pushing the desk and holding a flashlight, as if that person had never been in the picture. The girl pushes the desk against the broken window alone. The lit flashlight lies on the nearest desk. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_finale_base.png`** — 2막 끝 습격 — 앞 박 선생님·창가 도현 · 바탕 + 겹 2 · 쓰는 이벤트 `A2_FINALE`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_finale.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_finale.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the woman in the white coat rolling bandages at the table in the left foreground; (2) the boy in the green jacket at the window, seen from behind, aiming a flashlight outside. The rolled bandages and the lantern stay on the table with nobody sitting there. The window view with the broken wall and the distant crowd stays, without the flashlight beam. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_rescue_base.png`** — 구조 공지 — 환호하는 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A3_RESCUE_ANNOUNCE`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_rescue.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_rescue.png`
 ```
 Edit the reference image. Completely remove the cheering boy in the green track jacket behind the radio, as if that person had never been in the picture. Show the chalkboard and desks behind where he stood. The radio stays on the desk. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_finale_base.png`** — 3막 끝 — 문 미는 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A3_FINALE`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_finale.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_finale.png`
 ```
 Edit the reference image. Completely remove the boy with a plaid blanket over his green jacket, pushing against the barricaded door, as if that person had never been in the picture. The girl braces against the barricade alone. The man lying under the blanket with the flashlight stays. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_mart_radio_base.png`** — 마트 교신 — 뒤쪽 박 선생님·도현 · 바탕 + 겹 2 · 쓰는 이벤트 `A3_MART_RADIO`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_mart_radio.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_mart_radio.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the woman in the khaki vest in the background, setting the wooden bar across the door; (2) the boy in the green jacket next to her. The wooden bar is already set across the double doors and the corridor behind is empty. The girl with the walkie-talkie in the foreground stays. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_day_intrusion_base.png`** — 낮 침입 — 도현·웅크린 예지 · 바탕 + 겹 2 · 쓰는 이벤트 `DAY_INTRUSION`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_day_intrusion.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_day_intrusion.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy in the green track jacket pushing the barricade; (2) the crouching girl with the long ponytail holding a flashlight. The girl with the backpack and the man hold the barricade of desks by themselves. The lit flashlight lies on the floor where the crouching girl was. The hooded silhouettes behind the frosted glass stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_talk_10_base.png`** — 밤 이야기 10 — 칠판 옆 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `TALK_10`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_talk_10.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_talk_10.png`
 ```
 Edit the reference image. Completely remove the boy in the dark green jacket standing at the right of the blackboard, as if that person had never been in the picture. Show the wall and the desk behind where he stood. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_fuel_base.png`** — 연료 — 왼쪽 도현 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_FUEL`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_fuel.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_fuel.png`
 ```
 Edit the reference image. Completely remove the boy in the green track jacket sitting at the left with kindling in his hands, as if that person had never been in the picture. His chair is empty. The split kindling lies in a small pile on the floor. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_dj_research_base.png`** — DJ 연구원 이야기 — 책상 둘레 박 선생님·도현·예지 · 바탕 + 겹 3 · 쓰는 이벤트 `A3_DJ_RESEARCH`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_dj_research.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_dj_research.png`
 ```
 Edit the reference image. Completely remove these 3 people, as if they had never been in the picture: (1) the woman in the khaki vest leaning on the desk at the left; (2) the boy in the green jacket leaning in from the right; (3) the long-haired girl seen from behind at the far right. Only the bob-haired girl sits at the desk by the small lamp-lit radio, with empty chairs around her. The man wrapped in a blanket in the back left stays. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_seat_count_base.png`** — 좌석 수 — 도현·예지·박 선생님 · 바탕 + 겹 3 · 쓰는 이벤트 `A4_SEAT_COUNT`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_seat_count.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_seat_count.png`
 ```
 Edit the reference image. Completely remove these 3 people, as if they had never been in the picture: (1) the boy at the left with a plaid blanket over his green jacket; (2) the girl in the middle hugging her knees; (3) the woman at the right wrapped in a blanket. Only the bob-haired girl counting on her fingers stays, beside the lantern and the radio on the desk. Where the others sat, show the dark classroom, empty chairs and the frosted windows. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_ubc_relay_base.png`** — UBC 이름 중계 — 예지·도현·박 선생님 · 바탕 + 겹 3 · 쓰는 이벤트 `A4_UBC_RELAY`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_ubc_relay.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_ubc_relay.png`
 ```
 Edit the reference image. Completely remove these 3 people, as if they had never been in the picture: (1) the girl with the long ponytail at the left with her hands clasped; (2) the grinning boy in the green jacket; (3) the woman in the white coat at the right. Only the bob-haired girl speaking into the microphone stays, with the radio set, the lantern and the mugs. Where the others were, show the dark room and the blankets. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_ubc_last_show_base.png`** — UBC 마지막 방송 — 도현·예지·박 선생님 · 바탕 + 겹 3 · 쓰는 이벤트 `A4_UBC_LAST_SHOW`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_ubc_last_show.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_ubc_last_show.png`
 ```
 Edit the reference image. Completely remove these 3 people, as if they had never been in the picture: (1) the boy in the green jacket dancing at the left; (2) the girl with the long ponytail clapping; (3) the woman at the right holding a cup. Only the bob-haired girl wrapped in the plaid blanket stays, laughing beside the radio and the lantern, with two empty chairs next to her. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_first_snow_base.png`** — 첫눈 — 창가 도현·예지 · 바탕 + 겹 2 · 쓰는 이벤트 `A4_FIRST_SNOW`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_first_snow.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_first_snow.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy in the green jacket leaning his forehead on the window; (2) the girl with the ponytail at the right drawing on the glass. The girl with the backpack stands at the window alone, both hands on the glass. Show the rest of the windows and the desks empty. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_review_base.png`** — 2막 평가 — 오른쪽 도현(뒷모습) · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_REVIEW`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_review.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_review.png`
 ```
 Edit the reference image. Completely remove the boy in the green jacket sitting at the right, seen from behind, as if that person had never been in the picture. Show the mat and the rooftop edge where he sat. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_review_prosthetic_base.png`** — 2막 평가(의족 판) — 도현·박 선생님·예지 · 바탕 + 겹 3 · 쓰는 이벤트 `A2_REVIEW`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_review_prosthetic.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_review_prosthetic.png`
 ```
 Edit the reference image. Completely remove these 3 people, as if they had never been in the picture: (1) the boy in the green jacket sitting cross-legged; (2) the woman in the white coat sitting next to him; (3) the long-haired girl sitting at the far right hugging her knees. Only the man pointing at the stars and the girl in the beige vest on the mat stay. The two lanterns stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_review_base.png`** — 3막 평가 — 자는 도현·박 선생님 · 바탕 + 겹 2 · 쓰는 이벤트 `A3_REVIEW`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_review.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_review.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the boy asleep in the sleeping bag in the back; (2) the woman asleep in the sleeping bag in the front right. Show two rolled-up empty sleeping bags where they slept. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_flu_base.png`** — 독감 — 간호하는 박 선생님·뒤에 누운 사람(도현으로 본다) · 바탕 + 겹 2 · 쓰는 이벤트 `A3_FLU`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_flu.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_flu.png`
 ```
 Edit the reference image. Completely remove these 2 people, as if they had never been in the picture: (1) the woman in the white coat leaning over the sick girl with a thermometer; (2) the person asleep on the mat in the background. The sick girl lies alone under the plaid blanket with the damp towel on her forehead and the thermometer in her mouth. In the background show an empty folded mat. The basin, the water bottle and the tissues stay. Keep the girl with the short black bob haircut exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_talk_08_base.png`** — 밤 이야기 8 — 무릎 꿇은 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `TALK_08`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_talk_08.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_talk_08.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat kneeling and touching his forehead, as if that person had never been in the picture. The man sits alone on the mat with the blanket over his shoulders, one hand on his knee, eyes closed. The girl still stands in the doorway. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a2_prosthetic_base.png`** — 의족 완성 — 왼쪽 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A2_PROSTHETIC_DONE`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a2_prosthetic.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_prosthetic.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat at the left covering her mouth, as if that person had never been in the picture. Show the sunlit window and desks where she stood. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a3_reinfection_base.png`** — 재감염 — 침대 뒤 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A3_REINFECTION`, `A3_REINFECTION_EARLY`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a3_reinfection.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a3_reinfection.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat standing behind the bed reading a thermometer, as if that person had never been in the picture. Show the white curtain and the medicine cabinet where she stood. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_waterworks_map_base.png`** — 정수장 지도 — 왼쪽 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_WATERWORKS_LATE`, `A4_WATERWORKS_UNLOCK`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_waterworks_map.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_waterworks_map.png`
 ```
 Edit the reference image. Completely remove the woman in the khaki vest kneeling at the left and pointing at the map, as if that person had never been in the picture. The map continues on the floor where she knelt. The flashlight and the red route line stay. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_blood_other_base.png`** — 혈액형 — 가운데 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_BLOOD_MISMATCH`, `A4_BLOOD_UNKNOWN`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_blood_other.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_blood_other.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat in the middle holding a flashlight, as if that person had never been in the picture. The lit flashlight now stands on the table, shining on the paper the same way. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_cure_hint_base.png`** — 치료 단서 — 왼쪽 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_CURE_HINT`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_cure_hint.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_cure_hint.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat at the left rubbing her eyes, as if that person had never been in the picture. The desk lamp, her glasses and the thick old book stay on the desk; the girl writes alone. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_cure_attempt_base.png`** — 치료 시도 — 시계 든 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_CURE_ATTEMPT`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_cure_attempt.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_cure_attempt.png`
 ```
 Edit the reference image. Completely remove the woman in the white coat sitting at the desk holding an alarm clock, as if that person had never been in the picture. The alarm clock now stands on the desk next to the open notebook. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_cured_base.png`** — 완치 — 왼쪽 박 선생님 · 지운 판 한 장 (있으면 원화) · 쓰는 이벤트 `A4_CURED`
-- 참고 이미지: `Assets/_Project/Resources/Art/Story/Events/evt_a4_cured.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_cured.png`
 ```
 Edit the reference image. Completely remove the laughing woman in the white coat sitting at the left, as if that person had never been in the picture. Show the medicine cabinet and the curtain where she sat. Keep the girl with the short black bob haircut and the middle-aged man with glasses in the gray cardigan exactly as drawn — same face, pose, clothes and position. Keep the composition, camera angle, lighting, colors, line art, painterly shading and every other detail unchanged. Do not add any new person or object, do not redraw the rest of the image. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
 
 **`evt_a4_blood_solo.png`** — 혈액 맞음 — 박 선생님 혼자 그려진 컷. 박 선생님이 없는 판에는 주인공이 직접 하는 그림
-- 참고 이미지: ① `Story/Events/evt_a4_blood.jpg` ② 주인공 기준 시트
+- 참고 이미지: ① `ArtInbox/illustrations/events_정리/사용중/evt_a4_blood.png` ② 주인공 기준 시트 `ArtInbox/illustrations/char_seojin_sheet.png`
 ```
 Edit the reference image (image 1). Replace the woman in the white coat with the girl from the character sheet (image 2): Seojin, a 16-year-old Korean girl with a straight black bob just above the shoulders and straight bangs, a worn dark padded jacket over her navy school uniform. She stands in the same place and carefully checks the IV drip line with both hands, concentrating. Keep the room, the beds, the curtain, the lamp, the IV stand, the lighting, the colors and the line art and painterly shading exactly the same. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
@@ -342,7 +359,7 @@ Edit the reference image (image 1). Replace the woman in the white coat with the
 누군지 알 수 없는 뒷모습이라 겹 대신 **사람 수가 다른 판**을 만든다. 원화의 사람 수가 상한이고, 그보다 적으면 맞는 판을 쓴다.
 
 **`evt_cal_new_year`** — 새해 해돋이 — 담요 두른 뒷모습 다섯 (원화 5명) · 쓰는 이벤트 `CAL_NEW_YEAR`
-- 참고 이미지: `Story/Events/evt_cal_new_year.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_cal_new_year.png`
 - `evt_cal_new_year_n2.png`
 ```
 Edit the reference image. There are 5 of the figures wrapped in blankets sitting with their backs to us on the snowy rooftop, watching the sunrise. Remove 3 of them so that exactly 2 remain, still sitting or standing close together. Fill the freed space with the same ground and background. Keep the composition, lighting, colors and line art and painterly shading unchanged. Do not add anything. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
@@ -357,7 +374,7 @@ Edit the reference image. There are 5 of the figures wrapped in blankets sitting
 ```
 
 **`evt_a4_finale_raid`** — 최종 습격(사거리 파 판도 같은 그림) — 뒷모습 넷 (원화 4명) · 쓰는 이벤트 `A4_FINALE_RAID`, `A4_FINALE_RAID_KANGCHEOL`
-- 참고 이미지: `Story/Events/evt_a4_finale_raid.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_finale_raid.png`
 - `evt_a4_finale_raid_n1.png`
 ```
 Edit the reference image. There are 4 of the figures in winter jackets in the foreground, seen from behind, looking down from the rooftop wall. Remove 3 of them so that exactly 1 remain (one alone). Fill the freed space with the same ground and background. Keep the composition, lighting, colors and line art and painterly shading unchanged. Do not add anything. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
@@ -372,7 +389,7 @@ Edit the reference image. There are 4 of the figures in winter jackets in the fo
 ```
 
 **`evt_a4_night_before`** — 구조 전날 밤 — 멀리 모여 앉은 넷 (원화 4명) · 쓰는 이벤트 `A4_NIGHT_BEFORE`
-- 참고 이미지: `Story/Events/evt_a4_night_before.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_night_before.png`
 - `evt_a4_night_before_n2.png`
 ```
 Edit the reference image. There are 4 of the small figures huddled together on the mat in the snow next to the lantern. Remove 2 of them so that exactly 2 remain, still sitting or standing close together. Fill the freed space with the same ground and background. Keep the composition, lighting, colors and line art and painterly shading unchanged. Do not add anything. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
@@ -383,7 +400,7 @@ Edit the reference image. There are 4 of the small figures huddled together on t
 ```
 
 **`evt_a4_teacher_bedridden`** — 선생님이 누움 — 뒤쪽 어두운 뒷모습 셋 (원화 3명) · 쓰는 이벤트 `A4_TEACHER_BEDRIDDEN`
-- 참고 이미지: `Story/Events/evt_a4_teacher_bedridden.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a4_teacher_bedridden.png`
 - `evt_a4_teacher_bedridden_n0.png`
 ```
 Edit the reference image. Remove all of the dark figures sitting with their backs to us in the background on the right. Show the dark wall and floor there instead. Keep the two people in the foreground exactly as drawn. Keep the composition, lighting, colors and line art and painterly shading unchanged. Do not add anything. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
@@ -477,7 +494,7 @@ Edit the reference image (image 1). Add one more person: the senior, a tall quie
 ## 5. 원화 손질 (1장)
 
 **`evt_a2_library.png`** (P2) — 도서관 컷 뒤쪽 책상에 학생 둘이 앉아 있다. 아무도 없는 학교라 지운다. 받으면 같은 이름으로 덮어쓴다.
-- 참고 이미지: `Story/Events/evt_a2_library.jpg`
+- 참고 이미지: `ArtInbox/illustrations/events_정리/사용중/evt_a2_library.png`
 ```
 Edit the reference image. Remove the two small figures sitting at the desks in the background by the window. Show the empty desks, chairs and the sunlit window there instead. Keep the man with the crutch at the bookshelf and the girl reading in the foreground exactly as they are. Keep the composition, lighting, colors and line art and painterly shading unchanged. Do not add anything. 16:9. No gore, no blood, no visible wounds, no sexualized poses or revealing clothing, modest school uniforms, no text, no logo, no watermark.
 ```
