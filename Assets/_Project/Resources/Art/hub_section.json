@@ -1144,6 +1144,7 @@
     "Transition": 0.6,
     "UpdateHz": 15,
     "MaxDark": 0.88,
+    "AlphaGamma": 2.2,
     "DarkColor": "#060a18",
     "TintStrength": 0.35,
     "GlowStrength": 0.5,

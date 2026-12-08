@@ -187,7 +187,7 @@ namespace ApoGirl.Presentation.Screens
                 for (var cx = 0; cx < width; cx++)
                 {
                     var i = (cy * width + cx) * 3;
-                    _pixels[row + cx] = _model.Overlay(_current[i], _current[i + 1], _current[i + 2]);
+                    _pixels[row + cx] = _model.Overlay(_current[i], _current[i + 1], _current[i + 2], !_model.IsOutside(cx, cy));
                 }
             }
 

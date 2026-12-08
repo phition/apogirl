@@ -107,6 +107,12 @@ namespace ApoGirl.Presentation.Screens
         public float TintStrength = 0.35f;
         public float GlowStrength = 0.5f;
 
+        /// <summary>
+        /// 선형 색공간 보정: UI는 선형으로 섞여 덮개 짙기 a가 화면 밝기를 (1 − a)^0.45만 줄인다.
+        /// 눈에 보이는 어둠 d를 내려면 a = 1 − (1 − d)^AlphaGamma (감마 색공간 프로젝트면 1).
+        /// </summary>
+        public float AlphaGamma = 2.2f;
+
         public AmbientDef Day = new AmbientDef { LockedScale = 0.12f };
         public AmbientDef Night = new AmbientDef { Room = 0.14f, WindowRoom = 0.22f, Stairs = 0.1f, Outside = 0.3f, LockedScale = 0.35f, Color = "#8696c8", WetScale = 0.8f };
 
@@ -169,7 +175,7 @@ namespace ApoGirl.Presentation.Screens
     }
 
     /// <summary>조명 계산에 넣는 지금 상황 (HubSectionView가 상태를 읽어 채운다, 규칙은 모른다).</summary>
-    internal sealed class HubLightScene
+    public sealed class HubLightScene
     {
         public bool Night;
         public bool Wet;
@@ -188,7 +194,7 @@ namespace ApoGirl.Presentation.Screens
         public readonly List<Carrier> Carriers = new List<Carrier>();
         public readonly HashSet<string> Appliances = new HashSet<string>();
 
-        internal sealed class Room
+        public sealed class Room
         {
             public string Id = "";
             public int Floor;
@@ -210,14 +216,14 @@ namespace ApoGirl.Presentation.Screens
             public HubRoomLightDef[] Lights = Array.Empty<HubRoomLightDef>();
         }
 
-        internal struct Door
+        public struct Door
         {
             public int Floor;
             public float X;
             public bool Open;
         }
 
-        internal struct Carrier
+        public struct Carrier
         {
             public int Floor;
             public float X;
@@ -229,7 +235,7 @@ namespace ApoGirl.Presentation.Screens
     /// 허브 조명 계산 (UI를 모르는 순수 계산): 단면도 모양을 받아 칸마다 빛(RGB, 1 = 그림 그대로)을 채우고,
     /// 빛 지도를 덮을 색(어둠 + 빛 물듦)으로 바꾼다. 빛은 제 방(층·방 폭) 안에만 퍼지고, 열린 문으로만 이웃 방에 샌다.
     /// </summary>
-    internal sealed class HubLightModel
+    public sealed class HubLightModel
     {
         private const int RegionOutside = -1;
         private const int RegionStairs = -2;
@@ -294,6 +300,9 @@ namespace ApoGirl.Presentation.Screens
         }
 
         public (float X, float Y) CellCenter(int cx, int cy) => (X0 + (cx + 0.5f) * Cell, Y0 + (cy + 0.5f) * Cell);
+
+        /// <summary>건물 밖 칸인가 — 바깥은 하늘·마당 그림(HubSkyView·밤 색조)이 맡으니 덮개는 빛 번짐만 그린다.</summary>
+        public bool IsOutside(int cx, int cy) => _region[cy * Width + cx] == RegionOutside;
 
         /// <summary>그 높이가 몇 층 안인가 (건물 위·아래 밖이면 −1).</summary>
         public int FloorAt(float y)
@@ -677,10 +686,10 @@ namespace ApoGirl.Presentation.Screens
         }
 
         /// <summary>빛 한 칸을 덮을 색으로: 어두운 만큼 어둠 색, 색 있는 빛은 그 색으로 조금 물들이고, 1을 넘는 빛은 번진다.</summary>
-        public Color32 Overlay(float r, float g, float b)
+        public Color32 Overlay(float r, float g, float b, bool darken = true)
         {
             var level = Mathf.Max(r, Mathf.Max(g, b));
-            var darkA = Mathf.Clamp01(1f - level) * _config.MaxDark;
+            var darkA = darken ? Mathf.Clamp01(1f - level) * _config.MaxDark : 0f;
             var tintA = 0f;
             var hue = Color.black;
             if (level > 0.001f)
@@ -690,6 +699,9 @@ namespace ApoGirl.Presentation.Screens
                 tintA = Mathf.Clamp01(_config.TintStrength * chroma * Mathf.Min(level, 1f) + _config.GlowStrength * Mathf.Max(0f, level - 1f));
             }
 
+            var gamma = Mathf.Max(1f, _config.AlphaGamma);
+            darkA = 1f - Mathf.Pow(1f - Mathf.Clamp01(darkA), gamma);
+            tintA = 1f - Mathf.Pow(1f - Mathf.Clamp01(tintA), gamma);
             var a = darkA + tintA * (1f - darkA);
             if (a <= 0.0001f)
             {
