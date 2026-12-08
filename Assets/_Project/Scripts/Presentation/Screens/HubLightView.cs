@@ -14,6 +14,9 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>디버그(F1)에서 끈다 — 끄면 예전 방 막(hub-dark·hub-glow)으로 돌아간다.</summary>
         public static bool DebugOff;
 
+        /// <summary>디버그(F1): 계획 중에도 밤 빛으로 본다 (실행하지 않고 밤 조명 확인).</summary>
+        public static bool DebugNight;
+
         private static Texture2D _shadowTexture;
 
         private readonly VisualElement _layer;

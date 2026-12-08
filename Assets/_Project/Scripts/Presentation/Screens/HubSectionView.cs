@@ -2077,7 +2077,7 @@ namespace ApoGirl.Presentation.Screens
             var weather = state.Base.Weather;
             var scene = new HubLightScene
             {
-                Night = _executing && _phase == DayPhase.Night,
+                Night = (_executing && _phase == DayPhase.Night) || HubLightView.DebugNight,
                 Wet = weather == WeatherType.Rain || (weather == WeatherType.Cold && CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter),
                 PowerOn = PowerRules.Running(state),
                 Outage = state.Base.PowerRestored && state.Flags.Contains(PowerRules.FlagBroken),
