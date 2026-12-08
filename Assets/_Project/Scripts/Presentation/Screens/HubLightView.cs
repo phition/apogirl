@@ -17,6 +17,17 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>디버그(F1): 계획 중에도 밤 빛으로 본다 (실행하지 않고 밤 조명 확인).</summary>
         public static bool DebugNight;
 
+        /// <summary>
+        /// 플레이를 시작할 때 디버그 값을 끈다 — 이 프로젝트는 플레이 진입 때 도메인 리로드를 하지 않아(Enter Play Mode Options)
+        /// 정적 값이 지난 플레이에서 그대로 남는다 (켜 둔 밤 빛 미리 보기가 다음 플레이의 낮까지 밤으로 만들었다).
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetDebug()
+        {
+            DebugOff = false;
+            DebugNight = false;
+        }
+
         private static Texture2D _shadowTexture;
 
         private readonly VisualElement _layer;
