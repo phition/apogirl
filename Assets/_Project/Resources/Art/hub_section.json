@@ -115,6 +115,19 @@
           "Key": "decor_bucket",
           "X": 86
         }
+      ],
+      "Lights": [
+        {
+          "X": 30,
+          "Y": 96,
+          "Color": "#4cff8a",
+          "Intensity": 0.75,
+          "Radius": 34,
+          "Stretch": 0.8,
+          "When": "Night",
+          "Power": "Restored",
+          "NeedsOpen": false
+        }
       ]
     },
     {
@@ -619,6 +632,17 @@
           "Key": "hub_built_boil",
           "X": 132
         }
+      ],
+      "Lights": [
+        {
+          "X": 162,
+          "Y": 40,
+          "Color": "#bfe8ff",
+          "Intensity": 0.25,
+          "Radius": 22,
+          "When": "Night",
+          "Appliance": "FRIDGE"
+        }
       ]
     },
     {
@@ -678,6 +702,17 @@
           "Flag": "POWER_RESTORED",
           "Key": "hub_built_generator",
           "X": 126
+        }
+      ],
+      "Lights": [
+        {
+          "X": 50,
+          "Y": 38,
+          "Color": "#ffcf6a",
+          "Intensity": 0.45,
+          "Radius": 30,
+          "When": "Always",
+          "Appliance": "CONSOLE"
         }
       ]
     },
@@ -771,7 +806,29 @@
           "X": 76
         }
       ],
-      "BuiltProps": []
+      "BuiltProps": [],
+      "Lights": [
+        {
+          "X": 40,
+          "Y": 34,
+          "Color": "#8fd0ff",
+          "Intensity": 0.55,
+          "Radius": 36,
+          "Flicker": 0.04,
+          "When": "Always",
+          "Appliance": "COMPUTER"
+        },
+        {
+          "X": 104,
+          "Y": 34,
+          "Color": "#8fd0ff",
+          "Intensity": 0.55,
+          "Radius": 36,
+          "Flicker": 0.04,
+          "When": "Always",
+          "Appliance": "COMPUTER"
+        }
+      ]
     },
     {
       "Id": "GYM",
@@ -1080,5 +1137,98 @@
   },
   "BbsRoom": "COMPUTER",
   "BbsProp": "prop_computer",
-  "BbsFlag": "BBS_KNOWN"
+  "BbsFlag": "BBS_KNOWN",
+  "Lighting": {
+    "Enabled": true,
+    "Cell": 2,
+    "Transition": 0.6,
+    "UpdateHz": 15,
+    "MaxDark": 0.88,
+    "DarkColor": "#060a18",
+    "TintStrength": 0.35,
+    "GlowStrength": 0.5,
+    "Day": {
+      "Room": 0.9,
+      "WindowRoom": 1.0,
+      "Stairs": 0.85,
+      "Outside": 1.0,
+      "LockedScale": 0.12,
+      "Color": "#ffffff",
+      "WetScale": 0.85
+    },
+    "Night": {
+      "Room": 0.14,
+      "WindowRoom": 0.22,
+      "Stairs": 0.1,
+      "Outside": 0.3,
+      "LockedScale": 0.35,
+      "Color": "#8696c8",
+      "WetScale": 0.8
+    },
+    "OutageScale": 0.8,
+    "OutageFlickerSeconds": 1.6,
+    "OutageFlickerRate": 9,
+    "Window": {
+      "SunColor": "#ffe2b0",
+      "SunIntensity": 0.35,
+      "SunSlant": 0.45,
+      "MoonColor": "#9fb4e6",
+      "MoonIntensity": 0.16,
+      "MoonSlant": -0.3,
+      "Fade": 0.6,
+      "PlankScale": 0.35,
+      "WetScale": 0.3
+    },
+    "Ceiling": {
+      "Color": "#fff1d6",
+      "Intensity": 1.0,
+      "Radius": 95,
+      "Stretch": 1.15,
+      "Flicker": 0,
+      "Height": 0
+    },
+    "CeilingProps": [
+      "prop_ceiling_lamp"
+    ],
+    "CeilingSpacing": 110,
+    "Lantern": {
+      "Color": "#ffb060",
+      "Intensity": 1.0,
+      "Radius": 72,
+      "Stretch": 1,
+      "Flicker": 0.1,
+      "Height": 12
+    },
+    "LanternProp": "decor_lantern",
+    "Candle": {
+      "Color": "#ffa04a",
+      "Intensity": 0.8,
+      "Radius": 46,
+      "Stretch": 1,
+      "Flicker": 0.16,
+      "Height": 34
+    },
+    "Carried": {
+      "Color": "#ffa850",
+      "Intensity": 0.7,
+      "Radius": 42,
+      "Stretch": 1,
+      "Flicker": 0.14,
+      "Height": 32
+    },
+    "Leak": {
+      "Radius": 70,
+      "Strength": 0.75,
+      "MinDifference": 0.12
+    },
+    "Actor": {
+      "Height": 30,
+      "Response": 1.1,
+      "MinTint": 0.28,
+      "ShadowWidth": 26,
+      "ShadowAlpha": 0.45,
+      "ShadowStretch": 18,
+      "ShadowLightMin": 0.25
+    }
+  }
 }

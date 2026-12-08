@@ -73,6 +73,9 @@ namespace ApoGirl.Presentation.Screens
             public float CdShelfY = 56;
             public float CdJacketSize = 15;
             public float CdJacketGap = 2;
+
+            /// <summary>방에 놓인 빛 (비상구 표시등·기기 화면 등, 허브 조명 A안).</summary>
+            public HubRoomLightDef[] Lights = Array.Empty<HubRoomLightDef>();
         }
 
         [Serializable]
@@ -272,6 +275,9 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>단면도 뒤 바깥 풍경 (마을·하늘·날씨).</summary>
         public HubSkyConfig Sky = new HubSkyConfig();
 
+        /// <summary>단면도 조명 (낮·밤·전력·정전·잠긴 방·문틈 빛·캐릭터 색, 사용자 결정 2026-12-08 A안).</summary>
+        public HubLightingConfig Lighting = new HubLightingConfig();
+
         private static HubSectionConfig _loaded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -401,6 +407,11 @@ namespace ApoGirl.Presentation.Screens
         private readonly VisualElement _sky;
         private readonly VisualElement _building;
         private readonly VisualElement _actorLayer;
+
+        /// <summary>빛 지도 (건물 위·이름표 아래)와 방 이름표·빛 테두리 겹 (빛에 가리지 않게).</summary>
+        private readonly VisualElement _lightLayer;
+        private readonly VisualElement _marks;
+        private readonly HubLightView _light;
         private readonly VisualElement _roomPanel;
         private readonly VisualElement _cdDetail;
         private readonly HubSkyView _skyView;
@@ -424,6 +435,10 @@ namespace ApoGirl.Presentation.Screens
             var skyOrigin = Add(_sky, "hub-sky-origin");
             _skyView = new HubSkyView(skyOrigin, _host.parent ?? _host, _config.Sky, _config.Scale);
             _building = Add(_host, "hub-building");
+            _lightLayer = Add(_host, "hub-light");
+            _light = new HubLightView(_lightLayer, _config.Lighting, _config.Scale);
+            _marks = Add(_host, "hub-marks");
+            _marks.pickingMode = PickingMode.Ignore;
             _actorLayer = Add(_host, "hub-actors");
             _actorLayer.pickingMode = PickingMode.Ignore;
             _roomPanel = Add(_host, "hub-room-panel");
@@ -634,7 +649,7 @@ namespace ApoGirl.Presentation.Screens
 
                 var away = awayRooms.Contains(room.Def.Id);
                 room.Name.text = away ? RoomName(room.Def) + "  " + Loc.T("hub.room_away") : RoomName(room.Def);
-                room.Element.EnableInClassList("away", away);
+                room.SetClass("away", away);
             }
         }
 
@@ -698,6 +713,7 @@ namespace ApoGirl.Presentation.Screens
         private void Build(GameState state)
         {
             _building.Clear();
+            _marks.Clear();
             _rooms.Clear();
             HideRoomPanel();
             _host.style.width = Px(_config.Width);
@@ -840,17 +856,24 @@ namespace ApoGirl.Presentation.Screens
                     view.Glow.pickingMode = PickingMode.Ignore;
                 }
 
-                view.Ring = Place(element, "hub-ring", 0, 0, def.Width, height);
+                // 이름표·빛 테두리는 빛 지도 위 겹에 (밤에도 읽히게). 방 상태 클래스는 방과 이름표 겹에 같이 단다
+                var mark = Place(_marks, "hub-room-mark", def.X, top, def.Width, height);
+                mark.pickingMode = PickingMode.Ignore;
+                mark.EnableInClassList("roof", def.Roof);
+                view.Mark = mark;
+                view.Ring = Place(mark, "hub-ring", 0, 0, def.Width, height);
                 view.Ring.pickingMode = PickingMode.Ignore;
                 view.Ring.EnableInClassList("on", def.Id == _highlighted);
 
                 var name = new Label(RoomName(def));
                 name.AddToClassList("hub-room-name");
                 name.pickingMode = PickingMode.Ignore;
-                element.Add(name);
+                mark.Add(name);
                 view.Name = name;
-                element.EnableInClassList("locked", !open);
-                element.EnableInClassList("shelter", def.Id == shelter);
+                view.SetClass("locked", !open);
+                view.SetClass("shelter", def.Id == shelter);
+                element.RegisterCallback<PointerEnterEvent>(_ => mark.AddToClassList("hover"));
+                element.RegisterCallback<PointerLeaveEvent>(_ => mark.RemoveFromClassList("hover"));
                 if (!open)
                 {
                     name.text = "?";
@@ -865,7 +888,7 @@ namespace ApoGirl.Presentation.Screens
             }
 
             BuildWalls();
-
+            RebuildLight();
         }
 
         /// <summary>
@@ -1633,10 +1656,15 @@ namespace ApoGirl.Presentation.Screens
 
         private Actor NewActor(string kind)
         {
+            var shadow = new VisualElement { pickingMode = PickingMode.Ignore };
+            shadow.AddToClassList("hub-actor-shadow");
+            shadow.style.backgroundImage = new StyleBackground(HubLightView.ShadowTexture());
+            shadow.style.backgroundSize = new StyleBackgroundSize(new BackgroundSize(Length.Percent(100), Length.Percent(100)));
+            _actorLayer.Add(shadow);
             var element = new VisualElement { pickingMode = PickingMode.Ignore };
             element.AddToClassList("hub-actor");
             _actorLayer.Add(element);
-            var actor = new Actor { Kind = kind, Element = element, Scale = _config.Scale };
+            var actor = new Actor { Kind = kind, Element = element, Shadow = shadow, Scale = _config.Scale };
             _actors.Add(actor);
             return actor;
         }
@@ -1649,6 +1677,7 @@ namespace ApoGirl.Presentation.Screens
             }
 
             actor.Element.RemoveFromHierarchy();
+            actor.Shadow?.RemoveFromHierarchy();
             _actors.Remove(actor);
             actor = null;
         }
@@ -1979,6 +2008,8 @@ namespace ApoGirl.Presentation.Screens
             TickDoors(dt);
             TickBubbles(dt);
             TickIdle(dt);
+            _light.Tick(dt, LightScene);
+            ShadeActors();
 
             _lightTimer += dt;
             if (_lightTimer > 0.3f)
@@ -2007,11 +2038,158 @@ namespace ApoGirl.Presentation.Screens
                     continue;
                 }
 
-                var occupied = _actors.Any(a => !a.Away && a.Floor == room.Def.Floor && a.X >= room.Def.X && a.X < room.Def.X + room.Def.Width && !room.Def.Roof);
-                room.Dark.EnableInClassList("night", night && !occupied);
-                room.Dark.EnableInClassList("dim", night && occupied);
-                room.Dark.EnableInClassList("blackout", night && blackout && !occupied);
-                room.Glow.EnableInClassList("on", night && occupied);
+                // 허브 조명이 켜져 있으면 빛 지도가 맡는다 (방 막은 비워 둔다 — 잠긴 방 막은 USS가 그대로 깐다)
+                var lit = _light.Active;
+                room.Dark.EnableInClassList("lit", lit);
+                var occupied = Occupied(room.Def);
+                room.Dark.EnableInClassList("night", !lit && night && !occupied);
+                room.Dark.EnableInClassList("dim", !lit && night && occupied);
+                room.Dark.EnableInClassList("blackout", !lit && night && blackout && !occupied);
+                room.Glow.EnableInClassList("on", !lit && night && occupied);
+            }
+        }
+
+        /// <summary>그 방에 사람이 있는가 (밖에 나간 사람·고양이는 빼고, 옥상은 늘 아니다).</summary>
+        private bool Occupied(HubSectionConfig.RoomDef def) =>
+            !def.Roof && _actors.Any(a => !a.Away && !Core.Rules.CatRules.IsCat(a.Id) && a.Floor == def.Floor && a.X >= def.X && a.X < def.X + def.Width);
+
+        // ── 허브 조명 (사용자 결정 2026-12-08 A안) ──
+
+        /// <summary>단면도를 다시 지은 뒤: 방 모양으로 빛 계산 틀을 새로 만든다.</summary>
+        private void RebuildLight()
+        {
+            var rooms = _config.Rooms.Where(r => !r.Roof).Select(r => (r.Floor, r.X, r.Width)).ToList();
+            var model = new HubLightModel(_config.Lighting, _config.Width, _config.FloorHeight, FloorBottom(0), _config.StairsX, _config.StairsWidth, rooms);
+            _light.Rebuild(model);
+        }
+
+        /// <summary>지금 상황을 조명 계산에 넘길 꼴로 (규칙은 상태에서 읽기만 한다).</summary>
+        private HubLightScene LightScene()
+        {
+            var state = _session.State;
+            if (state == null)
+            {
+                return null;
+            }
+
+            var balance = _session.Definitions.Balance;
+            var lighting = _config.Lighting;
+            var weather = state.Base.Weather;
+            var scene = new HubLightScene
+            {
+                Night = _executing && _phase == DayPhase.Night,
+                Wet = weather == WeatherType.Rain || (weather == WeatherType.Cold && CalendarRules.GetSeason(state.Calendar.Week) == Season.Winter),
+                PowerOn = PowerRules.Running(state),
+                Outage = state.Base.PowerRestored && state.Flags.Contains(PowerRules.FlagBroken),
+                Restored = state.Base.PowerRestored,
+            };
+            foreach (var appliance in PowerRules.Powered(state, balance))
+            {
+                scene.Appliances.Add(appliance.Id);
+            }
+
+            var shelter = Shelter(state);
+            var planked = !string.IsNullOrEmpty(_config.PlankFlag) && state.Flags.Contains(_config.PlankFlag);
+            var window = Tex(_config.WindowKey);
+            var lanternProp = _config.ShelterProps.FirstOrDefault(p => p.Key == lighting.LanternProp);
+            foreach (var def in _config.Rooms.Where(r => !r.Roof))
+            {
+                var top = FloorBottom(def.Floor) - _config.FloorHeight;
+                var room = new HubLightScene.Room
+                {
+                    Id = def.Id,
+                    Floor = def.Floor,
+                    X = def.X,
+                    Width = def.Width,
+                    Open = _rooms.TryGetValue(def.Id, out var view) ? view.Open : IsOpen(state, def),
+                    Occupied = Occupied(def),
+                    Shelter = def.Id == shelter,
+                    Planked = planked && def.Floor == 0,
+                    Lights = def.Lights ?? Array.Empty<HubRoomLightDef>(),
+                };
+
+                // 창: 소품과 같은 자리 (가운데 X, 바닥선에서 Y 위), 유리만 쓰게 테두리를 조금 깎는다
+                if (window != null)
+                {
+                    foreach (var w in def.Windows)
+                    {
+                        var bottom = top + _config.FloorHeight - 8f - w.Y;
+                        room.Windows.Add(Rect.MinMaxRect(def.X + w.X - window.width * 0.5f + 4f, bottom - window.height + 4f, def.X + w.X + window.width * 0.5f - 4f, bottom - 4f));
+                    }
+                }
+
+                // 천장등: 천장등 소품 자리, 없으면 방 폭에 고르게
+                foreach (var prop in def.Props.Where(p => lighting.CeilingProps.Contains(p.Key)))
+                {
+                    room.CeilingX.Add(def.X + prop.X);
+                }
+
+                if (room.CeilingX.Count == 0)
+                {
+                    var count = Mathf.Max(1, Mathf.RoundToInt(def.Width / Mathf.Max(20f, lighting.CeilingSpacing)));
+                    for (var i = 0; i < count; i++)
+                    {
+                        room.CeilingX.Add(def.X + def.Width * (i + 0.5f) / count);
+                    }
+                }
+
+                if (room.Shelter && lanternProp != null)
+                {
+                    room.Lantern = new Vector2(def.X + def.Width + lanternProp.X, lighting.Lantern.Height + lanternProp.Y);
+                }
+
+                scene.Rooms.Add(room);
+            }
+
+            foreach (var door in _doors)
+            {
+                scene.Doors.Add(new HubLightScene.Door { Floor = door.Floor, X = door.X, Open = door.Open });
+            }
+
+            if (scene.Night)
+            {
+                // 걷는 사람이 드는 촛불 (고양이는 들지 않는다)
+                foreach (var actor in _actors.Where(a => a.Walking && !a.Away && !Core.Rules.CatRules.IsCat(a.Id)))
+                {
+                    scene.Carriers.Add(new HubLightScene.Carrier { Floor = actor.Floor, X = actor.X, Phase = actor.Phase * 10f });
+                }
+            }
+
+            return scene;
+        }
+
+        /// <summary>캐릭터 색칠과 발밑 그림자 (빛 지도를 읽는다). 조명을 끄면 그림 그대로·그림자 없음.</summary>
+        private void ShadeActors()
+        {
+            var lit = _light.Active;
+            foreach (var actor in _actors)
+            {
+                var visible = !actor.Away && !actor.Element.ClassListContains("hidden");
+                if (!lit || !visible)
+                {
+                    actor.Element.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+                    if (actor.Shadow != null)
+                    {
+                        actor.Shadow.style.display = DisplayStyle.None;
+                    }
+
+                    continue;
+                }
+
+                var feet = FloorBottom(actor.Floor) - 6f;
+                actor.Element.style.unityBackgroundImageTintColor = _light.ActorTint(actor.X, feet);
+                if (actor.Shadow != null)
+                {
+                    var (left, width, alpha) = _light.Shadow(actor.X, feet);
+                    var shadow = actor.Shadow.style;
+                    shadow.display = DisplayStyle.Flex;
+                    shadow.position = Position.Absolute;
+                    shadow.left = Px(left);
+                    shadow.width = Px(width);
+                    shadow.top = Px(feet - 3f);
+                    shadow.height = Px(6f);
+                    shadow.opacity = alpha;
+                }
             }
         }
 
@@ -2151,6 +2329,15 @@ namespace ApoGirl.Presentation.Screens
             public VisualElement Ring;
             public Label Name;
             public bool Open;
+
+            /// <summary>이름표·빛 테두리 겹의 방 자리 (빛 지도 위).</summary>
+            public VisualElement Mark;
+
+            public void SetClass(string cssClass, bool on)
+            {
+                Element.EnableInClassList(cssClass, on);
+                Mark?.EnableInClassList(cssClass, on);
+            }
         }
 
         /// <summary>단면도 위의 사람 하나: 층·위치, 걷는 길(계단을 거쳐), 대기·걷기 프레임.</summary>
@@ -2163,6 +2350,9 @@ namespace ApoGirl.Presentation.Screens
             private bool _facingLeft;
 
             public string Kind;
+
+            /// <summary>발밑 그림자 (빛 반대쪽으로 늘어난다, 허브 조명).</summary>
+            public VisualElement Shadow;
 
             /// <summary>사람 ID (선생님은 NPC_TEACHER, 동료는 NPC_…). 주인공은 비어 있다.</summary>
             public string Id;
