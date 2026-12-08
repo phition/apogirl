@@ -201,6 +201,8 @@ def doc(bs):
     total = len(bs) + len(WEAPONS)
     add('# 힉스필드 에셋 16차: PixelLab 몫이던 탐험 주인공 그림 · 잠든 좀비 소리 (2026-11-25)')
     add('')
+    add('> **2026-12-08: 이 문서에서 아직 받지 않은 요청은 [HIGGSFIELD_ASSETS_21.md](HIGGSFIELD_ASSETS_21.md) 2부로 옮겼다. 받을 때는 21차 문서를 본다.**')
+    add('')
     add('> 이 문서는 `python Tools/make_higgsfield_doc16.py`로 만든다. 고칠 때는 스크립트를 고치고 다시 돌린다.')
     add('')
     add('PixelLab에 보내려고 아껴 둔 탐험 그림을 **힉스필드로 받는** 문서다. 크레딧 문제로 미룬 두 가지를 옮겼다.')
