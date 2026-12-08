@@ -1171,12 +1171,13 @@
     "OutageFlickerRate": 9,
     "Window": {
       "SunColor": "#ffe2b0",
-      "SunIntensity": 0.35,
+      "SunIntensity": 0.2,
       "SunSlant": 0.45,
       "MoonColor": "#9fb4e6",
       "MoonIntensity": 0.16,
       "MoonSlant": -0.3,
-      "Fade": 0.6,
+      "Fade": 0.7,
+      "Soft": 0.6,
       "PlankScale": 0.35,
       "WetScale": 0.3
     },

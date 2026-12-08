@@ -1951,6 +1951,10 @@ Button.base-advice-line:hover { background-color: rgba(42, 38, 32, 0.12); color:
 .hub-glow.lit { background-color: rgba(0, 0, 0, 0); }
 .section-frame.night .hub-yard, .section-frame.night .hub-yard-wall { -unity-background-image-tint-color: rgb(96, 104, 132); }
 .section-frame.night .hub-yard { background-color: rgb(30, 31, 38); border-color: rgb(44, 46, 56); }
+/* 밤의 눈: 쌓인 눈(옥상·담 위)은 달빛을 받아 주변 소품(96,104,132)보다 조금 밝은 푸른 회색, 옥상 바닥은 소품과 같은 밤빛, 내리는 눈은 옅게 */
+.hub-room.roof.night .hub-snow-cap, .section-frame.night .hub-snow-cap { -unity-background-image-tint-color: rgb(120, 128, 156); }
+.hub-room.roof.night .hub-parapet { background-color: rgb(38, 40, 50); }
+.hub-sky.night .hub-snow { background-color: rgba(176, 186, 212, 0.7); }
 
 /* ── 선생님 한마디: 5초 뒤 접혀 뱃지만 남는다 (HubScreen.ShowTeacherNote). 누르면 마지막 말이 다시 펼쳐진다 ── */
 .teacher-box.collapsed {

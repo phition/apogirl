@@ -2021,7 +2021,8 @@ namespace ApoGirl.Presentation.Screens
 
         private void ApplyLight()
         {
-            var night = _executing && _phase == DayPhase.Night;
+            // 디버그 밤 빛 미리 보기면 옥상·마당·하늘 겹도 밤빛으로 (하늘 그림 자체는 실제 시각을 따른다)
+            var night = (_executing && _phase == DayPhase.Night) || HubLightView.DebugNight;
             _sky.EnableInClassList("night", night);
             _host.parent?.EnableInClassList("night", night);
             var blackout = _session.State != null && ApoGirl.Core.Rules.PowerRules.IsBlackout(_session.State);
@@ -2059,7 +2060,8 @@ namespace ApoGirl.Presentation.Screens
         private void RebuildLight()
         {
             var rooms = _config.Rooms.Where(r => !r.Roof).Select(r => (r.Floor, r.X, r.Width)).ToList();
-            var model = new HubLightModel(_config.Lighting, _config.Width, _config.FloorHeight, FloorBottom(0), _config.StairsX, _config.StairsWidth, rooms);
+            var model = new HubLightModel(_config.Lighting, _config.Width, _config.FloorHeight, FloorBottom(0), _config.StairsX, _config.StairsWidth, rooms,
+                outerWall: _config.Walls.OuterWidth - 2f);
             _light.Rebuild(model);
         }
 

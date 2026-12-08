@@ -32,14 +32,17 @@ namespace ApoGirl.Presentation.Screens
         public sealed class WindowDef
         {
             public string SunColor = "#ffe2b0";
-            public float SunIntensity = 0.35f;
+            public float SunIntensity = 0.2f;
             public float SunSlant = 0.45f;
             public string MoonColor = "#9fb4e6";
             public float MoonIntensity = 0.16f;
             public float MoonSlant = -0.3f;
 
             /// <summary>빛줄기가 바닥까지 가며 옅어지는 정도 (0 = 그대로, 1 = 바닥에서 0).</summary>
-            public float Fade = 0.6f;
+            public float Fade = 0.7f;
+
+            /// <summary>줄기 양옆이 옅어지는 폭 (줄기 폭에 대한 비율, 0 = 칼같은 경계, 1 = 가운데만 온전).</summary>
+            public float Soft = 0.6f;
 
             /// <summary>판자를 덧댄 창·비 오는 날의 배율.</summary>
             public float PlankScale = 0.35f;
@@ -240,6 +243,9 @@ namespace ApoGirl.Presentation.Screens
         private const int RegionOutside = -1;
         private const int RegionStairs = -2;
 
+        /// <summary>건물 껍데기: 바깥 벽돌 벽·맨 위층 천장 위 턱 (바깥 바탕 빛으로 어두워진다, 방 빛은 닿지 않는다).</summary>
+        private const int RegionShell = -3;
+
         private readonly HubLightingConfig _config;
         private readonly float _floorHeight;
         private readonly float _floorZero;
@@ -262,9 +268,10 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>
         /// 단면도 모양: 건물 폭, 층 높이, 1층 바닥선(위에서부터 그림 픽셀), 계단실, 방(층·왼쪽·폭 — HubLightScene.Rooms와 같은 차례).
         /// 빛 지도는 바깥 벽까지 덮도록 건물 양옆 Margin, 맨 위층 천장 위 Top만큼 넓힌다.
+        /// 건물 양옆 OuterWall 폭(바깥 벽돌 벽)과 천장 위 Top 띠는 껍데기로 어두워지고, 그 밖(마당·하늘)은 덮지 않는다.
         /// </summary>
         public HubLightModel(HubLightingConfig config, float buildingWidth, float floorHeight, float floorZeroBottom, float stairsX, float stairsWidth,
-            IEnumerable<(int Floor, float X, float Width)> rooms, float margin = 12f, float top = 6f)
+            IEnumerable<(int Floor, float X, float Width)> rooms, float margin = 12f, float top = 6f, float outerWall = 0f)
         {
             _config = config ?? new HubLightingConfig();
             Cell = Mathf.Max(1, _config.Cell);
@@ -294,7 +301,10 @@ namespace ApoGirl.Presentation.Screens
                     var floor = FloorAt(y);
                     var index = cy * Width + cx;
                     _regionFloor[index] = floor;
-                    _region[index] = floor < 0 || x < 0f || x >= buildingWidth ? RegionOutside : RegionAt(floor, x);
+                    var inShell = x >= -outerWall && x < buildingWidth + outerWall && y >= Y0 && y < floorZeroBottom;
+                    _region[index] = floor >= 0 && x >= 0f && x < buildingWidth ? RegionAt(floor, x)
+                        : inShell ? RegionShell
+                        : RegionOutside;
                 }
             }
         }
@@ -364,7 +374,7 @@ namespace ApoGirl.Presentation.Screens
                 var region = _region[index];
                 var level = region >= 0 && region < roomLevel.Length ? roomLevel[region]
                     : region == RegionStairs ? ambient.Stairs * wet * outage
-                    : ambient.Outside * wet;
+                    : ambient.Outside * wet;   // 껍데기·바깥 (바깥은 그릴 때 어둡게 덮지 않는다)
                 Light[index * 3] = ambientColor.r * level;
                 Light[index * 3 + 1] = ambientColor.g * level;
                 Light[index * 3 + 2] = ambientColor.b * level;
@@ -578,7 +588,16 @@ namespace ApoGirl.Presentation.Screens
                     return;
                 }
 
-                var f = intensity * (1f - _config.Window.Fade * Mathf.Clamp01((y - window.yMin) / length));
+                // 가장자리는 Soft만큼 옅어진다 (줄기 폭에 대한 비율, 0 = 칼같은 경계)
+                var edge = 1f;
+                var soft = _config.Window.Soft;
+                if (soft > 0f)
+                {
+                    var u = (x - (window.xMin + offset)) / Mathf.Max(1f, window.width);
+                    edge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(Mathf.Min(u, 1f - u) / (soft * 0.5f)));
+                }
+
+                var f = intensity * edge * (1f - _config.Window.Fade * Mathf.Clamp01((y - window.yMin) / length));
                 Add(index, color, f);
             });
         }
@@ -700,8 +719,8 @@ namespace ApoGirl.Presentation.Screens
             }
 
             var gamma = Mathf.Max(1f, _config.AlphaGamma);
+            // 보정은 어둠에만: 밝은 색으로 섞는 물듦·번짐은 선형에서 오히려 세게 보이니 그대로 둔다
             darkA = 1f - Mathf.Pow(1f - Mathf.Clamp01(darkA), gamma);
-            tintA = 1f - Mathf.Pow(1f - Mathf.Clamp01(tintA), gamma);
             var a = darkA + tintA * (1f - darkA);
             if (a <= 0.0001f)
             {

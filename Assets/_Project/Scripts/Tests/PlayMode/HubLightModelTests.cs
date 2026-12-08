@@ -139,6 +139,20 @@ namespace ApoGirl.Tests.PlayMode
         }
 
         [Test]
+        public void Night_OuterWallDarkens_YardBeyondIsLeftToSky()
+        {
+            var model = new HubLightModel(new HubLightingConfig(), 320f, FloorHeight, FloorZero, 150f, 20f,
+                new[] { (0, 0f, 150f), (0, 170f, 150f) }, outerWall: 8f);
+            model.Compute(Scene(night: true));
+            var cy = model.Height - 10;
+
+            // x = −5: 바깥 벽돌 벽 (껍데기) / x = −11: 벽 너머 마당
+            Assert.IsFalse(model.IsOutside(3, cy), "바깥 벽은 건물 껍데기");
+            Assert.Less(Level(model, -5f, FloorZero - 20f), 0.5f, "밤에는 바깥 벽도 어둡다");
+            Assert.IsTrue(model.IsOutside(0, cy), "벽 너머는 하늘·마당 그림이 맡는다");
+        }
+
+        [Test]
         public void Overlay_FullLightIsClear_DarkIsCovered_OutsideOnlyGlows()
         {
             var model = Model();
