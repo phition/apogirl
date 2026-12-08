@@ -566,15 +566,26 @@
       "Kind": "Story",
       "Priority": 55,
       "Condition": {
-        "FlagsAll": [
-          "A2_STARTED"
-        ],
+        "WeekMin": 10,
         "FlagsNone": [
           "LOC_RESIDENTIAL"
         ],
-        "ActionIds": [
-          "ACT_EXP_DAY_STORE",
-          "ACT_EXP_NIGHT_STORE"
+        "ActionCategories": [
+          "Expedition"
+        ],
+        "Checks": [
+          {
+            "Kind": "ActionCountPrefix",
+            "Key": "ACT_EXP_DAY_STORE|ACT_EXP_NIGHT_STORE",
+            "Op": "GreaterOrEqual",
+            "Value": 1
+          },
+          {
+            "Kind": "ActionCountPrefix",
+            "Key": "ACT_EXP_DAY_PHARMACY|ACT_EXP_NIGHT_PHARMACY",
+            "Op": "GreaterOrEqual",
+            "Value": 1
+          }
         ]
       },
       "OnShow": {
