@@ -3794,6 +3794,8 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             var spread = new SeededRandom(SeededRandom.CreateState(Request.Seed ^ 0x2B));
+            // 겉모습(같은 종류의 다른 그림)은 자리와 따로 굴린다 — 겉모습 표를 고쳐도 자리 배치는 그대로
+            var lookRandom = new SeededRandom(SeededRandom.CreateState(Request.Seed ^ 0x10C));
             // 자리는 출정마다 다시 고른다 (수·종류·층은 정의 그대로)
             foreach (var spawn in SpawnRules.Arrange(Location, variant, Request.Seed, _balance))
             {
@@ -3822,15 +3824,16 @@ namespace ApoGirl.Exploration.Runtime
                     }
                     var zombie = _threat.AddZombie(enemy, areaId, x, crowd);
                     var kind = ExplorationArt.ZombieKind(enemy.Id);
-                    var body = ExplorationArt.Get($"zombie_{kind}_walk_0") != null
-                        ? ExplorationArt.Place(_world, "Zombie_" + zombie.Id, $"zombie_{kind}_walk_0", Vector2.zero, 6, Vector2.zero, Color.white)
+                    var look = ExplorationArt.ZombieLook(kind, Location.Id, lookRandom.NextDouble());
+                    var body = ExplorationArt.Get($"zombie_{look}_walk_0") != null
+                        ? ExplorationArt.Place(_world, "Zombie_" + zombie.Id, $"zombie_{look}_walk_0", Vector2.zero, 6, Vector2.zero, Color.white)
                         : BuildingView.Rect(_world, "Zombie_" + zombie.Id, Vector2.zero, Vector2.one, new Color(0.42f, 0.5f, 0.4f), 6);
                     ExplorationLook.AddCaster(body, ExplorationLook.Settings.Shadows.Zombies);
                     var marker = BuildingView.Rect(_world, "Awareness_" + zombie.Id, Vector2.zero, Vector2.one, Color.yellow, 12);
                     _zombieViews.Add(new ZombieView
                     {
                         Unit = zombie, Body = body.transform, BodyRenderer = body.GetComponent<SpriteRenderer>(), Marker = marker.transform,
-                        MarkerRenderer = marker.GetComponent<SpriteRenderer>(), Kind = kind, Sprites = ExplorationArt.Get($"zombie_{kind}_walk_0") != null,
+                        MarkerRenderer = marker.GetComponent<SpriteRenderer>(), Kind = kind, Look = look, Sprites = ExplorationArt.Get($"zombie_{look}_walk_0") != null,
                         LastX = zombie.X,
                     });
                 }
@@ -4716,7 +4719,7 @@ namespace ApoGirl.Exploration.Runtime
                     view.LastX = unit.X;
                     // 픽셀 아트는 동작마다 프레임 수가 다르다 (없으면 코드 그림 2프레임). 한 바퀴 빠르기는 그대로 둔다.
                     var chasing = unit.State == ZombieState.Chase;
-                    var kindPrefix = $"zombie_{view.Kind}_";
+                    var kindPrefix = $"zombie_{view.Look ?? view.Kind}_";
                     var poseName = dormant ? "dormant_" : chasing ? "chase_" : "walk_";
                     var poseCount = ExplorationArt.FrameCount(kindPrefix + poseName, 2);
                     var phase = (int)((dormant ? Time.time * 0.8f : view.MoveTime * (chasing ? 7f : 4f)) + unit.Id) % poseCount;
@@ -4791,6 +4794,9 @@ namespace ApoGirl.Exploration.Runtime
             public Transform Marker;
             public SpriteRenderer MarkerRenderer;
             public string Kind = "wanderer";
+
+            /// <summary>좀비 겉모습 (그림 접두어 zombie_{Look}_). 비어 있으면 종류와 같다 — 소리·기절 별 자리는 늘 종류(Kind)를 따른다.</summary>
+            public string Look;
             public bool Sprites;
             public bool Survivor;
             public float LastX;
@@ -4886,7 +4892,7 @@ namespace ApoGirl.Exploration.Runtime
         private bool HasDownFrames(ZombieUnit unit)
         {
             var view = _zombieViews.Find(v => v.Unit == unit);
-            return view != null && ExplorationArt.HasPixel((view.Survivor ? view.Kind + "_" : "zombie_" + view.Kind + "_") + "down_0");
+            return view != null && ExplorationArt.HasPixel((view.Survivor ? view.Kind + "_" : "zombie_" + (view.Look ?? view.Kind) + "_") + "down_0");
         }
 
         /// <summary>반응 동작 중이면 그 프레임 키 (끝났거나 그림이 없으면 null). 반응 중에는 주인공 쪽을 본다.</summary>

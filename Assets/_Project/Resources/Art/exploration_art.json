@@ -2293,5 +2293,13 @@
   "hiker",
   "woman"
  ],
- "SurvivorStandAwareness": 0.15
+ "SurvivorStandAwareness": 0.15,
+ "ZombieLooks": [
+  {
+   "Kind": "wanderer",
+   "Location": "SCHOOL",
+   "Look": "student",
+   "Chance": 0.5
+  }
+ ]
 }
