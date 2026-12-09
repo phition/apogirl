@@ -873,7 +873,7 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .hub-stairs { background-color: rgb(28, 30, 36); border-left-width: 2px; border-color: rgb(70, 72, 76); }
 .hub-room { overflow: hidden; background-color: rgb(58, 56, 54); }
 .hub-room.roof { background-color: rgba(0, 0, 0, 0); }
-.hub-room.roof.locked > .hub-room-name { color: var(--text-dim); }
+.hub-room-mark.roof.locked > .hub-room-name { color: var(--text-dim); }
 .hub-room.roof.night .hub-prop, .hub-room.roof.night .hub-fence { -unity-background-image-tint-color: rgb(96, 104, 132); }
 .hub-wall { background-color: rgb(74, 72, 70); border-left-width: 1px; border-right-width: 1px; border-color: rgb(40, 38, 36); }
 .hub-door-line { background-color: rgb(136, 96, 58); }
@@ -881,7 +881,7 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .hub-door-panel { background-color: rgb(150, 108, 66); border-width: 1px; border-color: rgb(58, 40, 24); }
 .hub-outer-wall { -unity-background-image-tint-color: rgb(160, 150, 150); border-left-width: 1px; border-right-width: 1px; border-color: rgb(40, 30, 28); }
 .hub-room.roof { overflow: visible; }
-.hub-room:hover > .hub-room-name { background-color: rgba(240, 207, 107, 0.85); color: rgb(20, 20, 22); }
+.hub-room-mark.hover > .hub-room-name { background-color: rgba(240, 207, 107, 0.85); color: rgb(20, 20, 22); }
 .hub-room.locked > .hub-dark { background-color: rgba(6, 7, 10, 0.86); }
 .hub-slab { background-color: rgb(40, 40, 44); }
 .hub-parapet { background-color: rgb(96, 96, 98); }
@@ -900,11 +900,15 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
     background-color: rgba(14, 15, 18, 0.72);
     border-radius: 3px;
 }
-.hub-room.shelter > .hub-room-name { border-left-width: 3px; border-color: var(--accent); }
-.hub-room.locked > .hub-room-name { color: var(--text-dim); }
+.hub-room-mark.shelter > .hub-room-name { border-left-width: 3px; border-color: var(--accent); }
+.hub-room-mark.locked > .hub-room-name { color: var(--text-dim); }
 .hub-actor { position: absolute; }
 .hub-actor.away { display: none; }
-.hub-room.away > .hub-room-name { color: var(--accent); }
+/* 허브 조명 (사용자 결정 2026-12-08 A안): 빛 지도(HubLightView)는 건물 위·이름표 아래, 이름표·빛 테두리는 방 자리 겹(hub-marks)에, 캐릭터 발밑 그림자 */
+.hub-light { position: absolute; }
+.hub-marks { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.hub-actor-shadow { position: absolute; }
+.hub-room-mark.away > .hub-room-name { color: var(--accent); }
 .hub-room-panel {
     position: absolute;
     width: 260px;
@@ -1929,7 +1933,7 @@ Button.base-advice-line:hover { background-color: rgba(42, 38, 32, 0.12); color:
 .hub-room-panel Button:disabled { opacity: 0.5; }
 .hub-room-panel .hub-cd-track.playing, .hub-cd-detail .hub-cd-detail-play.playing { background-color: var(--accent); color: var(--ink); }
 .hub-cd-slot.owned:hover { border-color: var(--accent); }
-.hub-room:hover > .hub-room-name { background-color: var(--accent); color: var(--ink); }
+.hub-room-mark.hover > .hub-room-name { background-color: var(--accent); color: var(--ink); }
 .hub-bubble { background-color: var(--paper); color: var(--ink); border-color: var(--paper-edge); border-radius: 10px; }
 
 /* ── 갤러리·음악실 ── */
@@ -1943,8 +1947,14 @@ Button.base-advice-line:hover { background-color: rgba(42, 38, 32, 0.12); color:
 .hub-yard { background-color: rgb(74, 70, 62); border-top-width: 2px; border-color: rgb(104, 98, 86); }
 .hub-yard-wall { -unity-background-image-tint-color: rgb(200, 200, 200); }
 .hub-room.locked > .hub-dark { background-color: rgba(6, 7, 10, 0.92); }
+.hub-room.locked > .hub-dark.lit, .hub-dark.lit { background-color: rgba(0, 0, 0, 0); transition-duration: 0s; }
+.hub-glow.lit { background-color: rgba(0, 0, 0, 0); }
 .section-frame.night .hub-yard, .section-frame.night .hub-yard-wall { -unity-background-image-tint-color: rgb(96, 104, 132); }
 .section-frame.night .hub-yard { background-color: rgb(30, 31, 38); border-color: rgb(44, 46, 56); }
+/* 밤의 눈: 쌓인 눈(옥상·담 위)은 달빛을 받아 주변 소품(96,104,132)보다 조금 밝은 푸른 회색, 옥상 바닥은 소품과 같은 밤빛, 내리는 눈은 옅게 */
+.hub-room.roof.night .hub-snow-cap, .section-frame.night .hub-snow-cap { -unity-background-image-tint-color: rgb(120, 128, 156); }
+.hub-room.roof.night .hub-parapet { background-color: rgb(38, 40, 50); }
+.hub-sky.night .hub-snow { background-color: rgba(176, 186, 212, 0.7); }
 
 /* ── 선생님 한마디: 5초 뒤 접혀 뱃지만 남는다 (HubScreen.ShowTeacherNote). 누르면 마지막 말이 다시 펼쳐진다 ── */
 .teacher-box.collapsed {

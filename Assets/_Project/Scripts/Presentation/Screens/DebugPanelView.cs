@@ -141,6 +141,20 @@ namespace ApoGirl.Presentation.Screens
                 previewToggle.text = Loc.T(PreviewKey());
             });
 
+            // 허브 조명 (A안): 켜고 끄기, 계획 중에도 밤 빛으로 보기
+            Button lightToggle = null;
+            lightToggle = Add(HubLightKey(), () =>
+            {
+                HubLightView.DebugOff = !HubLightView.DebugOff;
+                lightToggle.text = Loc.T(HubLightKey());
+            });
+            Button nightToggle = null;
+            nightToggle = Add(HubNightKey(), () =>
+            {
+                HubLightView.DebugNight = !HubLightView.DebugNight;
+                nightToggle.text = Loc.T(HubNightKey());
+            });
+
             // 이벤트 강제 발생 (계획 단계에서만)
             var eventIds = _session.Definitions.Events.Select(e => e.Id).ToList();
             if (eventIds.Count > 0 && forceEvent != null)
@@ -214,6 +228,10 @@ namespace ApoGirl.Presentation.Screens
                 state.Status = status;
             }
         }
+
+        private static string HubLightKey() => HubLightView.DebugOff ? "debug.hub_light.off" : "debug.hub_light.on";
+
+        private static string HubNightKey() => HubLightView.DebugNight ? "debug.hub_night.on" : "debug.hub_night.off";
 
         private static string PreviewKey() => ControlPrefs.ChoicePreview ? "debug.choice_preview.on" : "debug.choice_preview.off";
 

@@ -547,6 +547,9 @@ tags: act1 story
 <<if joined("NPC_DOHYEON")>>
     도현은 끝까지 손전등을 붙들고 있었다. 떨리는 손이었지만, 놓지 않았다.
 <<endif>>
+<<if joined("NPC_NURSE")>>
+    박 선생님은 문 옆에 구급 가방을 열어 둔 채 앉아 있었다. 날이 밝을 때까지 가방은 닫히지 않았다.
+<<endif>>
 <<if flag("EVE_PROMISE")>>
     <<if flag("LAST_RAID_REPELLED")>>
         윤 선생님: 해 뜨는 거 보기로 했지. 옥상까지는 못 가겠다. 오늘은 여기서 보자.

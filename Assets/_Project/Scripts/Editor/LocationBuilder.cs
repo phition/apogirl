@@ -899,11 +899,12 @@ namespace ApoGirl.EditorTools
                 },
             };
 
-            // 박 간호사 (보건 교사): 1층 102호 옷장에 숨어 있다 (낮에는 잠김 — 낮 탐험 시계를 넘겨 황혼이 되면 열린다)
+            // 박 간호사 (보건 교사): 1층 102호 옷장에 숨어 있다 (낮에는 잠김 — 낮 탐험 시계를 넘겨 황혼이 되면 열린다).
+            // 막 조건 없음: 빌라 골목이 열리면(10주~) 바로 만날 수 있다 (사용자 결정 2026-12-09)
             var nurse = new EncounterDef
             {
                 Id = "NURSE", Floor = 0, RoomId = "ROOM_HOUSE_102", X = 11.6f, SpriteKey = "npc_nurse_hiding",
-                FlagsAll = { "A2_STARTED" }, FlagsNone = { "NURSE_FOUND", "NURSE_DECLINED" },
+                FlagsNone = { "NURSE_FOUND", "NURSE_DECLINED" },
                 PromptKey = "enc.NURSE.prompt",
                 DialogueNode = "ENC_NURSE", SceneEventId = "EVT_A2_NURSE_JOIN",
                 Choices =

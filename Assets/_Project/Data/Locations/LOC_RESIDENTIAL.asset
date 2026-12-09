@@ -631,8 +631,7 @@ MonoBehaviour:
         Floor: 0
         RoomId: ROOM_HOUSE_102
         X: 11.6
-        FlagsAll:
-        - A2_STARTED
+        FlagsAll: []
         FlagsNone:
         - NURSE_FOUND
         - NURSE_DECLINED
@@ -752,8 +751,7 @@ MonoBehaviour:
         Floor: 0
         RoomId: ROOM_HOUSE_102
         X: 11.6
-        FlagsAll:
-        - A2_STARTED
+        FlagsAll: []
         FlagsNone:
         - NURSE_FOUND
         - NURSE_DECLINED

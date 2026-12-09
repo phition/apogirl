@@ -48,6 +48,11 @@ namespace ApoGirl.Tests.EditMode
             string Pick(params string[] ids) => ids.FirstOrDefault(id => db.TryGetAction(id, out var a) && ApoGirl.Core.Planning.PlanEditing.IsUnlocked(state, db, a)) ?? "";
             var dayExpedition = Pick("ACT_EXP_DAY_STORE", "ACT_EXP_DAY_SCHOOL");
             var secondExpedition = Pick("ACT_EXP_DAY_RESIDENTIAL", "ACT_EXP_DAY_SUBWAY", "ACT_EXP_DAY_STORE", "ACT_EXP_DAY_SCHOOL");
+            // 빌라 골목은 편의점·약국을 한 번씩 다녀와야 열린다 (10주~) — 약국이 열리면 한 번은 들른다
+            if (!state.Exploration.ActionCounts.ContainsKey("ACT_EXP_DAY_PHARMACY") && Pick("ACT_EXP_DAY_PHARMACY").Length > 0)
+            {
+                secondExpedition = "ACT_EXP_DAY_PHARMACY";
+            }
             var slots = state.Plan.Slots;
             for (var i = 0; i < slots.Count; i++)
             {
