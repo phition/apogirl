@@ -1,11 +1,11 @@
 {
   "Stamps": [
-    { "Kind": "Success", "Image": "UI/Paper/ui_stamp_good", "Sound": "" },
-    { "Kind": "Great", "Image": "UI/Paper/ui_stamp_great", "Sound": "" },
-    { "Kind": "Fail", "Image": "UI/Paper/ui_stamp_fail", "Sound": "" },
-    { "Kind": "Injured", "Image": "UI/Paper/ui_stamp_hurt", "Sound": "" }
+    { "Kind": "Success", "Image": "UI/Paper/ui_stamp_day_good", "Sound": "" },
+    { "Kind": "Great", "Image": "UI/Paper/ui_stamp_day_great", "Sound": "" },
+    { "Kind": "Fail", "Image": "UI/Paper/ui_stamp_day_fail", "Sound": "" },
+    { "Kind": "Injured", "Image": "UI/Paper/ui_stamp_day_hurt", "Sound": "" }
   ],
-  "Size": 48,
+  "Size": 60,
   "TiltMin": -16,
   "TiltMax": 9,
   "FirstDelay": 0.3,

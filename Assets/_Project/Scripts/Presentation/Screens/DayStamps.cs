@@ -29,14 +29,14 @@ namespace ApoGirl.Presentation.Screens
 
         public StampDef[] Stamps =
         {
-            new StampDef { Kind = "Success", Image = "UI/Paper/ui_stamp_good" },
-            new StampDef { Kind = "Great", Image = "UI/Paper/ui_stamp_great" },
-            new StampDef { Kind = "Fail", Image = "UI/Paper/ui_stamp_fail" },
-            new StampDef { Kind = "Injured", Image = "UI/Paper/ui_stamp_hurt" },
+            new StampDef { Kind = "Success", Image = "UI/Paper/ui_stamp_day_good" },
+            new StampDef { Kind = "Great", Image = "UI/Paper/ui_stamp_day_great" },
+            new StampDef { Kind = "Fail", Image = "UI/Paper/ui_stamp_day_fail" },
+            new StampDef { Kind = "Injured", Image = "UI/Paper/ui_stamp_day_hurt" },
         };
 
         /// <summary>도장 한 변.</summary>
-        public float Size = 48f;
+        public float Size = 60f;
 
         /// <summary>찍힌 도장의 기울기 범위 (줄마다 그 안에서 고른다).</summary>
         public float TiltMin = -16f;
