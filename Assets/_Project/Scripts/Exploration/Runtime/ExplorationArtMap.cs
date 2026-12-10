@@ -160,6 +160,51 @@ namespace ApoGirl.Exploration.Runtime
 
             /// <summary>앉아 쉬던 생존자가 일어나는 알아챔 정도 (0~1).</summary>
             public float SurvivorStandAwareness = 0.15f;
+
+            /// <summary>
+            /// 좀비 겉모습 섞기: 종류(Kind)는 그대로 두고 그림만 다른 접두어(zombie_{Look}_)를 쓴다 — 소리·기절 별 자리·능력치는 종류를 따른다.
+            /// 위에서부터 종류·지역이 맞고 그림이 있는 줄의 확률(Chance)을 차례로 쌓아, 좀비마다 판 시드로 굴린 값이 드는 줄의 겉모습.
+            /// </summary>
+            public ZombieLookRule[] ZombieLooks = Array.Empty<ZombieLookRule>();
+        }
+
+        /// <summary>좀비 겉모습 한 줄. Location은 지역 ID에 든 글자(쉼표로 여럿, 비면 어디서나).</summary>
+        [Serializable]
+        public sealed class ZombieLookRule
+        {
+            public string Kind = "";
+            public string Location = "";
+            public string Look = "";
+            public float Chance = 0.5f;
+        }
+
+        /// <summary>
+        /// 그 종류의 좀비가 이 지역에서 쓸 겉모습 (exploration_art.json ZombieLooks). roll은 0~1 — 좀비마다 판 시드로 굴린 값.
+        /// 맞는 줄이 없거나 굴린 값이 어느 줄에도 들지 않으면 종류 이름 그대로.
+        /// </summary>
+        public static string ZombieLook(string kind, string locationId, double roll)
+        {
+            var sum = 0.0;
+            foreach (var rule in Map.ZombieLooks ?? Array.Empty<ZombieLookRule>())
+            {
+                if (rule == null || rule.Kind != kind || string.IsNullOrEmpty(rule.Look) || !HasPixel("zombie_" + rule.Look + "_walk_0"))
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrEmpty(rule.Location) && !Array.Exists(rule.Location.Split(','), part => Has(locationId, part.Trim())))
+                {
+                    continue;
+                }
+
+                sum += Mathf.Clamp01(rule.Chance);
+                if (roll < sum)
+                {
+                    return rule.Look;
+                }
+            }
+
+            return kind;
         }
 
         /// <summary>앉아 쉬던 생존자가 일어나는 알아챔 정도 (exploration_art.json SurvivorStandAwareness).</summary>
