@@ -201,7 +201,7 @@ M6·M7과 함께 기획 확장(동료·CD·깊은 곳·고양이·동아리·방
 - **허브 방 해금 연출·하루 보고 도장 — 병합·귀로 확인·그림 받기** (2026-12-10, 브랜치 `feature/hub-reveal-day-stamps`, 로컬 커밋만 — **main에 병합하지 않았다**, 사용자가 말할 때):
    - 화면은 배치 모드 캡처로만 봤다(방 하나·여러 방 차례·넘기기, 도장 떨어짐·찍힘·갈래 전부). 에디터에서 실제로 한 주를 돌려 본 적은 없다 — 실행 중 칸 사이에 끼는 타이밍(결과 카드·이벤트 대화 뒤, 하루 보고 앞)과 소리는 사용자가 한 번 볼 것.
    - 소리는 귀로 못 들었다: 방 불 켜짐 = 여분 `Sfx/sfx_mic_on`(0.36초), 도장 = 전용 소리가 없어 카드 놓는 소리 `Sfx/ui_slot_place`를 빌림 — "쿵" 찍는 소리를 받으면 `day_stamps.json` `Sound`(도장별 `Stamps[].Sound`)만 바꾼다.
-   - 도장 그림은 로컬 ComfyUI(klein 4B, `bumpcat_core`)로 만든 글자 도장 넉 장 `Resources/Art/UI/Paper/ui_stamp_day_{good,great,fail,hurt}.png`(「성공」 파랑·「대성공」 빨강·「실패」 먹색·「부상」 주황, 512×512) — PIL로 그린 한글 밑그림에 잉크 질감만 입혔다(도구 `code_temp/apogirl/tools/stampgen/stamp_gen.py`, 색·글·씨앗을 바꿔 다시 돌릴 수 있다). 다른 그림을 받으면 같은 이름으로 바꿔 넣거나 `day_stamps.json` `Stamps[].Image`를 고친다. 옛 기호 도장 `ui_stamp_good`·`great`는 모의고사 화면이 쓰니 그대로, `ui_stamp_fail`은 다시 여분.
+   - 도장 그림은 로컬 ComfyUI(klein 4B, `bumpcat_core`)로 만든 글자 도장 넉 장 `Resources/Art/UI/Paper/ui_stamp_day_{good,great,fail,hurt}.png`(「성공」 파랑·「대성공」 빨강·「실패」 먹색·「부상」 주황, 512×512) — PIL로 그린 한글 밑그림에 잉크 질감만 입혔다(도구 `code_temp/apogirl/tools/stampgen/stamp_gen.py`, 색·글·씨앗을 바꿔 다시 돌릴 수 있다). **사용자 결정 2026-12-10: 도장 모양은 지금대로 둔다**(다른 안을 더 뽑자고 다시 묻지 않는다). 나중에 다른 그림을 받으면 같은 이름으로 바꿔 넣거나 `day_stamps.json` `Stamps[].Image`를 고친다. 옛 기호 도장 `ui_stamp_good`·`great`는 모의고사 화면이 쓰니 그대로, `ui_stamp_fail`은 다시 여분.
    - 문구 표 에셋(`Localization/Tables/UI*.asset`)은 커밋하지 않았다(다른 작업의 미동기화 문구가 섞여 있다) — 병합 뒤 **Sync Tables**를 돌려야 "새로 열린 곳"·넘기기 안내 글이 보인다.
 
 0. **양심의 무게 화면 확인** (2026-11-27 클라우드 세션 구현 — 가져오기·컴파일·EditMode 전체는 2026-11-28에 배치 모드로 통과. 아래 가운데 **화면 줄만 남았다**)
