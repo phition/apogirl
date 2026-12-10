@@ -1,0 +1,23 @@
+{
+  "Stamps": [
+    { "Kind": "Success", "Image": "UI/Paper/ui_stamp_good", "Sound": "" },
+    { "Kind": "Great", "Image": "UI/Paper/ui_stamp_great", "Sound": "" },
+    { "Kind": "Fail", "Image": "UI/Paper/ui_stamp_fail", "Sound": "" },
+    { "Kind": "Injured", "Image": "UI/Paper/ui_stamp_hurt", "Sound": "" }
+  ],
+  "Size": 48,
+  "TiltMin": -16,
+  "TiltMax": 9,
+  "FirstDelay": 0.3,
+  "Interval": 0.34,
+  "DropSeconds": 0.12,
+  "StartScale": 2.8,
+  "Opacity": 0.92,
+  "BleedScale": 1.12,
+  "BleedOpacity": 0.26,
+  "BleedSeconds": 0.55,
+  "JoltPixels": 3,
+  "JoltSeconds": 0.09,
+  "Sound": "Sfx/ui_slot_place",
+  "Volume": 1
+}

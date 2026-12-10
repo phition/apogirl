@@ -50,6 +50,10 @@ namespace ApoGirl.Presentation.Screens
         private string _teacherSay;
         private int _teacherSayWeek = -1;
         private CardOverlay _card;
+
+        /// <summary>방 해금 연출 (어둠 막 + 핀 조명)과, 지금 그 연출 코루틴이 도는 중인가.</summary>
+        private HubRevealView _reveal;
+        private bool _revealRunning;
         private DebugPanelView _debug;
         private BalanceLabView _lab;
         private EndingView _ending;
@@ -192,6 +196,10 @@ namespace ApoGirl.Presentation.Screens
                 _section.FocusRoom(id);
             };
             _teacherBox = _root.Q("teacher-box");
+            // 방 해금 연출: 화면 전체 어둠 막 + 방금 열린 방의 핀 조명 (값은 hub_section.json Reveal)
+            var sectionConfig = HubSectionConfig.Load();
+            _reveal = new HubRevealView(_root.Q("screen") ?? _root, sectionConfig.Reveal, sectionConfig.Lighting.AlphaGamma);
+            _revealRunning = false;
             _card = new CardOverlay(_root);
             _lab = new BalanceLabView(_root, _session, Refresh);
             _debug = new DebugPanelView(_root.Q("debug-panel"), _session, ForceEvent, () => ShowEnd(true), () => _lab.Toggle());
@@ -299,6 +307,10 @@ namespace ApoGirl.Presentation.Screens
             Refresh();
         }
 
+        /// <summary>허브 위에 다른 창(결과 카드·대화·엔딩·결산·출정 준비·배분)이 떠 있는지.</summary>
+        private bool AnyWindowOpen() =>
+            _card.IsOpen || _dialogueView.IsOpen || (_ending != null && _ending.IsOpen) || _settlement.IsOpen || _prep.IsOpen || _give.IsOpen;
+
         private void OnDisable()
         {
             if (_session == null)
@@ -313,9 +325,27 @@ namespace ApoGirl.Presentation.Screens
 
         private void Update()
         {
+            // 계획 중에 방이 열렸으면(디버그 해금·계획 중 이벤트) 다른 창이 없을 때 바로 보여 준다. 실행 중에는 RunWeek가 칸 사이에 끼운다
+            if (_section != null && _section.HasNewlyOpened && !_revealRunning && _session.IsPlanning && _session.HasMetTeacher
+                && !AnyWindowOpen() && (_bbs == null || !_bbs.IsOpen) && (_lab == null || !_lab.IsOpen))
+            {
+                StartCoroutine(PlayRoomReveals());
+            }
+
             var keyboard = Keyboard.current;
             if (keyboard == null)
             {
+                return;
+            }
+
+            // 방 해금 연출 중: 아무 키나 누르면 넘기고, 다른 단축키는 쉰다
+            if (_reveal != null && _reveal.IsPlaying)
+            {
+                if (keyboard.anyKey.wasPressedThisFrame)
+                {
+                    _reveal.Skip();
+                }
+
                 return;
             }
 
@@ -341,7 +371,7 @@ namespace ApoGirl.Presentation.Screens
                 return;
             }
 
-            var busy = _card.IsOpen || _dialogueView.IsOpen || (_ending != null && _ending.IsOpen) || _settlement.IsOpen || _prep.IsOpen || _give.IsOpen;
+            var busy = AnyWindowOpen();
 
             // Esc: 배분 화면이 열려 있으면 닫는다 (실행하지 않고 계획으로)
             if (_give.IsOpen && keyboard.escapeKey.wasPressedThisFrame)
@@ -860,6 +890,12 @@ namespace ApoGirl.Presentation.Screens
                     }
                 }
 
+                // 이 칸에서 방이 새로 열렸으면 (이벤트·탐험·시설): 결과 카드·대화가 끝난 지금, 하루 보고 앞에서 비춘다
+                if (!_session.IsEnded)
+                {
+                    yield return PlayRoomReveals();
+                }
+
                 // 보통 속도: 하루(밤 칸)가 끝나면 그날 보고를 확인창으로 (갇혀 있는 날·끝난 판은 넘긴다)
                 if (!confined && !string.IsNullOrEmpty(outcome.ActionId))
                 {
@@ -884,6 +920,11 @@ namespace ApoGirl.Presentation.Screens
 
             _section.SetTime(Core.State.DayPhase.Day, false);
             Refresh();
+            if (!_session.IsEnded)
+            {
+                // 주 끝 정산에서 열린 방
+                yield return PlayRoomReveals();
+            }
 
             if (_pendingSummary != null)
             {
@@ -900,6 +941,51 @@ namespace ApoGirl.Presentation.Screens
             {
                 ShowEnd(true);
             }
+        }
+
+        /// <summary>
+        /// 방 해금 연출 (사용자 결정 2026-12-09): 단면도에서 잠겨 있다가 방금 열린 방을 어둠 막 + 핀 조명으로 한 방씩 비춘다.
+        /// 끝나거나(클릭·아무 키로 넘기거나) 보여 줄 방이 없으면 돌아온다. 빠름·이벤트만에서는 머무는 시간이 짧다.
+        /// </summary>
+        private IEnumerator PlayRoomReveals()
+        {
+            // 이미 보여 주는 중이면 끝나길 기다렸다가, 그 사이 또 열린 방이 있는지 본다
+            while (_revealRunning)
+            {
+                yield return null;
+            }
+
+            if (!_session.HasMetTeacher)
+            {
+                yield break;
+            }
+
+            _section.Refresh();   // 방금 바뀐 상태로 단면도를 맞춘다 (열린 방을 여기서 알아챈다)
+            if (!_section.HasNewlyOpened)
+            {
+                yield break;
+            }
+
+            _revealRunning = true;
+            yield return null;   // 다시 지은 단면도가 자리를 잡은 뒤에 방의 화면 자리를 읽는다
+            var targets = _section.TakeNewlyOpened().Select(id => new HubRevealView.Target
+            {
+                Name = _section.RoomTitle(id),
+                Bounds = () => _section.RoomWorldBound(id),
+            }).ToList();
+            var done = targets.Count == 0;
+            if (!done)
+            {
+                _section.HideRoomPanel();
+                _reveal.Play(targets, _speed != ExecutionSpeed.Normal, () => done = true);
+            }
+
+            while (!done)
+            {
+                yield return null;
+            }
+
+            _revealRunning = false;
         }
 
         /// <summary>
@@ -1493,6 +1579,7 @@ namespace ApoGirl.Presentation.Screens
 
             // ── 한 일 ──
             DayReportHead(box, "dayreport.sec_done").AddToClassList("first");
+            var stamped = 0;   // 도장은 줄 차례대로 하나씩 찍힌다
             foreach (var outcome in slots)
             {
                 total.Merge(outcome.Delta);
@@ -1524,14 +1611,26 @@ namespace ApoGirl.Presentation.Screens
                 var name = new Label(what);
                 name.AddToClassList("dr-action");
                 row.Add(name);
-                var mark = new Label(result);
-                mark.AddToClassList("dr-result");
-                if (tone.Length > 0)
+
+                // 결과는 글 대신 도장 (StampRules: 탐험은 무사 귀환만 성공·다치면 부상·쓰러지거나 붙잡히면 실패).
+                // 아직 결과가 없는 칸(제작 착수·제작 중)과 도장 그림이 없을 때만 글로 둔다
+                var stampSeed = outcome.Week * 100 + outcome.Day * 2 + (int)outcome.Phase;
+                if (DayStamps.Add(row, StampRules.For(outcome), stamped, stampSeed))
                 {
-                    mark.AddToClassList(tone);
+                    stamped++;
+                }
+                else
+                {
+                    var mark = new Label(result);
+                    mark.AddToClassList("dr-result");
+                    if (tone.Length > 0)
+                    {
+                        mark.AddToClassList(tone);
+                    }
+
+                    row.Add(mark);
                 }
 
-                row.Add(mark);
                 box.Add(row);
 
                 // 몸: 병 (아침 소식·약) — 동료·선생님의 병은 '사람들'에

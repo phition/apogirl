@@ -26,7 +26,7 @@ namespace ApoGirl.Presentation.Text
             "ending-title", "ending-record-title", "ending-record-section", "gallery-title",
             "exp-kicker", "exp-location", "exp-depart", "run-button", "dock-plan", "settle-next",
             "hub-room-panel-title", "teacher-name", "teacher-memo-title", "storage-title", "dr-head",
-            "exp-location-label", "exp-panel-title", "exp-equip-head",
+            "exp-location-label", "exp-panel-title", "exp-equip-head", "hub-reveal-name",
         };
 
         private static bool IsDisplay(VisualElement element)

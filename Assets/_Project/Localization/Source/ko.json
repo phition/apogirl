@@ -1826,6 +1826,8 @@
     "people.factions.pending": "무전 거래 도착 예정: {0}",
     "people.outing_let_go": "역시 다녀와도 돼",
     "hub.room_away": "· 외출",
+    "hub.reveal.tag": "새로 열린 곳",
+    "hub.reveal.skip": "클릭하거나 아무 키나 누르면 넘어갑니다",
     "plan.outing_note": "이번 주 외출하는 동료가 있으면 달라질 수 있음",
     "people.special_on": "특기 · {0}: {1}",
     "special.NPC_NURSE.name": "아껴 쓰는 손",

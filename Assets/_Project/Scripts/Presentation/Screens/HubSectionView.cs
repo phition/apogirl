@@ -278,6 +278,9 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>단면도 조명 (낮·밤·전력·정전·잠긴 방·문틈 빛·캐릭터 색, 사용자 결정 2026-12-08 A안).</summary>
         public HubLightingConfig Lighting = new HubLightingConfig();
 
+        /// <summary>방 해금 연출 (어둠 막 + 핀 조명 + 효과음, 사용자 결정 2026-12-09).</summary>
+        public HubRevealConfig Reveal = new HubRevealConfig();
+
         private static HubSectionConfig _loaded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -425,6 +428,14 @@ namespace ApoGirl.Presentation.Screens
 
         /// <summary>이번 낮 칸에 밖에 나간 동료 (밤 칸이 시작되면 현관으로 돌아온다).</summary>
         private readonly HashSet<string> _outToday = new HashSet<string>();
+
+        /// <summary>
+        /// 방 해금 연출: 지난번 지었을 때 열려 있던 방과 그때의 판(상태 객체), 그 뒤 새로 열려 아직 보여 주지 않은 방.
+        /// 판이 바뀌면(불러오기·되돌리기·새 게임 — 상태 객체가 통째로 바뀐다) 이미 열려 있던 방이므로 연출하지 않는다.
+        /// </summary>
+        private HashSet<string> _openKnown;
+        private GameState _openState;
+        private readonly List<string> _newlyOpened = new List<string>();
 
         public HubSectionView(VisualElement host, GameSession session)
         {
@@ -889,7 +900,62 @@ namespace ApoGirl.Presentation.Screens
 
             BuildWalls();
             RebuildLight();
+            TrackOpened(state);
         }
+
+        /// <summary>단면도를 다시 지을 때마다: 같은 판에서 잠겨 있다가 열린 방을 모아 둔다 (허브가 TakeNewlyOpened로 가져가 연출한다).</summary>
+        private void TrackOpened(GameState state)
+        {
+            var now = new HashSet<string>(_rooms.Values.Where(r => r.Open).Select(r => r.Def.Id));
+            if (_openKnown != null && ReferenceEquals(_openState, state))
+            {
+                // 한꺼번에 많이 열려도(디버그 전부 해금) 보여 줄 만큼만 — 넘는 방은 그냥 열린다
+                var left = Mathf.Max(0, _config.Reveal.MaxRooms - _newlyOpened.Count);
+                var waiting = new HashSet<string>(_newlyOpened);
+                _newlyOpened.AddRange(HubRevealModel.NewlyOpened(_openKnown, now, _config.Rooms.Select(r => r.Id).Where(id => !waiting.Contains(id)), left));
+            }
+            else
+            {
+                _newlyOpened.Clear();
+            }
+
+            _openKnown = now;
+            _openState = state;
+        }
+
+        /// <summary>새로 열려 아직 보여 주지 않은 방 (가져가면 비운다). 그 사이 다시 잠긴 방은 뺀다.</summary>
+        public List<string> TakeNewlyOpened()
+        {
+            var list = _newlyOpened.Where(id => _rooms.TryGetValue(id, out var room) && room.Open).ToList();
+            _newlyOpened.Clear();
+            return list;
+        }
+
+        public bool HasNewlyOpened => _newlyOpened.Count > 0;
+
+        /// <summary>그 방이 화면에서 차지하는 자리 (패널 좌표). 단면도가 안 보이거나 없는 방이면 null.</summary>
+        public Rect? RoomWorldBound(string roomId)
+        {
+            if (string.IsNullOrEmpty(roomId) || !_rooms.TryGetValue(roomId, out var room) || room.Element == null || room.Element.panel == null)
+            {
+                return null;
+            }
+
+            var hidden = false;
+            for (var e = room.Element; e != null; e = e.parent)
+            {
+                if (e.resolvedStyle.display == DisplayStyle.None)
+                {
+                    hidden = true;
+                    break;
+                }
+            }
+
+            return hidden ? (Rect?)null : room.Element.worldBound;
+        }
+
+        /// <summary>그 방의 이름 (없는 방이면 빈 글).</summary>
+        public string RoomTitle(string roomId) => _rooms.TryGetValue(roomId ?? "", out var room) ? RoomName(room.Def) : "";
 
         /// <summary>
         /// 층마다 방 사이 벽과 문, 건물 양쪽 바깥 벽. 문은 방과 방, 방과 계단실 사이에 있고 걷는 사람이 지나갈 때 열린다.
