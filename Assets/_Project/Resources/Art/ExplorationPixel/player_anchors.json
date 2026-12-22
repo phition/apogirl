@@ -4399,112 +4399,112 @@
 {
 "Key": "player_guard_none_walk_0",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_1",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_2",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_3",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_4",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_5",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_6",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_7",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_8",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_9",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_10",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_11",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_12",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_13",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_14",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_guard_none_walk_15",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -9915,112 +9915,112 @@
 {
 "Key": "player_padding_none_walk_0",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_1",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_2",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_3",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_4",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_5",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_6",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_7",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_8",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_9",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_10",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_11",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_12",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_13",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_14",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_padding_none_walk_15",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -15431,112 +15431,112 @@
 {
 "Key": "player_riot_none_walk_0",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_1",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_2",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_3",
 "X": -0.084,
-"Y": 1.249,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_4",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_5",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_6",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_7",
 "X": -0.084,
-"Y": 1.249,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_8",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_9",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_10",
 "X": -0.084,
-"Y": 1.276,
+"Y": 1.221,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_11",
 "X": -0.084,
-"Y": 1.249,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_12",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_13",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_14",
 "X": -0.084,
-"Y": 1.221,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_riot_none_walk_15",
 "X": -0.084,
-"Y": 1.249,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -26463,112 +26463,112 @@
 {
 "Key": "player_uniform_none_walk_0",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_1",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_2",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_3",
 "X": -0.075,
-"Y": 1.25,
+"Y": 1.194,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_4",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_5",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_6",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_7",
 "X": -0.075,
-"Y": 1.25,
+"Y": 1.194,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_8",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_9",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_10",
 "X": -0.075,
-"Y": 1.277,
+"Y": 1.222,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_11",
 "X": -0.075,
-"Y": 1.25,
+"Y": 1.194,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_12",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_13",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_14",
 "X": -0.075,
-"Y": 1.222,
+"Y": 1.166,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_none_walk_15",
 "X": -0.075,
-"Y": 1.25,
+"Y": 1.194,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -31979,112 +31979,112 @@
 {
 "Key": "player_winter_none_walk_0",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_1",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_2",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_3",
 "X": -0.077,
-"Y": 1.245,
+"Y": 1.19,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_4",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_5",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_6",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_7",
 "X": -0.077,
-"Y": 1.245,
+"Y": 1.19,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_8",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_9",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_10",
 "X": -0.077,
-"Y": 1.273,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_11",
 "X": -0.077,
-"Y": 1.245,
+"Y": 1.19,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_12",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_13",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_14",
 "X": -0.077,
-"Y": 1.218,
+"Y": 1.162,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_winter_none_walk_15",
 "X": -0.077,
-"Y": 1.245,
+"Y": 1.19,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -37495,112 +37495,112 @@
 {
 "Key": "player_magazine_none_walk_0",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_1",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_2",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_3",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_4",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_5",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_6",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_7",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_8",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_9",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_10",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_11",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_12",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_13",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_14",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_magazine_none_walk_15",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -43011,112 +43011,112 @@
 {
 "Key": "player_matpad_none_walk_0",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_1",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_2",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_3",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_4",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_5",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_6",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_7",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_8",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_9",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_10",
 "X": -0.081,
-"Y": 1.276,
+"Y": 1.22,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_11",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_12",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_13",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_14",
 "X": -0.081,
-"Y": 1.22,
+"Y": 1.165,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_matpad_none_walk_15",
 "X": -0.081,
-"Y": 1.248,
+"Y": 1.193,
 "Angle": 0.0,
 "Lift": 0.0
 },
@@ -48527,112 +48527,112 @@
 {
 "Key": "player_plated_none_walk_0",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_1",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_2",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_3",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_4",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_5",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_6",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_7",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_8",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_9",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_10",
 "X": -0.079,
-"Y": 1.274,
+"Y": 1.218,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_11",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_12",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_13",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_14",
 "X": -0.079,
-"Y": 1.218,
+"Y": 1.163,
 "Angle": 0.0,
 "Lift": 0.0
 },
 {
 "Key": "player_plated_none_walk_15",
 "X": -0.079,
-"Y": 1.246,
+"Y": 1.191,
 "Angle": 0.0,
 "Lift": 0.0
 },

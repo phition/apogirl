@@ -30,8 +30,15 @@
   {
    "Key": "bag_tote",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
@@ -121,43 +128,85 @@
   {
    "Key": "bag_tote_brown",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_brown_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
    "Key": "bag_tote_blue",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_blue_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
    "Key": "bag_tote_pink",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_pink_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
    "Key": "bag_tote_red",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_red_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
    "Key": "bag_tote_yellow",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_yellow_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {
    "Key": "bag_tote_green",
    "Pivot": [
-    0.9,
-    1.0
+    0.4545,
+    0.8438
+   ]
+  },
+  {
+   "Key": "bag_tote_green_short",
+   "Pivot": [
+    0.4545,
+    0.8846
    ]
   },
   {

@@ -2288,6 +2288,21 @@
    }
   ]
  },
+ "Bags": [
+  {
+   "Kind": "tote",
+   "Front": true,
+   "Tilt": 0.4,
+   "Floor": 0.03,
+   "ShortPoses": [
+    "crouch",
+    "search",
+    "hide",
+    "doze",
+    "exhausted"
+   ]
+  }
+ ],
  "SurvivorLooks": [
   "survivor",
   "hiker",

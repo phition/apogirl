@@ -188,6 +188,8 @@ namespace ApoGirl.Exploration.Runtime
         private int _strikeDirection = 1;
         private string _playerFrameKey = "";
         private SpriteRenderer _bagRenderer;
+        private string _bagKey = "";
+        private ExplorationArt.BagRule _bagStyle;   // 메는 방식 (없으면 등에 멘다)
         private float _noiseMultiplier = 1f;
 
         /// <summary>계절 재해 (확장 6): 지금 일어난 재해와 물에 잠긴 층 (없으면 null·−1).</summary>
@@ -2223,12 +2225,38 @@ namespace ApoGirl.Exploration.Runtime
                 return;
             }
 
-            var key = ExplorationArt.BagKey(ExplorationArt.ItemToken(_backpackItem?.Id, "ITEM_BAG_", ""), GameApp.Session != null && GameApp.Session.HasGame ? GameApp.Session.State.Rng.Seed : 0);
-            var sprite = _backpackItem != null && _playerSprites ? ExplorationArt.Get(key) : null;
-            if (sprite != null)
+            if (FindBagSprite())
             {
-                _bagRenderer.sprite = sprite;
+                ApplyBagSprite();
             }
+        }
+
+        /// <summary>지금 가방의 그림 키와 메는 방식을 정한다. 그림이 없으면 false (메고 있던 그림을 둔다).</summary>
+        private bool FindBagSprite()
+        {
+            if (_backpackItem == null || !_playerSprites)
+            {
+                return false;
+            }
+
+            // 가방 색은 판(새 게임)마다 하나로 정해진다: 가죽 갈색·파랑·분홍·빨강·노랑·초록
+            var kind = ExplorationArt.ItemToken(_backpackItem.Id, "ITEM_BAG_", "");
+            var key = ExplorationArt.BagKey(kind, GameApp.Session != null && GameApp.Session.HasGame ? GameApp.Session.State.Rng.Seed : 0);
+            if (ExplorationArt.Get(key) == null)
+            {
+                return false;
+            }
+
+            _bagKey = key;
+            _bagStyle = ExplorationArt.BagStyle(kind);
+            return true;
+        }
+
+        /// <summary>배낭은 몸 뒤 겹, 어깨에 거는 장바구니는 몸 앞 겹에 그린다 (주인공 = 10).</summary>
+        private void ApplyBagSprite()
+        {
+            _bagRenderer.sprite = ExplorationArt.BagSprite(_bagKey, _bagStyle, _playerFrameKey);
+            _bagRenderer.sortingOrder = _bagStyle != null && _bagStyle.Front ? 11 : 9;
         }
 
         /// <summary>장비에 맞는 주인공 그림을 고른다 (옷 = 방어구, 없으면 계절 교복, 손 = 주무기). 무기가 부서지면 다시 부른다.</summary>
@@ -2241,13 +2269,10 @@ namespace ApoGirl.Exploration.Runtime
             _lookBarePrefix = ExplorationArt.PlayerPrefix(armor, "none");
         }
 
-        /// <summary>등에 멘 가방 (배낭 아이템이 있고 그 그림이 있을 때): 주인공 몸 뒤에 한 겹 더 그린다.</summary>
+        /// <summary>멘 가방 (배낭 아이템이 있고 그 그림이 있을 때): 주인공에 한 겹 더 그린다.</summary>
         private void SetupBag()
         {
-            // 가방 색은 판(새 게임)마다 하나로 정해진다: 가죽 갈색·파랑·분홍·빨강·노랑·초록
-            var key = ExplorationArt.BagKey(ExplorationArt.ItemToken(_backpackItem?.Id, "ITEM_BAG_", ""), GameApp.Session != null && GameApp.Session.HasGame ? GameApp.Session.State.Rng.Seed : 0);
-            var sprite = _backpackItem != null && _playerSprites ? ExplorationArt.Get(key) : null;
-            if (sprite == null)
+            if (!FindBagSprite())
             {
                 return;
             }
@@ -2255,8 +2280,7 @@ namespace ApoGirl.Exploration.Runtime
             var go = new GameObject("PlayerBag");
             go.transform.SetParent(_player, false);
             _bagRenderer = ExplorationArt.Lit(go.AddComponent<SpriteRenderer>());
-            _bagRenderer.sprite = sprite;
-            _bagRenderer.sortingOrder = 9;
+            ApplyBagSprite();
         }
 
         /// <summary>디버그·테스트: 소음 발생.</summary>
@@ -3628,6 +3652,15 @@ namespace ApoGirl.Exploration.Runtime
                     _bagRenderer.enabled = shown;
                     if (shown)
                     {
+                        ApplyBagSprite();
+                        if (_bagStyle != null)
+                        {
+                            // 어깨에 건 가방: 몸보다 덜 기울고, 낮은 자세에서도 바닥에 묻히지 않는다
+                            lean *= _bagStyle.Tilt;
+                            var floor = ExplorationArt.FootLift(_playerFrameKey) + _bagStyle.Floor;
+                            back.y = Mathf.Max(back.y, floor - _bagRenderer.sprite.bounds.min.y);
+                        }
+
                         _bagRenderer.flipX = !_facingRight;
                         _bagRenderer.transform.localPosition = new Vector3(_facingRight ? back.x : -back.x, back.y, 0f);
                         _bagRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, _facingRight ? lean : -lean);

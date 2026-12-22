@@ -166,6 +166,28 @@ namespace ApoGirl.Exploration.Runtime
             /// 위에서부터 종류·지역이 맞고 그림이 있는 줄의 확률(Chance)을 차례로 쌓아, 좀비마다 판 시드로 굴린 값이 드는 줄의 겉모습.
             /// </summary>
             public ZombieLookRule[] ZombieLooks = Array.Empty<ZombieLookRule>();
+
+            /// <summary>가방 종류마다 메는 방식. 줄이 없는 종류는 배낭처럼 등 뒤 겹에 붙인다.</summary>
+            public BagRule[] Bags = Array.Empty<BagRule>();
+        }
+
+        /// <summary>가방 메는 방식 한 줄 (그림 bag_{Kind}): 장바구니는 가까운 쪽 어깨에 걸어 몸 앞에 그린다.</summary>
+        [Serializable]
+        public sealed class BagRule
+        {
+            public string Kind = "";
+
+            /// <summary>몸 앞 겹에 그린다 (어깨에 건 가방).</summary>
+            public bool Front;
+
+            /// <summary>몸통 기울기를 따르는 정도 (1 = 배낭처럼 그대로, 0 = 늘 곧게 매달림).</summary>
+            public float Tilt = 1f;
+
+            /// <summary>가방 바닥이 발밑에서 이 높이(유닛) 아래로 내려가지 않는다.</summary>
+            public float Floor;
+
+            /// <summary>짧은 끈 그림({가방 키}_short)을 쓰는 낮은 자세의 동작 이름.</summary>
+            public string[] ShortPoses = Array.Empty<string>();
         }
 
         /// <summary>좀비 겉모습 한 줄. Location은 지역 ID에 든 글자(쉼표로 여럿, 비면 어디서나).</summary>
@@ -576,6 +598,31 @@ namespace ApoGirl.Exploration.Runtime
         {
             var colored = $"bag_{kind}_{BagColors[(seed & 0x7fffffff) % BagColors.Length]}";
             return Get(colored) != null ? colored : "bag_" + kind;
+        }
+
+        /// <summary>그 종류의 메는 방식 (exploration_art.json Bags). 줄이 없으면 null = 등에 멘다.</summary>
+        public static BagRule BagStyle(string kind)
+        {
+            return Array.Find(Map.Bags ?? Array.Empty<BagRule>(), rule => rule != null && rule.Kind == kind);
+        }
+
+        /// <summary>주인공 프레임에 맞는 가방 그림: 낮은 자세(ShortPoses)면 짧은 끈 그림, 그 그림이 없으면 원래 그림.</summary>
+        public static Sprite BagSprite(string bagKey, BagRule rule, string playerFrameKey)
+        {
+            var end = playerFrameKey?.LastIndexOf('_') ?? -1;
+            var start = end > 0 ? playerFrameKey.LastIndexOf('_', end - 1) : -1;
+            if (rule != null && start >= 0)
+            {
+                foreach (var pose in rule.ShortPoses)
+                {
+                    if (pose.Length == end - start - 1 && string.CompareOrdinal(playerFrameKey, start + 1, pose, 0, pose.Length) == 0)
+                    {
+                        return Get(bagKey + "_short") ?? Get(bagKey);
+                    }
+                }
+            }
+
+            return Get(bagKey);
         }
 
         /// <summary>
