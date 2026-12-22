@@ -172,11 +172,9 @@ namespace ApoGirl.Exploration.Runtime
         private const float PixelZombieChaseFps = 20f;
         private const float PixelZombieIdleFps = 6f;
 
-        /// <summary>주인공 그림 접두어 (옷·무기에 따라, 예: player_padding_bat_)와 지금 프레임 키, 등에 멘 가방 그림.</summary>
+        /// <summary>주인공 몸 그림 접두어 (옷에 따라, 예: player_padding_none_ — 무기는 따로 겹친다)와 지금 프레임 키, 등에 멘 가방 그림.</summary>
         private string _lookPrefix = "player_";
 
-        /// <summary>무기를 뺀 차림 그림 접두어 (수색·숨기·졸기·문 열기는 맨손 그림만 있다).</summary>
-        private string _lookBarePrefix = "player_";
         private float _hurtAnim;
 
         /// <summary>물린 뒤 남은 무적 시간 (다침 동작 + 무적). 다침 동작이 끝나면 깜빡인다.</summary>
@@ -2273,9 +2271,8 @@ namespace ApoGirl.Exploration.Runtime
             var armor = StandingConfig.PlayerOutfitToken(_armor?.Id, Request.Week);
             var weapon = ExplorationArt.ItemToken(_weapon?.Id, "ITEM_WEAPON_", "none");
             _weaponToken = weapon;
-            _lookBarePrefix = ExplorationArt.PlayerPrefix(armor, "none");
+            _lookPrefix = ExplorationArt.PlayerPrefix(armor);
             var overlay = ExplorationArt.OverlayAttackPrefix(armor, weapon);
-            _lookPrefix = overlay != null ? _lookBarePrefix : ExplorationArt.PlayerPrefix(armor, weapon);
             _attackPrefix = overlay ?? _lookPrefix;
             _fistKey = overlay != null ? ExplorationArt.FistKey(armor) : "";
         }
@@ -3167,7 +3164,7 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             // 숨다가 잠듦 → 조는 동작 (맨손 그림)
-            if (Asleep && LoopFrame(_lookBarePrefix + "doze_", Time.time, PixelIdleFps, 0, LoopDesignedShort) is string doze)
+            if (Asleep && LoopFrame(_lookPrefix + "doze_", Time.time, PixelIdleFps, 0, LoopDesignedShort) is string doze)
             {
                 return doze;
             }
@@ -3177,17 +3174,17 @@ namespace ApoGirl.Exploration.Runtime
             if (Hidden)
             {
                 // 숨은 자세 = 숨기 동작의 마지막 프레임
-                var hidePrefix = _lookBarePrefix + "hide_";
+                var hidePrefix = _lookPrefix + "hide_";
                 return ExplorationArt.HasPixel(hidePrefix + "0") ? hidePrefix + (ExplorationArt.FrameCount(hidePrefix, 1) - 1) : crouchStill;
             }
 
             // Space를 누르는 동안 몸을 숨기는 동작
-            if (HideProgress > 0f && ProgressFrame(_lookBarePrefix + "hide_", HideProgress) is string hiding)
+            if (HideProgress > 0f && ProgressFrame(_lookPrefix + "hide_", HideProgress) is string hiding)
             {
                 return hiding;
             }
 
-            if (_searching && LoopFrame(_lookBarePrefix + "search_", _animTime, PixelIdleFps, 0, LoopDesignedShort) is string search)
+            if (_searching && LoopFrame(_lookPrefix + "search_", _animTime, PixelIdleFps, 0, LoopDesignedShort) is string search)
             {
                 return search;
             }

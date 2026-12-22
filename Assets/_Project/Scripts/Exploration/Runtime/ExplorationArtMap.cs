@@ -275,7 +275,7 @@ namespace ApoGirl.Exploration.Runtime
 
             /// <summary>
             /// 무기를 손에 겹쳐 그릴 때 쓰는 공격 몸 그림 토큰 (swing = 두 손 돌려 치기, strike = 한 손, thrust = 찌르기 → player_{옷}_swing_attack_n).
-            /// 비면 예전처럼 무기까지 그려진 그림(player_{옷}_{무기}_*)을 쓴다.
+            /// 무기마다 꼭 적는다 — 비면 무기도 공격하는 몸도 나오지 않는다 (점검 PlayMode WeaponOverlayTests).
             /// </summary>
             public string Body = "";
 
@@ -369,7 +369,7 @@ namespace ApoGirl.Exploration.Runtime
         // ── 무기 겹치기: 맨손 몸 그림 위에 무기와 쥔 주먹을 한 겹씩 더 그린다 (가방처럼) ──
 
         /// <summary>
-        /// 그 차림을 무기 겹치기로 그리면 공격하는 몸 접두어(player_{옷}_swing_), 아니면 null (예전 그림을 쓴다).
+        /// 그 차림을 무기 겹치기로 그리면 공격하는 몸 접두어(player_{옷}_swing_), 아니면 null (무기가 안 보인다).
         /// 표(Combat.ImpactAt[].Body)에 적힌 무기이고, 그 옷의 공격 몸·맨손 그림과 무기 그림이 다 있을 때만.
         /// </summary>
         public static string OverlayAttackPrefix(string armor, string weapon)
@@ -673,16 +673,12 @@ namespace ApoGirl.Exploration.Runtime
         }
 
         /// <summary>
-        /// 주인공 그림 접두어: player_{옷}_{무기}_ (예: player_padding_bat_). 그 차림 그림이 없으면
-        /// 교복+그 무기 → 그 옷+맨손 → 교복+맨손 → 예전 그림(player_) 순서로 물러난다.
+        /// 주인공 몸 그림 접두어: player_{옷}_none_ (예: player_padding_none_). 무기는 따로 겹친다.
+        /// 그 옷 그림이 없으면 교복 → 코드 그림(player_) 순서로 물러난다.
         /// </summary>
-        public static string PlayerPrefix(string armor, string weapon)
+        public static string PlayerPrefix(string armor)
         {
-            var candidates = new[]
-            {
-                $"player_{armor}_{weapon}_", $"player_uniform_{weapon}_", $"player_{armor}_none_", "player_uniform_none_",
-            };
-            foreach (var prefix in candidates)
+            foreach (var prefix in new[] { $"player_{armor}_none_", "player_uniform_none_" })
             {
                 if (HasPixel(prefix + "idle_0") || HasPixel(prefix + "idle"))
                 {
