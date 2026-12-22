@@ -385,7 +385,7 @@ namespace ApoGirl.Exploration.Runtime
         public static string FistKey(string armor) => HasPixel("fist_" + armor) ? "fist_" + armor : "fist_skin";
 
         /// <summary>
-        /// 무기를 쥔 손 자리: 그 프레임에서 주먹 가운데(발 기준, 오른쪽을 볼 때의 유닛)와 무기 방향 그림 번호(0 = 앞, 15도씩 위로).
+        /// 무기를 쥔 손 자리: 그 프레임에서 주먹 가운데(발 기준, 오른쪽을 볼 때의 유닛)와 무기 방향 그림 번호(0 = 앞, 15도씩 위로, 24~ = 공격 프레임 전용).
         /// 표(player_hands.json, 화소 단위)에 없으면 false — 무기를 숨긴다 (수색·숨기·잠듦).
         /// </summary>
         public static bool TryGetHand(string spriteKey, out HandPose pose)
@@ -425,7 +425,7 @@ namespace ApoGirl.Exploration.Runtime
         {
             public Vector2 Position;
 
-            /// <summary>무기 방향 그림 번호 (weapon_{무기}_{번호}).</summary>
+            /// <summary>무기 방향 그림 번호 (weapon_{무기}_{번호}): 0~23 = 15도씩, 24~ = 돌려 치기 프레임마다 짧아 보이는 모습.</summary>
             public int Direction;
 
             /// <summary>두 손으로 쥔 프레임이면 뒤쪽 손의 주먹도 BackHand에 그린다.</summary>
