@@ -34,7 +34,7 @@ namespace ApoGirl.Tests.PlayMode
                 }
             }
 
-            Assert.Greater(overlays, 0, "겹쳐 그리는 차림이 하나도 없다");
+            Assert.AreEqual(Outfits.Length * Weapons.Length, overlays, "모든 옷 × 무기를 겹쳐 그린다");
         }
 
         private static void Check(string prefix, string weapon)
@@ -43,7 +43,7 @@ namespace ApoGirl.Tests.PlayMode
             Assert.Greater(count, 1, prefix);
             for (var i = 0; i < count; i++)
             {
-                Assert.IsTrue(ExplorationArt.TryGetHand(prefix + i, out var pose), prefix + i + " 손 자리");
+                Assert.IsTrue(ExplorationArt.TryGetHand(prefix + i, weapon, out var pose), prefix + i + " 손 자리");
                 Assert.IsTrue(ExplorationArt.HasPixel($"weapon_{weapon}_{pose.Direction}"), $"weapon_{weapon}_{pose.Direction}");
                 Assert.IsTrue(ExplorationArt.TryGetBackAnchor(prefix + i, out _, out _), prefix + i + " 가방 자리");
             }

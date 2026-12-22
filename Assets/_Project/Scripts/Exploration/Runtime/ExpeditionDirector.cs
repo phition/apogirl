@@ -2284,7 +2284,7 @@ namespace ApoGirl.Exploration.Runtime
         private void UpdateWeaponLayer()
         {
             var pose = default(ExplorationArt.HandPose);
-            var shown = _fistKey.Length > 0 && ExplorationArt.TryGetHand(_playerFrameKey, out pose);
+            var shown = _fistKey.Length > 0 && ExplorationArt.TryGetHand(_playerFrameKey, _weaponToken, out pose);
             if (shown && _weaponRenderer == null)
             {
                 _weaponRenderer = AddPlayerLayer("PlayerWeapon", 12);

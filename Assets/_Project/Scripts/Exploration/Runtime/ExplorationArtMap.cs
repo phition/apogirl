@@ -274,10 +274,13 @@ namespace ApoGirl.Exploration.Runtime
             public int[] Frames = Array.Empty<int>();
 
             /// <summary>
-            /// 무기를 손에 겹쳐 그릴 때 쓰는 공격 몸 그림 토큰 (swing = 내려치기 → player_{옷}_swing_attack_n).
+            /// 무기를 손에 겹쳐 그릴 때 쓰는 공격 몸 그림 토큰 (swing = 두 손 돌려 치기, strike = 한 손, thrust = 찌르기 → player_{옷}_swing_attack_n).
             /// 비면 예전처럼 무기까지 그려진 그림(player_{옷}_{무기}_*)을 쓴다.
             /// </summary>
             public string Body = "";
+
+            /// <summary>긴 자루(대걸레)면 true: 팔을 따라 흔들지 않고, 바닥에 닿지 않는 각도(손 자리 표의 Pole)로 든다.</summary>
+            public bool Pole;
         }
 
         /// <summary>
@@ -388,7 +391,7 @@ namespace ApoGirl.Exploration.Runtime
         /// 무기를 쥔 손 자리: 그 프레임에서 주먹 가운데(발 기준, 오른쪽을 볼 때의 유닛)와 무기 방향 그림 번호(0 = 앞, 15도씩 위로, 24~ = 공격 프레임 전용).
         /// 표(player_hands.json, 화소 단위)에 없으면 false — 무기를 숨긴다 (수색·숨기·잠듦).
         /// </summary>
-        public static bool TryGetHand(string spriteKey, out HandPose pose)
+        public static bool TryGetHand(string spriteKey, string weapon, out HandPose pose)
         {
             if (_hands == null)
             {
@@ -409,7 +412,7 @@ namespace ApoGirl.Exploration.Runtime
                 pose = new HandPose
                 {
                     Position = new Vector2(found.X, found.Y) / PixelsPerUnit,
-                    Direction = found.Angle,
+                    Direction = IsPole(weapon) ? found.Pole : found.Angle,
                     TwoHanded = found.Two,
                     BackHand = new Vector2(found.X2, found.Y2) / PixelsPerUnit,
                 };
@@ -419,6 +422,8 @@ namespace ApoGirl.Exploration.Runtime
             pose = default;
             return false;
         }
+
+        private static bool IsPole(string weapon) => Array.Exists(Combat.ImpactAt, found => found.Weapon == weapon && found.Pole);
 
         /// <summary>무기를 쥔 손 자리 (유닛, 오른쪽을 볼 때).</summary>
         public struct HandPose
@@ -441,6 +446,7 @@ namespace ApoGirl.Exploration.Runtime
             public int X;
             public int Y;
             public int Angle;
+            public int Pole;
             public bool Two;
             public int X2;
             public int Y2;

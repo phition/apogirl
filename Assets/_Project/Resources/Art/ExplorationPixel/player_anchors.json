@@ -77027,6 +77027,4374 @@
 "Y": 1.167,
 "Angle": -2.2,
 "Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_0",
+"X": -0.075,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_1",
+"X": -0.103,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_2",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_3",
+"X": -0.158,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_4",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_5",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_6",
+"X": -0.214,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_7",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_8",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_9",
+"X": -0.103,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_10",
+"X": 0.036,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_11",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_12",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_13",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_14",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_15",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_16",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_17",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_18",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_19",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_20",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_21",
+"X": 0.064,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_22",
+"X": 0.008,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_strike_attack_23",
+"X": -0.047,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_0",
+"X": -0.075,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_1",
+"X": -0.075,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_2",
+"X": -0.103,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_3",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_4",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_5",
+"X": -0.158,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_6",
+"X": -0.186,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_7",
+"X": -0.186,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_8",
+"X": -0.131,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_9",
+"X": -0.103,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_10",
+"X": 0.008,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_11",
+"X": 0.092,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_12",
+"X": 0.175,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_13",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_14",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_15",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_16",
+"X": 0.147,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_17",
+"X": 0.064,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_18",
+"X": 0.036,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_19",
+"X": 0.008,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_20",
+"X": -0.019,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_21",
+"X": -0.047,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_22",
+"X": -0.047,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_uniform_thrust_attack_23",
+"X": -0.075,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_0",
+"X": -0.077,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_1",
+"X": -0.105,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_2",
+"X": -0.133,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_3",
+"X": -0.16,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_4",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_5",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_6",
+"X": -0.216,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_7",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_8",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_9",
+"X": -0.105,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_10",
+"X": 0.034,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_11",
+"X": 0.117,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_12",
+"X": 0.173,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_13",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_14",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_15",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_16",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_17",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_18",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_19",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_20",
+"X": 0.117,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_21",
+"X": 0.062,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_22",
+"X": 0.006,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_swing_attack_23",
+"X": -0.049,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_0",
+"X": -0.077,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_1",
+"X": -0.105,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_2",
+"X": -0.133,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_3",
+"X": -0.16,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_4",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_5",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_6",
+"X": -0.216,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_7",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_8",
+"X": -0.188,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_9",
+"X": -0.105,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_10",
+"X": 0.034,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_11",
+"X": 0.117,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_12",
+"X": 0.173,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_13",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_14",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_15",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_16",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_17",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_18",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_19",
+"X": 0.201,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_20",
+"X": 0.117,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_21",
+"X": 0.062,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_22",
+"X": 0.006,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_strike_attack_23",
+"X": -0.049,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_0",
+"X": -0.077,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_1",
+"X": -0.077,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_2",
+"X": -0.105,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_3",
+"X": -0.133,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_4",
+"X": -0.133,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_5",
+"X": -0.16,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_6",
+"X": -0.188,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_7",
+"X": -0.188,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_8",
+"X": -0.133,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_9",
+"X": -0.105,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_10",
+"X": 0.006,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_11",
+"X": 0.09,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_12",
+"X": 0.173,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_13",
+"X": 0.173,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_14",
+"X": 0.173,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_15",
+"X": 0.173,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_16",
+"X": 0.145,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_17",
+"X": 0.062,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_18",
+"X": 0.034,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_19",
+"X": 0.006,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_20",
+"X": -0.021,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_21",
+"X": -0.049,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_22",
+"X": -0.049,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_winter_thrust_attack_23",
+"X": -0.077,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_1",
+"X": -0.109,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_2",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_3",
+"X": -0.164,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_4",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_5",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_6",
+"X": -0.22,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_7",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_8",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_10",
+"X": 0.03,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_11",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_12",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_13",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_14",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_15",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_16",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_17",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_18",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_19",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_20",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_21",
+"X": 0.058,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_22",
+"X": 0.002,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_swing_attack_23",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_1",
+"X": -0.109,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_2",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_3",
+"X": -0.164,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_4",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_5",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_6",
+"X": -0.22,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_7",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_8",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_10",
+"X": 0.03,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_11",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_12",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_13",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_14",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_15",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_16",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_17",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_18",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_19",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_20",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_21",
+"X": 0.058,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_22",
+"X": 0.002,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_strike_attack_23",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_1",
+"X": -0.081,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_2",
+"X": -0.109,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_3",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_4",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_5",
+"X": -0.164,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_6",
+"X": -0.192,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_7",
+"X": -0.192,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_8",
+"X": -0.137,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_10",
+"X": 0.002,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_11",
+"X": 0.086,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_12",
+"X": 0.169,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_13",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_14",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_15",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_16",
+"X": 0.141,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_17",
+"X": 0.058,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_18",
+"X": 0.03,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_19",
+"X": 0.002,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_20",
+"X": -0.025,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_21",
+"X": -0.053,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_22",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_padding_thrust_attack_23",
+"X": -0.081,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_0",
+"X": -0.075,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_1",
+"X": -0.103,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_2",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_3",
+"X": -0.158,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_4",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_5",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_6",
+"X": -0.214,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_7",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_8",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_9",
+"X": -0.103,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_10",
+"X": 0.036,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_11",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_12",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_13",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_14",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_15",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_16",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_17",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_18",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_19",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_20",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_21",
+"X": 0.064,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_22",
+"X": 0.008,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_swing_attack_23",
+"X": -0.047,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_0",
+"X": -0.075,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_1",
+"X": -0.103,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_2",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_3",
+"X": -0.158,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_4",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_5",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_6",
+"X": -0.214,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_7",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_8",
+"X": -0.186,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_9",
+"X": -0.103,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_10",
+"X": 0.036,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_11",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_12",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_13",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_14",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_15",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_16",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_17",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_18",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_19",
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_20",
+"X": 0.119,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_21",
+"X": 0.064,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_22",
+"X": 0.008,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_strike_attack_23",
+"X": -0.047,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_0",
+"X": -0.075,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_1",
+"X": -0.075,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_2",
+"X": -0.103,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_3",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_4",
+"X": -0.131,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_5",
+"X": -0.158,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_6",
+"X": -0.186,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_7",
+"X": -0.186,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_8",
+"X": -0.131,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_9",
+"X": -0.103,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_10",
+"X": 0.008,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_11",
+"X": 0.092,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_12",
+"X": 0.175,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_13",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_14",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_15",
+"X": 0.175,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_16",
+"X": 0.147,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_17",
+"X": 0.064,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_18",
+"X": 0.036,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_19",
+"X": 0.008,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_20",
+"X": -0.019,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_21",
+"X": -0.047,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_22",
+"X": -0.047,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_summer_thrust_attack_23",
+"X": -0.075,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_swing_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_strike_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_1",
+"X": -0.079,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_2",
+"X": -0.107,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_3",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_4",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_5",
+"X": -0.162,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_6",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_7",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_8",
+"X": -0.135,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_10",
+"X": 0.004,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_11",
+"X": 0.088,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_12",
+"X": 0.171,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_13",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_14",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_15",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_16",
+"X": 0.143,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_17",
+"X": 0.06,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_18",
+"X": 0.032,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_19",
+"X": 0.004,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_20",
+"X": -0.023,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_21",
+"X": -0.051,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_22",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_guard_thrust_attack_23",
+"X": -0.079,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_0",
+"X": -0.084,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_1",
+"X": -0.112,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_2",
+"X": -0.14,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_3",
+"X": -0.167,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_4",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_5",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_6",
+"X": -0.223,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_7",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_8",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_9",
+"X": -0.112,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_10",
+"X": 0.027,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_11",
+"X": 0.11,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_12",
+"X": 0.166,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_13",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_14",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_15",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_16",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_17",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_18",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_19",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_20",
+"X": 0.11,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_21",
+"X": 0.055,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_22",
+"X": -0.001,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_swing_attack_23",
+"X": -0.056,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_0",
+"X": -0.084,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_1",
+"X": -0.112,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_2",
+"X": -0.14,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_3",
+"X": -0.167,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_4",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_5",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_6",
+"X": -0.223,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_7",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_8",
+"X": -0.195,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_9",
+"X": -0.112,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_10",
+"X": 0.027,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_11",
+"X": 0.11,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_12",
+"X": 0.166,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_13",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_14",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_15",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_16",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_17",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_18",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_19",
+"X": 0.194,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_20",
+"X": 0.11,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_21",
+"X": 0.055,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_22",
+"X": -0.001,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_strike_attack_23",
+"X": -0.056,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_0",
+"X": -0.084,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_1",
+"X": -0.084,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_2",
+"X": -0.112,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_3",
+"X": -0.14,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_4",
+"X": -0.14,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_5",
+"X": -0.167,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_6",
+"X": -0.195,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_7",
+"X": -0.195,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_8",
+"X": -0.14,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_9",
+"X": -0.112,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_10",
+"X": -0.001,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_11",
+"X": 0.083,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_12",
+"X": 0.166,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_13",
+"X": 0.166,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_14",
+"X": 0.166,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_15",
+"X": 0.166,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_16",
+"X": 0.138,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_17",
+"X": 0.055,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_18",
+"X": 0.027,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_19",
+"X": -0.001,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_20",
+"X": -0.028,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_21",
+"X": -0.056,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_22",
+"X": -0.056,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_riot_thrust_attack_23",
+"X": -0.084,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_swing_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_strike_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_1",
+"X": -0.079,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_2",
+"X": -0.107,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_3",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_4",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_5",
+"X": -0.162,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_6",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_7",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_8",
+"X": -0.135,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_10",
+"X": 0.004,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_11",
+"X": 0.088,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_12",
+"X": 0.171,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_13",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_14",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_15",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_16",
+"X": 0.143,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_17",
+"X": 0.06,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_18",
+"X": 0.032,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_19",
+"X": 0.004,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_20",
+"X": -0.023,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_21",
+"X": -0.051,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_22",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_magazine_thrust_attack_23",
+"X": -0.079,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_1",
+"X": -0.109,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_2",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_3",
+"X": -0.164,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_4",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_5",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_6",
+"X": -0.22,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_7",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_8",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_10",
+"X": 0.03,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_11",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_12",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_13",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_14",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_15",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_16",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_17",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_18",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_19",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_20",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_21",
+"X": 0.058,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_22",
+"X": 0.002,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_swing_attack_23",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_1",
+"X": -0.109,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_2",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_3",
+"X": -0.164,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_4",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_5",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_6",
+"X": -0.22,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_7",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_8",
+"X": -0.192,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_10",
+"X": 0.03,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_11",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_12",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_13",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_14",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_15",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_16",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_17",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_18",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_19",
+"X": 0.197,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_20",
+"X": 0.113,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_21",
+"X": 0.058,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_22",
+"X": 0.002,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_strike_attack_23",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_0",
+"X": -0.081,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_1",
+"X": -0.081,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_2",
+"X": -0.109,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_3",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_4",
+"X": -0.137,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_5",
+"X": -0.164,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_6",
+"X": -0.192,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_7",
+"X": -0.192,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_8",
+"X": -0.137,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_9",
+"X": -0.109,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_10",
+"X": 0.002,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_11",
+"X": 0.086,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_12",
+"X": 0.169,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_13",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_14",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_15",
+"X": 0.169,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_16",
+"X": 0.141,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_17",
+"X": 0.058,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_18",
+"X": 0.03,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_19",
+"X": 0.002,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_20",
+"X": -0.025,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_21",
+"X": -0.053,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_22",
+"X": -0.053,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_matpad_thrust_attack_23",
+"X": -0.081,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_swing_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_1",
+"X": -0.107,
+"Y": 1.167,
+"Angle": 2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_2",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.4,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_3",
+"X": -0.162,
+"Y": 1.139,
+"Angle": 6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_4",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_5",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_6",
+"X": -0.218,
+"Y": 1.111,
+"Angle": 11.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_7",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_8",
+"X": -0.19,
+"Y": 1.111,
+"Angle": 10.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 1.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_10",
+"X": 0.032,
+"Y": 1.056,
+"Angle": -9.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_11",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -18.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_12",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -23.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_13",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -24.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_14",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_15",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_16",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_17",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.3,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_18",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.1,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_19",
+"X": 0.199,
+"Y": 0.972,
+"Angle": -25.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_20",
+"X": 0.115,
+"Y": 1.028,
+"Angle": -19.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_21",
+"X": 0.06,
+"Y": 1.083,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_22",
+"X": 0.004,
+"Y": 1.139,
+"Angle": -7.6,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_strike_attack_23",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_0",
+"X": -0.079,
+"Y": 1.194,
+"Angle": -0.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_1",
+"X": -0.079,
+"Y": 1.167,
+"Angle": 1.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_2",
+"X": -0.107,
+"Y": 1.139,
+"Angle": 2.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_3",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 3.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_4",
+"X": -0.135,
+"Y": 1.139,
+"Angle": 4.5,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_5",
+"X": -0.162,
+"Y": 1.111,
+"Angle": 6.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_6",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 7.5,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_7",
+"X": -0.19,
+"Y": 1.083,
+"Angle": 8.1,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_8",
+"X": -0.135,
+"Y": 1.083,
+"Angle": 5.4,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_9",
+"X": -0.107,
+"Y": 1.083,
+"Angle": 2.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_10",
+"X": 0.004,
+"Y": 1.056,
+"Angle": -6.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_11",
+"X": 0.088,
+"Y": 1.028,
+"Angle": -15.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_12",
+"X": 0.171,
+"Y": 1.028,
+"Angle": -21.8,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_13",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_14",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.5,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_15",
+"X": 0.171,
+"Y": 1.0,
+"Angle": -22.7,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_16",
+"X": 0.143,
+"Y": 1.028,
+"Angle": -19.4,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_17",
+"X": 0.06,
+"Y": 1.056,
+"Angle": -12.9,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_18",
+"X": 0.032,
+"Y": 1.083,
+"Angle": -9.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_19",
+"X": 0.004,
+"Y": 1.111,
+"Angle": -7.4,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_20",
+"X": -0.023,
+"Y": 1.139,
+"Angle": -4.0,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_21",
+"X": -0.051,
+"Y": 1.139,
+"Angle": -2.2,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_22",
+"X": -0.051,
+"Y": 1.167,
+"Angle": -1.5,
+"Lift": 0.0
+},
+{
+"Key": "player_plated_thrust_attack_23",
+"X": -0.079,
+"Y": 1.167,
+"Angle": -0.8,
+"Lift": 0.0
 }
 ]
 }
