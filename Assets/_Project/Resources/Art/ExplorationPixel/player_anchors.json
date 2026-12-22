@@ -76870,162 +76870,162 @@
 {
 "Key": "player_uniform_swing_attack_1",
 "X": -0.103,
-"Y": 1.194,
-"Angle": 2.2,
+"Y": 1.167,
+"Angle": 2.7,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_2",
 "X": -0.131,
-"Y": 1.194,
-"Angle": 4.4,
+"Y": 1.167,
+"Angle": 5.4,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_3",
-"X": -0.131,
-"Y": 1.167,
-"Angle": 6.3,
+"X": -0.158,
+"Y": 1.139,
+"Angle": 7.6,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_4",
-"X": -0.158,
-"Y": 1.167,
-"Angle": 8.1,
+"X": -0.186,
+"Y": 1.139,
+"Angle": 9.7,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_5",
-"X": -0.158,
-"Y": 1.167,
-"Angle": 8.5,
+"X": -0.186,
+"Y": 1.139,
+"Angle": 10.3,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_6",
 "X": -0.186,
-"Y": 1.167,
-"Angle": 9.3,
+"Y": 1.139,
+"Angle": 11.3,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_7",
 "X": -0.186,
-"Y": 1.167,
-"Angle": 9.7,
+"Y": 1.139,
+"Angle": 11.8,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_8",
 "X": -0.131,
-"Y": 1.167,
-"Angle": 4.9,
+"Y": 1.111,
+"Angle": 4.6,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_9",
-"X": -0.075,
-"Y": 1.139,
-"Angle": -0.0,
+"X": -0.047,
+"Y": 1.083,
+"Angle": -2.7,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_10",
-"X": 0.036,
-"Y": 1.111,
-"Angle": -8.1,
+"X": 0.064,
+"Y": 1.056,
+"Angle": -13.4,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_11",
-"X": 0.092,
-"Y": 1.083,
-"Angle": -13.9,
+"X": 0.147,
+"Y": 1.0,
+"Angle": -20.9,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_12",
-"X": 0.119,
-"Y": 1.083,
-"Angle": -16.9,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_13",
-"X": 0.147,
-"Y": 1.083,
-"Angle": -17.4,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.9,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_14",
-"X": 0.147,
-"Y": 1.056,
-"Angle": -17.9,
+"X": 0.231,
+"Y": 0.972,
+"Angle": -26.8,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_15",
-"X": 0.147,
-"Y": 1.056,
-"Angle": -17.8,
+"X": 0.231,
+"Y": 0.972,
+"Angle": -26.7,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_16",
-"X": 0.147,
-"Y": 1.056,
-"Angle": -17.4,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -26.5,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_17",
-"X": 0.119,
-"Y": 1.083,
-"Angle": -17.1,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -26.2,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_18",
-"X": 0.119,
-"Y": 1.083,
-"Angle": -16.9,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -26.0,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_19",
-"X": 0.092,
-"Y": 1.083,
-"Angle": -14.6,
+"X": 0.203,
+"Y": 0.972,
+"Angle": -25.9,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_20",
-"X": 0.036,
-"Y": 1.111,
-"Angle": -10.1,
+"X": 0.147,
+"Y": 1.028,
+"Angle": -19.9,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_21",
-"X": 0.008,
-"Y": 1.139,
-"Angle": -7.6,
+"X": 0.064,
+"Y": 1.083,
+"Angle": -13.4,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_22",
-"X": -0.019,
-"Y": 1.167,
-"Angle": -4.4,
+"X": 0.008,
+"Y": 1.139,
+"Angle": -7.9,
 "Lift": 0.0
 },
 {
 "Key": "player_uniform_swing_attack_23",
-"X": -0.075,
-"Y": 1.194,
-"Angle": -1.1,
+"X": -0.047,
+"Y": 1.167,
+"Angle": -2.2,
 "Lift": 0.0
 }
 ]

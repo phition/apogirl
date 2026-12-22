@@ -189,9 +189,11 @@ namespace ApoGirl.Exploration.Runtime
         private string _playerFrameKey = "";
         private SpriteRenderer _bagRenderer;
 
-        // 무기 겹치기: 맨손 몸 위에 무기(12)와 쥔 주먹(13)을 더 그린다. _attackPrefix는 공격하는 몸, _fistKey가 비면 겹치지 않는 차림
+        // 무기 겹치기: 맨손 몸 위에 무기(12)와 쥔 주먹(뒤쪽 손 13, 앞쪽 손 14)을 더 그린다. _attackPrefix는 공격하는 몸, _fistKey가 비면 겹치지 않는 차림
         private SpriteRenderer _weaponRenderer;
         private SpriteRenderer _fistRenderer;
+        private SpriteRenderer _backFistRenderer;
+        private static readonly Color BackFistShade = new Color(0.86f, 0.72f, 0.64f);   // 먼 쪽 손은 조금 어둡게
         private string _attackPrefix = "player_";
         private string _fistKey = "";
         private string _bagKey = "";
@@ -2281,13 +2283,13 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>쥔 무기를 그 프레임의 손 자리에 겹친다: 몸 → 무기 → 주먹. 손 자리가 없는 동작(수색·숨기·잠듦)에서는 숨긴다.</summary>
         private void UpdateWeaponLayer()
         {
-            var at = Vector2.zero;
-            var direction = 0;
-            var shown = _fistKey.Length > 0 && ExplorationArt.TryGetHand(_playerFrameKey, out at, out direction);
+            var pose = default(ExplorationArt.HandPose);
+            var shown = _fistKey.Length > 0 && ExplorationArt.TryGetHand(_playerFrameKey, out pose);
             if (shown && _weaponRenderer == null)
             {
                 _weaponRenderer = AddPlayerLayer("PlayerWeapon", 12);
-                _fistRenderer = AddPlayerLayer("PlayerFist", 13);
+                _fistRenderer = AddPlayerLayer("PlayerFist", 14);
+                _backFistRenderer = AddPlayerLayer("PlayerBackFist", 13);
             }
 
             if (_weaponRenderer == null)
@@ -2297,19 +2299,24 @@ namespace ApoGirl.Exploration.Runtime
 
             _weaponRenderer.enabled = shown;
             _fistRenderer.enabled = shown;
+            _backFistRenderer.enabled = shown && pose.TwoHanded;
             if (!shown)
             {
                 return;
             }
 
-            _weaponRenderer.sprite = ExplorationArt.Get($"weapon_{_weaponToken}_{direction}");
-            _fistRenderer.sprite = ExplorationArt.Get(_fistKey);
-            foreach (var layer in new[] { _weaponRenderer, _fistRenderer })
-            {
-                layer.flipX = !_facingRight;
-                layer.transform.localPosition = new Vector3(_facingRight ? at.x : -at.x, at.y, 0f);
-                layer.color = _playerRenderer.color;
-            }
+            var fist = ExplorationArt.Get(_fistKey);
+            PlacePlayerLayer(_weaponRenderer, ExplorationArt.Get($"weapon_{_weaponToken}_{pose.Direction}"), pose.Position, Color.white);
+            PlacePlayerLayer(_fistRenderer, fist, pose.Position, Color.white);
+            PlacePlayerLayer(_backFistRenderer, fist, pose.BackHand, BackFistShade);
+        }
+
+        private void PlacePlayerLayer(SpriteRenderer layer, Sprite sprite, Vector2 at, Color shade)
+        {
+            layer.sprite = sprite;
+            layer.flipX = !_facingRight;
+            layer.transform.localPosition = new Vector3(_facingRight ? at.x : -at.x, at.y, 0f);
+            layer.color = _playerRenderer.color * shade;
         }
 
         private SpriteRenderer AddPlayerLayer(string layerName, int order)

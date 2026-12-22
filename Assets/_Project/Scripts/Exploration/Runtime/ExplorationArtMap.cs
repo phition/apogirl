@@ -388,7 +388,7 @@ namespace ApoGirl.Exploration.Runtime
         /// 무기를 쥔 손 자리: 그 프레임에서 주먹 가운데(발 기준, 오른쪽을 볼 때의 유닛)와 무기 방향 그림 번호(0 = 앞, 15도씩 위로).
         /// 표(player_hands.json, 화소 단위)에 없으면 false — 무기를 숨긴다 (수색·숨기·잠듦).
         /// </summary>
-        public static bool TryGetHand(string spriteKey, out Vector2 position, out int direction)
+        public static bool TryGetHand(string spriteKey, out HandPose pose)
         {
             if (_hands == null)
             {
@@ -406,14 +406,32 @@ namespace ApoGirl.Exploration.Runtime
 
             if (spriteKey != null && _hands.TryGetValue(spriteKey, out var found))
             {
-                position = new Vector2(found.X, found.Y) / PixelsPerUnit;
-                direction = found.Angle;
+                pose = new HandPose
+                {
+                    Position = new Vector2(found.X, found.Y) / PixelsPerUnit,
+                    Direction = found.Angle,
+                    TwoHanded = found.Two,
+                    BackHand = new Vector2(found.X2, found.Y2) / PixelsPerUnit,
+                };
                 return true;
             }
 
-            position = default;
-            direction = 0;
+            pose = default;
             return false;
+        }
+
+        /// <summary>무기를 쥔 손 자리 (유닛, 오른쪽을 볼 때).</summary>
+        public struct HandPose
+        {
+            public Vector2 Position;
+
+            /// <summary>무기 방향 그림 번호 (weapon_{무기}_{번호}).</summary>
+            public int Direction;
+
+            /// <summary>두 손으로 쥔 프레임이면 뒤쪽 손의 주먹도 BackHand에 그린다.</summary>
+            public bool TwoHanded;
+
+            public Vector2 BackHand;
         }
 
         [Serializable]
@@ -423,6 +441,9 @@ namespace ApoGirl.Exploration.Runtime
             public int X;
             public int Y;
             public int Angle;
+            public bool Two;
+            public int X2;
+            public int Y2;
         }
 
         [Serializable]

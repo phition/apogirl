@@ -43,8 +43,8 @@ namespace ApoGirl.Tests.PlayMode
             Assert.Greater(count, 1, prefix);
             for (var i = 0; i < count; i++)
             {
-                Assert.IsTrue(ExplorationArt.TryGetHand(prefix + i, out _, out var direction), prefix + i + " 손 자리");
-                Assert.IsTrue(ExplorationArt.HasPixel($"weapon_{weapon}_{direction}"), $"weapon_{weapon}_{direction}");
+                Assert.IsTrue(ExplorationArt.TryGetHand(prefix + i, out var pose), prefix + i + " 손 자리");
+                Assert.IsTrue(ExplorationArt.HasPixel($"weapon_{weapon}_{pose.Direction}"), $"weapon_{weapon}_{pose.Direction}");
                 Assert.IsTrue(ExplorationArt.TryGetBackAnchor(prefix + i, out _, out _), prefix + i + " 가방 자리");
             }
         }
