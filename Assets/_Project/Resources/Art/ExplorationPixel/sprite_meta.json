@@ -496,6 +496,20 @@
   {
    "Key": "player_summer_club_rebar_run_*",
    "Ppu": 72
+  },
+  {
+   "Key": "weapon_*",
+   "Pivot": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "Key": "fist_*",
+   "Pivot": [
+    0.5,
+    0.5
+   ]
   }
  ]
 }

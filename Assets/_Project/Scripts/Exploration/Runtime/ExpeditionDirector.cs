@@ -188,6 +188,12 @@ namespace ApoGirl.Exploration.Runtime
         private int _strikeDirection = 1;
         private string _playerFrameKey = "";
         private SpriteRenderer _bagRenderer;
+
+        // 무기 겹치기: 맨손 몸 위에 무기(12)와 쥔 주먹(13)을 더 그린다. _attackPrefix는 공격하는 몸, _fistKey가 비면 겹치지 않는 차림
+        private SpriteRenderer _weaponRenderer;
+        private SpriteRenderer _fistRenderer;
+        private string _attackPrefix = "player_";
+        private string _fistKey = "";
         private string _bagKey = "";
         private ExplorationArt.BagRule _bagStyle;   // 메는 방식 (없으면 등에 멘다)
         private float _noiseMultiplier = 1f;
@@ -2265,8 +2271,55 @@ namespace ApoGirl.Exploration.Runtime
             var armor = StandingConfig.PlayerOutfitToken(_armor?.Id, Request.Week);
             var weapon = ExplorationArt.ItemToken(_weapon?.Id, "ITEM_WEAPON_", "none");
             _weaponToken = weapon;
-            _lookPrefix = ExplorationArt.PlayerPrefix(armor, weapon);
             _lookBarePrefix = ExplorationArt.PlayerPrefix(armor, "none");
+            var overlay = ExplorationArt.OverlayAttackPrefix(armor, weapon);
+            _lookPrefix = overlay != null ? _lookBarePrefix : ExplorationArt.PlayerPrefix(armor, weapon);
+            _attackPrefix = overlay ?? _lookPrefix;
+            _fistKey = overlay != null ? ExplorationArt.FistKey(armor) : "";
+        }
+
+        /// <summary>쥔 무기를 그 프레임의 손 자리에 겹친다: 몸 → 무기 → 주먹. 손 자리가 없는 동작(수색·숨기·잠듦)에서는 숨긴다.</summary>
+        private void UpdateWeaponLayer()
+        {
+            var at = Vector2.zero;
+            var direction = 0;
+            var shown = _fistKey.Length > 0 && ExplorationArt.TryGetHand(_playerFrameKey, out at, out direction);
+            if (shown && _weaponRenderer == null)
+            {
+                _weaponRenderer = AddPlayerLayer("PlayerWeapon", 12);
+                _fistRenderer = AddPlayerLayer("PlayerFist", 13);
+            }
+
+            if (_weaponRenderer == null)
+            {
+                return;
+            }
+
+            _weaponRenderer.enabled = shown;
+            _fistRenderer.enabled = shown;
+            if (!shown)
+            {
+                return;
+            }
+
+            _weaponRenderer.sprite = ExplorationArt.Get($"weapon_{_weaponToken}_{direction}");
+            _fistRenderer.sprite = ExplorationArt.Get(_fistKey);
+            foreach (var layer in new[] { _weaponRenderer, _fistRenderer })
+            {
+                layer.flipX = !_facingRight;
+                layer.transform.localPosition = new Vector3(_facingRight ? at.x : -at.x, at.y, 0f);
+                layer.color = _playerRenderer.color;
+            }
+        }
+
+        private SpriteRenderer AddPlayerLayer(string layerName, int order)
+        {
+            var go = new GameObject(layerName);
+            go.transform.SetParent(_player, false);
+            var renderer = ExplorationArt.Lit(go.AddComponent<SpriteRenderer>());
+            renderer.sharedMaterial = _playerRenderer.sharedMaterial;   // 몸과 같은 빛을 받게
+            renderer.sortingOrder = order;
+            return renderer;
         }
 
         /// <summary>멘 가방 (배낭 아이템이 있고 그 그림이 있을 때): 주인공에 한 겹 더 그린다.</summary>
@@ -3088,7 +3141,7 @@ namespace ApoGirl.Exploration.Runtime
             var look = _lookPrefix;
             if (_attackAnim > 0f)
             {
-                return AttackFrame(look + "attack_", 1f - _attackAnim / AttackAnimSeconds) ?? look + "attack";
+                return AttackFrame(_attackPrefix + "attack_", 1f - _attackAnim / AttackAnimSeconds) ?? _attackPrefix + "attack";
             }
 
             if (_shoveAnim > 0f)
@@ -3645,6 +3698,7 @@ namespace ApoGirl.Exploration.Runtime
                 _playerRenderer.sprite = ExplorationArt.Get(_playerFrameKey);
                 _playerRenderer.color = Hidden ? new Color(1f, 1f, 1f, 0.3f) : Color.white;
                 _playerRenderer.color = Blink(_playerRenderer.color);
+                UpdateWeaponLayer();
                 if (_bagRenderer != null)
                 {
                     // 가방: 그 프레임의 등 위치에 붙인다 (자리 표에 없는 프레임에서는 숨긴다)

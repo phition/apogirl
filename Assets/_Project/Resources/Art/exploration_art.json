@@ -2082,6 +2082,7 @@
    {
     "Weapon": "bat",
     "At": 0.5,
+    "Body": "swing",
     "Fx": "fx_pfx_blunt_",
     "Frames": [
      0,

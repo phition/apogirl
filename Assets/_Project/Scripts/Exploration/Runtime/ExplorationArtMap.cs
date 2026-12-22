@@ -272,6 +272,12 @@ namespace ApoGirl.Exploration.Runtime
             /// 내려치기를 길게 보여 주려고 쓴다. At은 이 차례 안의 진행도다.
             /// </summary>
             public int[] Frames = Array.Empty<int>();
+
+            /// <summary>
+            /// 무기를 손에 겹쳐 그릴 때 쓰는 공격 몸 그림 토큰 (swing = 내려치기 → player_{옷}_swing_attack_n).
+            /// 비면 예전처럼 무기까지 그려진 그림(player_{옷}_{무기}_*)을 쓴다.
+            /// </summary>
+            public string Body = "";
         }
 
         /// <summary>
@@ -356,6 +362,76 @@ namespace ApoGirl.Exploration.Runtime
 
             return Array.Empty<int>();
         }
+
+        // ── 무기 겹치기: 맨손 몸 그림 위에 무기와 쥔 주먹을 한 겹씩 더 그린다 (가방처럼) ──
+
+        /// <summary>
+        /// 그 차림을 무기 겹치기로 그리면 공격하는 몸 접두어(player_{옷}_swing_), 아니면 null (예전 그림을 쓴다).
+        /// 표(Combat.ImpactAt[].Body)에 적힌 무기이고, 그 옷의 공격 몸·맨손 그림과 무기 그림이 다 있을 때만.
+        /// </summary>
+        public static string OverlayAttackPrefix(string armor, string weapon)
+        {
+            var entry = Array.Find(Combat.ImpactAt, found => found.Weapon == weapon);
+            if (entry == null || string.IsNullOrEmpty(entry.Body) || !HasPixel($"weapon_{weapon}_0"))
+            {
+                return null;
+            }
+
+            var prefix = $"player_{armor}_{entry.Body}_";
+            return HasPixel(prefix + "attack_0") && HasPixel($"player_{armor}_none_idle_0") ? prefix : null;
+        }
+
+        /// <summary>쥔 주먹 그림 키: 그 옷의 것(fist_{옷} — 반소매·장갑)이 있으면 그것, 없으면 fist_skin.</summary>
+        public static string FistKey(string armor) => HasPixel("fist_" + armor) ? "fist_" + armor : "fist_skin";
+
+        /// <summary>
+        /// 무기를 쥔 손 자리: 그 프레임에서 주먹 가운데(발 기준, 오른쪽을 볼 때의 유닛)와 무기 방향 그림 번호(0 = 앞, 15도씩 위로).
+        /// 표(player_hands.json, 화소 단위)에 없으면 false — 무기를 숨긴다 (수색·숨기·잠듦).
+        /// </summary>
+        public static bool TryGetHand(string spriteKey, out Vector2 position, out int direction)
+        {
+            if (_hands == null)
+            {
+                _hands = new Dictionary<string, HandEntry>();
+                var asset = Resources.Load<TextAsset>("Art/ExplorationPixel/player_hands");
+                var file = asset != null ? JsonUtility.FromJson<HandFile>(asset.text) : null;
+                if (file != null)
+                {
+                    foreach (var entry in file.Frames)
+                    {
+                        _hands[entry.Key] = entry;
+                    }
+                }
+            }
+
+            if (spriteKey != null && _hands.TryGetValue(spriteKey, out var found))
+            {
+                position = new Vector2(found.X, found.Y) / PixelsPerUnit;
+                direction = found.Angle;
+                return true;
+            }
+
+            position = default;
+            direction = 0;
+            return false;
+        }
+
+        [Serializable]
+        private sealed class HandEntry
+        {
+            public string Key = "";
+            public int X;
+            public int Y;
+            public int Angle;
+        }
+
+        [Serializable]
+        private sealed class HandFile
+        {
+            public HandEntry[] Frames = Array.Empty<HandEntry>();
+        }
+
+        private static Dictionary<string, HandEntry> _hands;
 
         /// <summary>그 무기의 타격 이펙트 그림 접두어 (그림이 없으면 기본 fx_hit_).</summary>
         public static string HitFxPrefix(string weaponToken)

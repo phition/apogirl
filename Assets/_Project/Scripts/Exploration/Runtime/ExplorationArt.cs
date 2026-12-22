@@ -35,6 +35,7 @@ namespace ApoGirl.Exploration.Runtime
             PixelKeys.Clear();
             _artMap = null;
             _anchors = null;
+            _hands = null;
         }
 
         /// <summary>
