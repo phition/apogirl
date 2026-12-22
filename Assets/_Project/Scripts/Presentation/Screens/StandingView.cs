@@ -46,6 +46,9 @@ namespace ApoGirl.Presentation.Screens
             public int TiredFatigue = 70;
             public int SadStress = 60;
             public int SmileStressBelow = 25;
+
+            /// <summary>볼이 붉고 기침하는 얼굴(sick)을 쓰는 병 ID (감기 쪽: 독감·몸살). 그 밖의 병(식중독)은 지친 얼굴.</summary>
+            public string[] SickIllnesses = Array.Empty<string>();
         }
 
         [Serializable]
@@ -268,7 +271,7 @@ namespace ApoGirl.Presentation.Screens
             var stress = player.Vitals.GetVital(VitalType.Stress);
             var threshold = DerivedStats.StressThreshold(state, balance);
             if (threshold > 0 && stress >= threshold * face.BlankStressRatio) look.Face = "blank";
-            else if (IllnessRules.IsIll(state)) look.Face = HasPiece(config, "face_sick") ? "sick" : "tired";   // 앓는 동안: 아픈 얼굴(질병 P5), 그림이 없으면 지친 얼굴을 빌린다
+            else if (IllnessRules.IsIll(state)) look.Face = Array.IndexOf(face.SickIllnesses, player.Illness.Id) >= 0 && HasPiece(config, "face_sick") ? "sick" : "tired";   // 앓는 동안: 감기 쪽 병은 붉은 볼·기침, 그 밖의 병은 지친 얼굴
             else if (player.SleepDebt >= face.TiredSleepDebt || player.Vitals.GetVital(VitalType.Fatigue) >= face.TiredFatigue) look.Face = "tired";
             else if (stress >= face.SadStress) look.Face = "sad";
             else if (hasWarnings) look.Face = "worried";

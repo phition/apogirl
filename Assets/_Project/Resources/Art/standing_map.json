@@ -6,6 +6,7 @@
     "Sets": [
       {"Picture": "base", "Idle": "base_idle", "Moves": ["base_look", "base_sigh"], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "face_tired", "Idle": "face_tired_idle", "Moves": ["face_tired_yawn"], "MoveMin": 15, "MoveMax": 30},
+      {"Picture": "face_sick", "Idle": "face_sick_idle", "Moves": ["face_sick_cough"], "MoveMin": 5, "MoveMax": 12},
       {"Picture": "face_sad", "Idle": "face_sad_idle", "Moves": ["face_sad_calm"], "MoveMin": 20, "MoveMax": 40},
       {"Picture": "face_blank", "Idle": "face_blank_idle", "Moves": ["face_blank_flinch"], "MoveMin": 15, "MoveMax": 35},
       {"Picture": "face_worried", "Idle": "face_worried_idle", "Moves": [], "MoveMin": 12, "MoveMax": 24},
@@ -15,12 +16,14 @@
       {"Picture": "mark_thin", "Idle": "mark_thin_idle", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "mark_dirty", "Idle": "mark_dirty_idle", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_summer", "Face": "tired", "Idle": "outfit_summer_tired", "Moves": [], "MoveMin": 12, "MoveMax": 24},
+      {"Picture": "outfit_summer", "Face": "sick", "Idle": "outfit_summer_sick", "Moves": ["outfit_summer_sick_cough"], "MoveMin": 5, "MoveMax": 12},
       {"Picture": "outfit_summer", "Face": "sad", "Idle": "outfit_summer_sad", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_summer", "Face": "blank", "Idle": "outfit_summer_blank", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_summer", "Face": "worried", "Idle": "outfit_summer_worried", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_summer", "Face": "smile", "Idle": "outfit_summer_smile", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_summer", "Idle": "summer_idle", "Moves": ["summer_look", "summer_sigh"], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_winter", "Face": "tired", "Idle": "outfit_winter_tired", "Moves": [], "MoveMin": 12, "MoveMax": 24},
+      {"Picture": "outfit_winter", "Face": "sick", "Idle": "outfit_winter_sick", "Moves": ["outfit_winter_sick_cough"], "MoveMin": 5, "MoveMax": 12},
       {"Picture": "outfit_winter", "Face": "sad", "Idle": "outfit_winter_sad", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_winter", "Face": "blank", "Idle": "outfit_winter_blank", "Moves": [], "MoveMin": 12, "MoveMax": 24},
       {"Picture": "outfit_winter", "Face": "worried", "Idle": "outfit_winter_worried", "Moves": [], "MoveMin": 12, "MoveMax": 24},
@@ -49,7 +52,7 @@
     { "FromWeek": 14, "Key": "mid" },
     { "FromWeek": 40, "Key": "long" }
   ],
-  "Face": { "BlankStressRatio": 0.9, "TiredSleepDebt": 3, "TiredFatigue": 70, "SadStress": 60, "SmileStressBelow": 25 },
+  "Face": { "BlankStressRatio": 0.9, "TiredSleepDebt": 3, "TiredFatigue": 70, "SadStress": 60, "SmileStressBelow": 25, "SickIllnesses": [ "FLU", "ACHE" ] },
   "Marks": { "DirtyBelow": 50, "ThinSatietyBelow": -50, "MaskSymptom": 2 },
   "Bags": [
     { "Item": "ITEM_BAG_SCHOOL", "Key": "bag_school" },

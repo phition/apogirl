@@ -1,4 +1,6 @@
 using System.Linq;
+using ApoGirl.Core.Definitions;
+using ApoGirl.Core.State;
 using ApoGirl.Presentation.Art;
 using ApoGirl.Presentation.Screens;
 using NUnit.Framework;
@@ -10,6 +12,9 @@ namespace ApoGirl.Tests.PlayMode
     {
         [TestCase("base", "neutral", "base_idle")]
         [TestCase("face_tired", "tired", "face_tired_idle")]
+        [TestCase("face_sick", "sick", "face_sick_idle")]
+        [TestCase("outfit_summer", "sick", "outfit_summer_sick")]
+        [TestCase("outfit_winter", "sick", "outfit_winter_sick")]
         [TestCase("mark_mask", "sad", "mark_mask_idle")]
         [TestCase("outfit_summer", "tired", "outfit_summer_tired")]
         [TestCase("outfit_winter", "worried", "outfit_winter_worried")]
@@ -28,6 +33,16 @@ namespace ApoGirl.Tests.PlayMode
         {
             Assert.IsNull(StandingConfig.Load().PickMotion("outfit_riot", "tired"), "방어구 차림은 눈 깜빡임·시선만");
             Assert.IsNull(StandingConfig.Load().PickMotion("face_surprised", "surprised"));
+        }
+
+        [TestCase("FLU", "sick")]
+        [TestCase("ACHE", "sick")]
+        [TestCase("FOOD_POISON", "tired")]
+        public void Choose_IllnessFace_CoughsOnlyWithACold(string illness, string face)
+        {
+            var state = new GameState();
+            state.Player.Illness.Id = illness;
+            Assert.AreEqual(face, StandingRules.Choose(state, new BalanceConfig(), StandingConfig.Load(), false).Face);
         }
 
         [Test]
