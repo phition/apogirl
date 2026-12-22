@@ -278,46 +278,6 @@
    "Ppu": 72
   },
   {
-   "Key": "player_summer_none_idle_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_walk_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_run_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_crouch_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_search_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_hurt_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_exhausted_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_shove_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_hide_*",
-   "Ppu": 72
-  },
-  {
-   "Key": "player_summer_none_doze_*",
-   "Ppu": 72
-  },
-  {
    "Key": "player_summer_baton_attack_*",
    "Ppu": 72
   },

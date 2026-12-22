@@ -1,5 +1,7 @@
 # PixelLab 24프레임 주인공 스프라이트 다시 받기 — 정리 (2026-11-24)
 
+> 2026-12-22: 하복 맨손 열 동작은 코드로 그린 새 그림(96×78·PPU 36)으로 바뀌었다. 아래 24F 하복 그림 중 지금 쓰는 것은 무기 든 것뿐이다 (옛 맨손 그림 `code_temp/apogirl/backup_summer_20261222/`).
+
 ## 시범 결과 (하복 × 공격 태그 3종, 2026-11-24)
 
 비교 GIF·24장 시트·문 그림: `Docs/anim_versions/pl24_pilot/`. 그림 `code_temp/apogirl/pl24/v3/final/`. 쓴 돈 약 $4.7(구독 generations가 다 떨어져 USD 크레딧으로 나감).
