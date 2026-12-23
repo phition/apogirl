@@ -7926,6 +7926,31 @@
    "UsedModel": "nano_banana_3",
    "Url": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3GDbFrhFIfl8ivGn5P16JoJBa/hf_20261223_004557_9ec4f7ab-8fd2-4ae4-871c-0a5dd808b28a.14a3d477f947c1683758bc51aee3bbc5e1fabf476ee2909bac399b48fd271d27.png",
    "Review": ""
+  },
+  {
+   "Index": 556,
+   "Id": "evt_talk_02__fix",
+   "Group": "H",
+   "Stage": 1,
+   "Priority": "P1",
+   "Model": "nano_banana_3",
+   "UseCase": "edit",
+   "Aspect": "16:9",
+   "Resolution": "2k",
+   "Fix": "body",
+   "Refs": [
+    "job:evt_talk_02"
+   ],
+   "Out": "illustrations/h22/fix/evt_talk_02.png",
+   "Game": "Story/Events/evt_talk_02.jpg",
+   "Note": "서진의 셋째 무릎과 이름표 위 칸을 지움 — 두 자리만 완성본에 덮음(h22_talk02.py)",
+   "Prompt": "Edit image 1. Keep its rendering style, composition, framing, lighting, colors, people, faces, poses, clothes and background exactly as they are, and change only two things on the schoolgirl sitting on the left. 1) LEGS: under the mug three knees are drawn, side by side; a person has two. Erase the third knee, the one farthest to the right, nearest to the wooden crutch, together with the thigh and calf attached to it, and paint the dark wall and the blue gym mats that are behind it in its place. She keeps exactly two legs in opaque black tights: two knees close together, two shins, two sneakers, both in the same place as now. 2) NAME PLATE: on the chest of her navy cardigan there are two small plates, one above the other. Remove the upper yellowish one and paint plain navy knit there. Keep only one small plain blank off-white plate, with no writing. Her hands, the mug, her face, hair, skirt and shoes stay exactly the same, and so does the man. 16:9. No gore, no blood, no visible wounds, modest school uniforms, no text, no logo, no watermark.",
+   "Credits": 0.75,
+   "Status": "ok",
+   "JobId": "49397269-88fb-4aaf-ac87-70cead0902cd",
+   "UsedModel": "nano_banana_3",
+   "Url": "https://d8j0ntlcm91z4.cloudfront.net/user_3K3GDbFrhFIfl8ivGn5P16JoJBa/hf_20261223_041602_49397269-88fb-4aaf-ac87-70cead0902cd.a37ec4d24b838df0cb981f4b63a13b4abd39155ea813a71949ac4b5fc069fb4a.png",
+   "Final": "illustrations/h22/final/evt_talk_02.png"
   }
  ],
  "Tests": [
