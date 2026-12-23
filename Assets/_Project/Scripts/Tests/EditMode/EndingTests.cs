@@ -98,7 +98,7 @@ namespace ApoGirl.Tests.EditMode
             var rescued = Ended(db, GameStatus.Rescued);
             rescued.Flags.Add("LESSON");
             var result = EndingResolver.Resolve(rescued, db);
-            CollectionAssert.AreEqual(new[] { "teacher.lesson", "friend.default", "cut.RESCUE" }, result.CutKeys, "구조의 날(선생님 → 친구, 각 하나) → 그 뒤의 나(엔딩 컷)");
+            CollectionAssert.AreEqual(new[] { "friend.default", "teacher.lesson", "cut.RESCUE" }, result.CutKeys, "구조의 날(친구 → 선생님, 각 하나) → 그 뒤의 나(엔딩 컷)");
             CollectionAssert.AreEqual(new[] { "moment.door" }, result.MomentKeys);
 
             rescued.Flags.Add("CRUTCH_DONE");
@@ -581,6 +581,7 @@ namespace ApoGirl.Tests.EditMode
             CollectionAssert.AreEqual(new[] { "ep.0", "ep.1", "ep.2" }, result.MoreEpilogueKeys, "나머지는 1년의 기록에");
             var roster = result.Pages.Find(page => page.Kind == EndingPageKind.Roster);
             Assert.AreEqual(6, roster.Lines.Count);
+            Assert.AreSame(roster, result.Pages[result.Pages.Count - 1], "명단은 이야기가 끝난 뒤 맨 끝에 (크레딧 자리)");
             CollectionAssert.Contains(result.CutKeys, "ep.mind", "마음 상태 줄은 명단이 아니라 돌아보는 밤에 놓인다");
             CollectionAssert.DoesNotContain(result.EpilogueKeys, "ep.mind");
         }

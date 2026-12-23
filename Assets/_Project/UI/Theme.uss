@@ -705,38 +705,50 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
     color: var(--text);
 }
 
-/* ── M5 엔딩 연출·1년의 기록·갤러리 ── */
-.ending-view {
-    position: absolute;
-    left: 0; top: 0; right: 0; bottom: 0;
-    justify-content: center;
-    align-items: center;
-    padding: 48px;
-}
-.ending-stage {
-    max-width: 1100px;
-    width: 100%;
-    align-items: center;
-}
-.ending-category { color: var(--text-dim); font-size: 20px; margin-bottom: 12px; }
-.ending-title { color: var(--text); font-size: 44px; -unity-font-style: bold; -unity-text-align: middle-center; }
-/* 세 막 엔딩: 큰 제목 아래 작은 줄(회고 축 · 구조 장면), 막 제목 카드의 조각 제목 */
-.ending-subtitle { color: var(--text-dim); font-size: 22px; margin-top: 10px; -unity-text-align: middle-center; }
-.ending-act-title { color: var(--text); font-size: 34px; -unity-font-style: bold; -unity-text-align: middle-center; }
-.gallery-section { margin-top: 14px; }
-.ending-new { color: var(--accent); font-size: 18px; margin-top: 18px; }
-.ending-cut {
-    color: var(--text);
-    font-size: 26px;
+/* ── 엔딩 컷씬·1년의 기록·갤러리 (EndingView, 시간·그림은 Resources/Art/ending_cinema.json) ── */
+.ending-view { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgb(0, 0, 0); overflow: hidden; }
+.ending-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ending-frame { overflow: hidden; }
+.ending-scrim, .ending-curtain { background-color: rgb(0, 0, 0); }
+/* 위아래 검은 띠 */
+.ending-bar { position: absolute; left: 0; right: 0; background-color: rgb(0, 0, 0); }
+.ending-bar.top { top: 0; }
+.ending-bar.bottom { bottom: 0; }
+/* 글 자리: 보통 글은 그림 아래쪽 자막, 막 이름·다리 문장·맺는 글·제목·명단은 가운데 */
+.ending-block { position: absolute; left: 0; right: 0; align-items: center; }
+.ending-block.caption { bottom: 132px; }
+.ending-block.center { top: 0; bottom: 0; justify-content: center; }
+.ending-line, .ending-line-center {
+    color: rgb(244, 241, 232);
+    font-size: 29px;
+    margin: 5px 0;
+    max-width: 1320px;
     white-space: normal;
     -unity-text-align: middle-center;
-    max-width: 1040px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
-.ending-counter { color: var(--text-dim); font-size: 14px; margin-top: 28px; }
-.ending-hint { position: absolute; bottom: 24px; color: var(--text-dim); font-size: 14px; }
-.ending-record { align-items: stretch; height: 100%; }
+.ending-line-center { font-size: 30px; margin: 11px 0; max-width: 1100px; }
+.ending-act-name { font-size: 40px; letter-spacing: 10px; -unity-text-align: middle-center; }
+.ending-act-rule { height: 1px; margin: 18px 0; background-color: rgba(238, 236, 225, 0.45); }
+.ending-act-piece { color: rgb(168, 170, 166); font-size: 21px; letter-spacing: 2px; -unity-text-align: middle-center; }
+.ending-stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 48px; }
+.ending-category { color: rgb(190, 192, 186); font-size: 20px; letter-spacing: 3px; margin-bottom: 16px; }
+.ending-title { color: rgb(248, 245, 236); font-size: 60px; letter-spacing: 2px; -unity-text-align: middle-center; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8); }
+/* 큰 제목 아래 작은 줄 (구조 장면 · 회고 축) */
+.ending-subtitle { color: rgb(200, 202, 196); font-size: 22px; margin-top: 18px; -unity-text-align: middle-center; }
+.gallery-section { margin-top: 14px; }
+.ending-new { color: var(--accent); font-size: 18px; margin-top: 26px; }
+.ending-hint { position: absolute; bottom: 34px; right: 48px; color: rgb(190, 192, 186); font-size: 15px; }
+.ending-record { align-items: stretch; padding: 48px 360px; }
 .ending-record-title { color: var(--accent); font-size: 30px; -unity-font-style: bold; margin-bottom: 12px; -unity-text-align: middle-center; }
 .ending-record-scroll { flex-grow: 1; background-color: rgba(0, 0, 0, 0.28); border-radius: 6px; padding: 12px 18px; }
+/* 기록 화면 스크롤바: 서랍과 같은 가는 막대 */
+.ending-record-scroll .unity-scroller--vertical { width: 8px; margin-left: 8px; }
+.ending-record-scroll .unity-scroller--vertical .unity-scroller__low-button, .ending-record-scroll .unity-scroller--vertical .unity-scroller__high-button { display: none; }
+.ending-record-scroll .unity-scroller--vertical .unity-scroller__slider, .ending-record-scroll .unity-scroller--vertical .unity-base-slider__drag-container { width: 8px; margin: 0; padding: 0; }
+.ending-record-scroll .unity-scroller--vertical .unity-base-slider__tracker { width: 8px; left: 0; border-width: 0; border-radius: 4px; background-color: rgba(240, 207, 107, 0.08); }
+.ending-record-scroll .unity-scroller--vertical .unity-base-slider__dragger { width: 8px; left: 0; border-width: 0; border-radius: 4px; background-color: rgba(240, 207, 107, 0.45); }
+.ending-record-scroll .unity-scroller--vertical .unity-base-slider__dragger:hover { background-color: var(--accent); }
 .ending-record-ending { color: var(--text); font-size: 22px; -unity-font-style: bold; margin-bottom: 4px; }
 .ending-record-section { color: var(--accent); font-size: 18px; -unity-font-style: bold; margin-top: 16px; margin-bottom: 6px; }
 .ending-record-line { color: var(--text); font-size: 17px; white-space: normal; margin: 2px 0; }
@@ -787,13 +799,14 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .companion-button { -unity-text-align: middle-left; margin: 1px 0; white-space: normal; }
 .rescue-countdown { color: var(--accent); -unity-font-style: bold; }
 
-/* 엔딩: 그 뒤의 이야기 (세력·동료 후일담) */
+/* 엔딩 명단: 그 뒤의 이야기 (세력·동료 후일담) */
 .ending-epilogue-line {
-    color: var(--text);
-    font-size: 20px;
+    color: rgb(238, 235, 226);
+    font-size: 21px;
+    margin: 13px 0;
     white-space: normal;
     -unity-text-align: middle-center;
-    max-width: 1040px;
+    max-width: 1400px;
 }
 
 /* ── 그림 (M6-5) ── */
@@ -817,19 +830,6 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .title-logo {
     width: 560px;
     height: 360px;
-}
-
-.ending-view.with-art .ending-stage {
-    background-color: rgba(10, 12, 18, 0.66);
-    padding: 24px 36px;
-    border-radius: 10px;
-}
-
-.ending-view.with-art .ending-hint {
-    background-color: rgba(0, 0, 0, 0.6);
-    color: var(--text);
-    padding: 4px 12px;
-    border-radius: 12px;
 }
 
 .gallery-card.with-art > Label {
@@ -1565,7 +1565,7 @@ Button.base-advice-line:hover { background-color: rgba(240, 207, 107, 0.18); col
 /* ── 글꼴: 제목류는 학교안심 엣지 (KoreanFont.ApplyDeep은 이 클래스들을 건너뛴다 — KoreanFont.DisplayClasses와 같은 목록) ── */
 .calendar, .drawer-title, .board-title, .card-title, .title-label, .title-button, .dialogue-speaker,
 .section-header, .give-title, .give-diet-title, .ct-title, .ct-line, .fac-name, .fac-section,
-.ending-title, .ending-record-title, .ending-record-section, .gallery-title,
+.ending-title, .ending-act-name, .ending-record-title, .ending-record-section, .gallery-title,
 .exp-kicker, Label.exp-location, .exp-depart, .run-button, .dock-plan, .settle-next,
 .hub-room-panel-title, .teacher-name, .teacher-memo-title, .storage-title, .dr-head, .hub-reveal-name {
     -unity-font-definition: url("Fonts/HakgyoansimEdge.ttf");
@@ -1924,7 +1924,6 @@ Button.base-advice-line:hover { background-color: rgba(42, 38, 32, 0.12); color:
 .fac-chip { border-radius: 4px; }
 .ending-button, .ct-close { border-radius: 6px; background-color: rgb(22, 32, 28); }
 .ending-record-scroll { border-radius: 4px; border-width: 1px; border-color: var(--chalk-line); }
-.ending-view.with-art .ending-stage { background-color: rgba(18, 27, 24, 0.78); border-radius: 4px; border-top-width: 4px; border-color: var(--wood); }
 
 /* ── 단면도 방 패널·CD 상세: 벽에 붙인 종이 ── */
 .hub-room-panel, .hub-cd-detail {

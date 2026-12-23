@@ -23,7 +23,7 @@ namespace ApoGirl.Presentation.Text
         {
             "calendar", "drawer-title", "board-title", "card-title", "title-label", "title-button", "dialogue-speaker",
             "section-header", "give-title", "give-diet-title", "ct-title", "ct-line", "fac-name", "fac-section",
-            "ending-title", "ending-record-title", "ending-record-section", "gallery-title",
+            "ending-title", "ending-act-name", "ending-record-title", "ending-record-section", "gallery-title",
             "exp-kicker", "exp-location", "exp-depart", "run-button", "dock-plan", "settle-next",
             "hub-room-panel-title", "teacher-name", "teacher-memo-title", "storage-title", "dr-head",
             "exp-location-label", "exp-panel-title", "exp-equip-head", "hub-reveal-name",

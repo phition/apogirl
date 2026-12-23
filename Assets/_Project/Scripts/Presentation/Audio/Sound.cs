@@ -176,6 +176,18 @@ namespace ApoGirl.Presentation.Audio
             }
         }
 
+        /// <summary>반복 소리의 지금 음량 (돌고 있지 않으면 0).</summary>
+        public static float LoopVolume(string channel) => Loops.TryGetValue(channel, out var source) && source != null && source.isPlaying ? source.volume : 0f;
+
+        /// <summary>반복 소리의 음량을 바꾼다 (천천히 잦아들게 할 때).</summary>
+        public static void SetLoopVolume(string channel, float volume)
+        {
+            if (Loops.TryGetValue(channel, out var source) && source != null)
+            {
+                source.volume = Mathf.Clamp01(volume);
+            }
+        }
+
         public static void StopLoop(string channel)
         {
             if (Loops.TryGetValue(channel, out var source) && source != null && source.isPlaying)

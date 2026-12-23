@@ -1368,16 +1368,33 @@ namespace ApoGirl.Presentation.Screens
             OpenEnding(result);
         }
 
-        private void OpenEnding(Core.Endings.EndingResult result)
+        private void OpenEnding(Core.Endings.EndingResult result, Texture2D opening = null)
         {
-            _ending = new EndingView(_root, _session.State, result, _session.EndingIsNew, () => GameApp.GoTo(GameApp.TitleScene));
+            _ending = new EndingView(_root, _session.State, result, _session.EndingIsNew, () => GameApp.GoTo(GameApp.TitleScene), opening);
         }
 
         /// <summary>구조의 날 장면을 대화로 치른 뒤 엔딩 화면을 연다. 장면의 선택지는 대사만 가른다 (상태를 바꾸지 않는다).</summary>
         private IEnumerator PlayRescueScene(Core.Endings.EndingResult result)
         {
             _rescueScenePlaying = true;
-            _dialogueView.SetScene(StoryArt.EventImage(RescueSceneNode, _session.State));
+            // 장면 그림은 대화창 아래에 따로 깐다: 대화가 닫히고 엔딩 화면이 열리는 사이에 허브가 비치지 않고, 같은 그림에서 엔딩이 이어진다
+            var art = StoryArt.EventImage(RescueSceneNode, _session.State) ?? EndingCinema.Config.RescueSceneArt;
+            var layer = _root.Q("dialogue");
+            var backdrop = new VisualElement { name = "rescue-scene" };
+            backdrop.AddToClassList("ending-layer");
+            backdrop.style.backgroundColor = Color.black;
+            StoryArt.SetCover(backdrop, art);
+            backdrop.style.opacity = 0f;
+            layer.parent.Insert(layer.parent.IndexOf(layer), backdrop);
+            // 허브가 서서히 장면 그림으로 덮인다
+            var fade = Mathf.Max(0.01f, EndingCinema.Config.OpenSeconds);
+            for (var t = 0f; t < fade; t += Time.unscaledDeltaTime)
+            {
+                backdrop.style.opacity = Mathf.SmoothStep(0f, 1f, t / fade);
+                yield return null;
+            }
+
+            backdrop.style.opacity = 1f;
             _dialoguePlayer.ChoicePreview = null;
             var task = _dialoguePlayer.Run(RescueSceneNode, new List<ApoGirl.Core.Events.EventChoiceView>(), _ => { }, destroyCancellationToken);
             while (!task.IsCompleted)
@@ -1391,7 +1408,8 @@ namespace ApoGirl.Presentation.Screens
             }
 
             _rescueScenePlaying = false;
-            OpenEnding(result);
+            OpenEnding(result, art);
+            backdrop.RemoveFromHierarchy();
         }
 
         // ── 저장·메뉴·프리셋 ──

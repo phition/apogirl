@@ -11039,6 +11039,86 @@ MonoBehaviour:
     m_Key: tc.a3_final_week
     m_Metadata:
       m_Items: []
+  - m_Id: 12366483492429824
+    m_Key: give.heating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121600
+    m_Key: give.heating.choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121601
+    m_Key: give.heating.need
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121602
+    m_Key: give.heating.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121603
+    m_Key: give.heating.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121604
+    m_Key: give.heating.tip.Cold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121605
+    m_Key: give.heating.tip.Chilly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121606
+    m_Key: give.heating.tip.Warm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121607
+    m_Key: heating.Cold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121608
+    m_Key: heating.Chilly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121609
+    m_Key: heating.Warm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121610
+    m_Key: heating.None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121611
+    m_Key: debug.hub_light.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121612
+    m_Key: debug.hub_light.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121613
+    m_Key: debug.hub_night.on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121614
+    m_Key: debug.hub_night.off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121615
+    m_Key: result.heating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121616
+    m_Key: result.heating_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121617
+    m_Key: hub.reveal.tag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12366483572121618
+    m_Key: hub.reveal.skip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

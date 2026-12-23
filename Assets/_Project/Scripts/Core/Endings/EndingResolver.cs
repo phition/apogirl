@@ -16,7 +16,7 @@ namespace ApoGirl.Core.Endings
         /// <summary>글 한 컷. Key = 문구 키.</summary>
         Cut,
 
-        /// <summary>명단: 그날 함께한 사람들의 "그 뒤" 줄을 한 장에. Lines = 문구 키들.</summary>
+        /// <summary>명단: 함께한 사람들의 "그 뒤" 줄을 한 장에. 이야기가 끝난 맨 뒤에 온다. Lines = 문구 키들.</summary>
         Roster,
     }
 
@@ -217,11 +217,11 @@ namespace ApoGirl.Core.Endings
             result.Variant = main?.Variant;
             result.Score = main?.Score ?? 0f;
 
-            // ── Ⅰ 구조의 날: 장면 → 선생님·친구의 그날 → 명단(그 뒤) ──
+            // ── Ⅰ 구조의 날: 장면 → 헬기에서 내린 친구 → 두고 온(또는 함께 탄) 선생님 ──
             AddTitle(result, EndingAct.Rescue);
             AddCuts(result, EndingAct.Rescue, CutsOf(rescue));
-            AddLine(result, EndingAct.Rescue, LineRules.Pick(state, db, LineKind.EndingTeacher, context));
             AddLine(result, EndingAct.Rescue, LineRules.Pick(state, db, LineKind.EndingFriend, context));
+            AddLine(result, EndingAct.Rescue, LineRules.Pick(state, db, LineKind.EndingTeacher, context));
 
             var reflectionGroups = new HashSet<string>(balance.EndingReflectionGroups ?? Array.Empty<string>());
             var roster = new List<LineDef>();
@@ -231,9 +231,9 @@ namespace ApoGirl.Core.Endings
                 (reflectionGroups.Contains(line.Group ?? "") ? inner : roster).Add(line);
             }
 
-            // 명단은 우선순위가 높은 줄부터 몇 줄만 (정의 순서를 지킨다). 나머지는 1년의 기록에
+            // 명단(맨 끝, 크레딧 자리)은 우선순위가 높은 줄부터 몇 줄만 (정의 순서를 지킨다). 나머지는 1년의 기록에
             var shown = new HashSet<LineDef>(TopByPriority(roster, Math.Max(0, balance.EndingRosterMax)));
-            var page = new EndingPage { Kind = EndingPageKind.Roster, Act = EndingAct.Rescue };
+            var page = new EndingPage { Kind = EndingPageKind.Roster, Act = EndingAct.Future };
             foreach (var line in roster)
             {
                 if (shown.Contains(line))
@@ -245,11 +245,6 @@ namespace ApoGirl.Core.Endings
                 {
                     result.MoreEpilogueKeys.Add(line.TextKey);
                 }
-            }
-
-            if (page.Lines.Count > 0)
-            {
-                result.Pages.Add(page);
             }
 
             // ── Ⅱ 돌아보는 밤: 회고 축 → 마음 상태·희망 → 탐험 성향 ──
@@ -303,6 +298,12 @@ namespace ApoGirl.Core.Endings
                 AddCuts(result, EndingAct.Future, body);
                 AddCuts(result, EndingAct.Future, tails);
                 AddCuts(result, EndingAct.Future, coda);
+            }
+
+            // 그날 이야기를 끊지 않도록 "그 뒤" 명단은 마지막 글 다음에 둔다
+            if (page.Lines.Count > 0)
+            {
+                result.Pages.Add(page);
             }
         }
 
