@@ -508,7 +508,31 @@
     },
     {
       "Event": "EVT_HR_WINTER_VISIT",
-      "Image": "Events/evt_farewell_harin"
+      "Image": "Events/evt_hr_winter_visit"
+    },
+    {
+      "Event": "EVT_CONSCIENCE_CONFESS",
+      "Image": "Events/evt_conscience_wash"
+    },
+    {
+      "Event": "EVT_CONSCIENCE_CONFESS_LATER",
+      "Image": "Events/evt_conscience_wash"
+    },
+    {
+      "Event": "EVT_FAM_RIVER",
+      "Image": "Events/evt_fam_river"
+    },
+    {
+      "Event": "EVT_PAIR_BY_HR",
+      "Image": "Events/evt_pair_by_hr"
+    },
+    {
+      "Event": "EVT_BBS_MODEM",
+      "Image": "Events/evt_bbs_modem"
+    },
+    {
+      "Event": "EVT_TALK_FAMILY",
+      "Image": "Events/evt_talk_family"
     },
     {
       "Event": "EVT_NURSE_06_FAREWELL",
