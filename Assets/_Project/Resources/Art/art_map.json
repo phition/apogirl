@@ -535,6 +535,27 @@
       "Image": "Events/evt_talk_family"
     },
     {
+      "Event": "EVT_CAL_MOCK_EXAM",
+      "Image": "Events/evt_cal_midterm"
+    },
+    {
+      "Event": "EVT_NIGHT_TEACHER_TALK_01",
+      "Flag": "CLASSROOM_MOVED_IN",
+      "Image": "Events/evt_rnd_teacher_pain"
+    },
+    {
+      "Event": "EVT_NIGHT_TEACHER_TALK_01",
+      "Image": "Backgrounds/bg_storage_night"
+    },
+    {
+      "Event": "EVT_CRISIS_FOOD_SPOIL",
+      "Image": "Events/evt_wx_heat_spoil"
+    },
+    {
+      "Event": "EVT_A4_LAST_LESSON",
+      "Image": "Events/evt_a4_last_lesson"
+    },
+    {
       "Event": "EVT_NURSE_06_FAREWELL",
       "Image": "Events/evt_farewell_nurse"
     },

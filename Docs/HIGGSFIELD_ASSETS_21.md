@@ -524,6 +524,8 @@ Edit the reference image. Remove the two small figures sitting at the desks in t
 
 ### 6.1 있는 그림을 빌린다 (요청 없음 — `art_map.json`에 줄만 더하면 된다)
 
+> 2026-12-23에 모두 이었다. `EVT_NIGHT_TEACHER_TALK_01`은 교실로 옮긴 뒤에는 `evt_rnd_teacher_pain`, 창고에 있을 때는 `bg_storage_night`가 뜬다. `EVT_BBS_MODEM`·`EVT_TALK_FAMILY`는 새 컷을 받아 넣었다.
+
 | 이벤트 | 빌릴 그림 | 까닭 |
 |---|---|---|
 | `EVT_CAL_MOCK_EXAM` | `evt_cal_midterm` | 시험지와 손 — 사람이 없어 그대로 맞는다 |
