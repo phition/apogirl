@@ -1378,7 +1378,7 @@ namespace ApoGirl.Presentation.Screens
         {
             _rescueScenePlaying = true;
             // 장면 그림은 대화창 아래에 따로 깐다: 대화가 닫히고 엔딩 화면이 열리는 사이에 허브가 비치지 않고, 같은 그림에서 엔딩이 이어진다
-            var art = StoryArt.EventImage(RescueSceneNode, _session.State) ?? EndingCinema.Config.RescueSceneArt;
+            var art = StoryArt.EventImage(RescueSceneNode, _session.State) ?? EndingCinema.Config.RescueSceneArt(_session.State);
             var layer = _root.Q("dialogue");
             var backdrop = new VisualElement { name = "rescue-scene" };
             backdrop.AddToClassList("ending-layer");

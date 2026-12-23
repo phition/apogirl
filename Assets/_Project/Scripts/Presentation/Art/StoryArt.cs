@@ -141,6 +141,9 @@ namespace ApoGirl.Presentation.Art
 
         public static Texture2D Story(string path) => Load("Story/" + path);
 
+        /// <summary>인원에 맞춰 사람을 얹는 그림(CrewArt)이면 지금 인원으로 합친 것, 아니면 보통 그림.</summary>
+        public static Texture2D Story(string path, GameState state) => CrewArt.For(path, state) ?? Story(path);
+
         public static Texture2D Ui(string key) => Load("UI/" + key);
 
         /// <summary>허브 배경: 플래그가 맞는 첫 그림 (빈 플래그 = 기본). night면 밤 그림이 있으면 그것.</summary>
@@ -177,7 +180,7 @@ namespace ApoGirl.Presentation.Art
                 }
                 else if (state != null && state.Flags.Contains(entry.Flag))
                 {
-                    var flagged = Story(entry.Image);
+                    var flagged = Story(entry.Image, state);
                     if (flagged != null)
                     {
                         return flagged;
@@ -185,7 +188,7 @@ namespace ApoGirl.Presentation.Art
                 }
             }
 
-            return fallback != null ? Story(fallback.Image) : null;
+            return fallback != null ? Story(fallback.Image, state) : null;
         }
 
         public static Texture2D Location(string locationId)

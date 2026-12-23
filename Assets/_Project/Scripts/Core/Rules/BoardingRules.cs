@@ -39,7 +39,8 @@ namespace ApoGirl.Core.Rules
             FlagStayTeachers, FlagStayFriend, FlagStayRingleader, FlagStayBystander, FlagStaySenior, FlagStaySelf,
         };
 
-        private static readonly string[] CompanionIds = { Nurse, Dohyeon, Bystander, Ringleader, Senior };
+        /// <summary>합류할 수 있는 동료 (고양이·유랑자는 아니다).</summary>
+        public static readonly string[] CompanionIds = { Nurse, Dohyeon, Bystander, Ringleader, Senior };
 
         /// <summary>좌석 선택이 없을 때 헬기에 오를 사람 (주인공·친구·완치된 선생님·합류한 동료·준).</summary>
         public static List<string> Candidates(GameState state)

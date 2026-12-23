@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using ApoGirl.Core.Definitions;
 using ApoGirl.Core.Endings;
+using ApoGirl.Core.State;
 using ApoGirl.Presentation.Art;
 using UnityEngine;
 
@@ -31,7 +32,7 @@ namespace ApoGirl.Presentation.Screens
             public string Image = "";
         }
 
-        /// <summary>제 그림이 없는 조각이 빌리는 그림.</summary>
+        /// <summary>조각의 그림을 따로 정한다: 제 그림이 없어 빌리거나, 인원에 맞춰 사람을 얹는 그림(Crew/…, CrewArt).</summary>
         [Serializable]
         public sealed class PieceImage
         {
@@ -107,7 +108,7 @@ namespace ApoGirl.Presentation.Screens
             }
         }
 
-        public Texture2D RescueSceneArt => string.IsNullOrEmpty(RescueScene) ? null : StoryArt.Story(RescueScene);
+        public Texture2D RescueSceneArt(GameState state) => string.IsNullOrEmpty(RescueScene) ? null : StoryArt.Story(RescueScene, state);
 
         public ActLook LookOf(EndingAct act)
         {
@@ -123,13 +124,13 @@ namespace ApoGirl.Presentation.Screens
         }
 
         /// <summary>글 한 장 아래에 깔 그림: 글마다 정한 그림 → 다른 막·다른 엔딩에서 온 꼬리 글이면 그쪽 그림 → 그 막의 그림.</summary>
-        public Texture2D ArtFor(EndingResult result, EndingAct act, string key)
+        public Texture2D ArtFor(EndingResult result, EndingAct act, string key, GameState state)
         {
             foreach (var entry in Images)
             {
                 if (key.StartsWith(entry.Prefix, StringComparison.Ordinal))
                 {
-                    var art = StoryArt.Story(entry.Image);
+                    var art = StoryArt.Story(entry.Image, state);
                     if (art != null)
                     {
                         return art;
@@ -141,7 +142,7 @@ namespace ApoGirl.Presentation.Screens
             {
                 if (other.Act != act && (Contains(other.Variant?.CodaKeys, key) || Contains(other.Piece?.CodaKeys, key)))
                 {
-                    return ArtOf(result, other.Act);
+                    return ArtOf(result, other.Act, state);
                 }
             }
 
@@ -149,18 +150,18 @@ namespace ApoGirl.Presentation.Screens
             if (act == EndingAct.Future && result.Ending != null && !key.StartsWith("ending." + result.Ending.Id + ".", StringComparison.Ordinal))
             {
                 var parts = key.Split('.');
-                var tail = parts.Length > 1 ? StoryArt.Ending(parts[1]) : null;
+                var tail = parts.Length > 1 ? PieceArt(parts[1], state) : null;
                 if (tail != null)
                 {
                     return tail;
                 }
             }
 
-            return ArtOf(result, act);
+            return ArtOf(result, act, state);
         }
 
-        /// <summary>그 막의 그림: 변형 그림 → 조각의 그림 → 빌린 그림. 막의 조각이 없으면(배드·남기로 한 판) 대표 엔딩.</summary>
-        public Texture2D ArtOf(EndingResult result, EndingAct act)
+        /// <summary>그 막의 그림: 변형 그림 → 표(Pieces)에서 정한 그림 → 조각 이름의 그림. 막의 조각이 없으면(배드·남기로 한 판) 대표 엔딩.</summary>
+        public Texture2D ArtOf(EndingResult result, EndingAct act, GameState state)
         {
             var chosen = result.Of(act);
             var piece = chosen?.Piece ?? result.Ending;
@@ -170,21 +171,20 @@ namespace ApoGirl.Presentation.Screens
                 return null;
             }
 
-            var art = StoryArt.Ending(variant?.Image) ?? StoryArt.Ending(piece.Id);
-            if (art != null)
-            {
-                return art;
-            }
+            return StoryArt.Ending(variant?.Image) ?? PieceArt(piece.Id, state);
+        }
 
+        private Texture2D PieceArt(string id, GameState state)
+        {
             foreach (var entry in Pieces)
             {
-                if (entry.Id == piece.Id)
+                if (entry.Id == id)
                 {
-                    return StoryArt.Story(entry.Image);
+                    return StoryArt.Story(entry.Image, state) ?? StoryArt.Ending(id);
                 }
             }
 
-            return null;
+            return StoryArt.Ending(id);
         }
 
         private static bool Contains(List<string> keys, string key) => keys != null && keys.Contains(key);

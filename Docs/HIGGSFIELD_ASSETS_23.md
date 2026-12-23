@@ -4,7 +4,7 @@
 
 - **66장을 모두 받아 검토했다.** 다시 받은 것까지 55.5크레딧, 겹을 오리는 배경 제거 33장에 33크레딧. 잔액 992.24 → 903.74.
 - 완성본은 본 체크아웃의 `ArtInbox/illustrations/h23/final/`(한 장짜리·바탕 21장, `layers/` 겹과 `layers.json`, `preview/`).
-- **아직 게임에 넣지 않았다.** 사람을 더하고 빼는 화면 쪽 코드도 없다(5절 설계, 승인 뒤).
+- **게임에 넣었다 (2026-12-23).** 한 장짜리 15컷과, 인원에 맞춰 사람을 더하고 빼는 화면까지(5절).
 
 ## 1. 무엇이 틀렸나
 
@@ -65,11 +65,22 @@
 - `ENDING_RESCUE_ALONE`: 운동장에 그려진 작은 사람을 지움.
 - 다시 받은 14건의 이유는 작업 목록의 `Failed`에 있다: 안전 필터 오인 6, 컵·보온병이 사람을 가림 3, 사람이 나옴·행렬까지 지워짐·서진이 너무 큼·맨발·의족이 오른쪽 각 1.
 
-## 5. 게임에 넣을 때
+## 5. 게임에 넣은 방법 (2026-12-23)
 
-- **한 장짜리는 바로 바꿀 수 있다.** 같은 이름 jpg를 덮고, `ending_cinema.json`에서 `ENDING_RESCUE_ALONE`·`ENDING_REFLECT_DEFAULT`의 빌린 줄을 지우고, `line.lf_`를 `ENDING_RESCUE_REUNION`으로 바꾼다.
-- **겹은 코드가 있어야 한다 (제안, 승인 전).**
-  - 데이터: `layers.json`을 `Resources/Art/`에 두고, `ending_cinema.json`·`art_map.json`의 그림 자리에 장면 이름을 적을 수 있게 한다.
-  - 누구를 얹을지: 엔딩은 `BoardingRules.Boarding`(헬기에 탄 사람), 이벤트는 합류해 있는 동료. 떠났거나 외출 중이면 뺀다.
-  - 그리기: 바탕 위에 겹을 자리표대로 놓는 화면 요소 하나를 `EndingView`와 `DialogueView`가 같이 쓴다. 카메라 움직임과 겹쳐 넘기기는 묶음 전체에 건다.
-  - 겹 표가 없거나 그림이 빠지면 지금처럼 한 장을 띄운다.
+- **한 장짜리 15컷**: 같은 이름 jpg(1920×1080)를 덮고 새 컷 3장(`ENDING_RESCUE_ALONE`·`ENDING_REFLECT_DEFAULT`·`ENDING_RESCUE_REUNION`)을 더했다. `ending_cinema.json`의 빌린 줄을 지우고 친구 줄(`line.lf_*`)은 `ENDING_RESCUE_REUNION`으로 바꿨다.
+- **겹 6장면**
+  - 그림: `Resources/Art/Story/Crew/{장면}.jpg`(바탕) + `Crew/{장면}/{사람}.png`(겹, 크기는 4의 배수). 그림 자리에 `Crew/{장면}`을 적으면 된다 — `art_map.json`의 이벤트 줄, `ending_cinema.json`의 `RescueScene`·`Pieces`·`Images`.
+  - 자리표: `Resources/Art/crew_scenes.json` — 장면마다 누구를 기준으로 하는지(`Cast`), 자리(`Slots`, 앞자리부터 찬다), 사람(`People`, 자리를 고르는 차례), 늘 있는 겹(`Fixed` — 서진·앞 소품), 선생님이 빠지는 깃발(`TeacherAbsentFlags`).
+  - 누가 서는가 (`Core/Rules/SceneCastRules`):
+
+| `Cast` | 사람 | 장면 |
+|---|---|---|
+| `Base` | 선생님 + 합류한 동료 (떠남·외출·격리는 뺀다) | 새해 `new_year` · 전날 밤 `night_before` · 마지막 습격 `finale_raid` |
+| `Gathered` | 구조의 날 옥상에 모인 사람 — 정원 때문에 남는 사람도 배웅하러 나와 있다 | 옥상 구조 `rescue_roof` |
+| `Boarding` | 헬기에 탄 사람 | 헬기 안 `heli_cabin` · 함께 `together` |
+
+  - 합치기: `Presentation/Art/CrewArt` + 셰이더 `Resources/Art/crew_composite.shader`가 바탕과 겹을 한 장으로 합쳐 보통 그림처럼 넘긴다. 그래서 카메라 움직임·겹쳐 넘기기·색조가 그대로 걸린다. 겹의 그림자가 옅어지지 않게 감마 값으로 섞는다. 장면마다 마지막 한 장만 들고 있는다.
+  - 합칠 수 없으면 바탕 그림 한 장이 뜬다. 갤러리의 `ENDING_TOGETHER.jpg`는 모두 모인 판을 합쳐 둔 것이다.
+- 옛 그림 5장(`ending_seat_second_heli`·`ending_seat_empty_seat`·`evt_cal_new_year`·`evt_a4_night_before`·`evt_a4_finale_raid`)은 `Assets/_Project/Art/StoryUnused/`로 옮겼다.
+- 넣는 도구 `code_temp/apogirl/tools/h23/install.py`, 테스트 EditMode `SceneCastTests`·PlayMode `CrewArtTests`. 게임 화면: [look/h23_ingame.jpg](look/h23_ingame.jpg).
+- **새 인원 장면을 더하려면**: 바탕과 겹을 `Crew/`에 넣고 `crew_scenes.json`에 한 묶음을 더한 뒤 그림 자리에 `Crew/{장면}`을 적는다. 코드는 고치지 않는다.

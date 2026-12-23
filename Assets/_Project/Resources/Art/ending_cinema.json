@@ -27,7 +27,7 @@
   "RosterWrapChars": 48,
   "CaptionShade": 0.94,
   "ActRuleWidth": 120,
-  "RescueScene": "Endings/ENDING_SURVIVOR",
+  "RescueScene": "Crew/rescue_roof",
   "CenterPrefix": "line.bridge",
   "Acts": [
     { "Act": "Rescue", "Tint": "#FFF6EC", "TitleColor": "#F3DCC0" },
@@ -37,14 +37,13 @@
   ],
   "Pieces": [
     { "Id": "ENDING_RESCUE_SEAT", "Image": "Endings/ENDING_HIDDEN_CURE" },
-    { "Id": "ENDING_RESCUE_CROWD", "Image": "Endings/ending_seat_second_heli" },
-    { "Id": "ENDING_RESCUE_ALONE", "Image": "Endings/ENDING_SURVIVOR" },
-    { "Id": "ENDING_RESCUE_MORNING", "Image": "Endings/ENDING_SURVIVOR" },
-    { "Id": "ENDING_REFLECT_DEFAULT", "Image": "Events/evt_trip_night" }
+    { "Id": "ENDING_RESCUE_CROWD", "Image": "Crew/rescue_roof" },
+    { "Id": "ENDING_RESCUE_MORNING", "Image": "Crew/rescue_roof" },
+    { "Id": "ENDING_TOGETHER", "Image": "Crew/together" }
   ],
   "Images": [
     { "Prefix": "line.lf_default", "Image": "Events/evt_messages" },
-    { "Prefix": "line.lf_", "Image": "Endings/ending_seat_friend" },
+    { "Prefix": "line.lf_", "Image": "Endings/ENDING_RESCUE_REUNION" },
     { "Prefix": "line.lt_cured", "Image": "Events/evt_a4_cured" },
     { "Prefix": "line.lt_lesson", "Image": "Events/evt_a4_last_lesson" },
     { "Prefix": "line.lt_last_lesson", "Image": "Events/evt_a4_last_lesson" },
@@ -53,8 +52,8 @@
     { "Prefix": "line.lt_default", "Image": "Backgrounds/bg_classroom" },
     { "Prefix": "line.bridge_stay", "Image": "Backgrounds/bg_classroom_night" },
     { "Prefix": "line.bridge_alone", "Image": "Events/evt_fam_river" },
-    { "Prefix": "line.bridge_left", "Image": "Endings/ending_seat_empty_seat" },
-    { "Prefix": "line.bridge_all", "Image": "Endings/ending_seat_empty_seat" },
+    { "Prefix": "line.bridge_left", "Image": "Crew/heli_cabin" },
+    { "Prefix": "line.bridge_all", "Image": "Crew/heli_cabin" },
     { "Prefix": "line.ep_mind_laugh", "Image": "Events/evt_mind_laugh_1" },
     { "Prefix": "line.ep_mind_hurry", "Image": "Events/evt_mind_hurry_3" },
     { "Prefix": "line.ep_mind_face", "Image": "Events/evt_mind_face_1" },

@@ -272,7 +272,7 @@
     },
     {
       "Event": "EVT_A4_NIGHT_BEFORE",
-      "Image": "Events/evt_a4_night_before"
+      "Image": "Crew/night_before"
     },
     {
       "Event": "EVT_SYS_ROOM_BROADCAST",
@@ -464,11 +464,11 @@
     },
     {
       "Event": "EVT_A4_FINALE_RAID",
-      "Image": "Events/evt_a4_finale_raid"
+      "Image": "Crew/finale_raid"
     },
     {
       "Event": "EVT_A4_FINALE_RAID_KANGCHEOL",
-      "Image": "Events/evt_a4_finale_raid"
+      "Image": "Crew/finale_raid"
     },
     {
       "Event": "EVT_A4_FINALE_RAID_ALLY",
@@ -569,7 +569,7 @@
     },
     {
       "Event": "EVT_CAL_NEW_YEAR",
-      "Image": "Events/evt_cal_new_year"
+      "Image": "Crew/new_year"
     },
     {
       "Event": "EVT_CAL_SEOLLAL",

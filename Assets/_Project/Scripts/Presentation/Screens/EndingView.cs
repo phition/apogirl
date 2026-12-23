@@ -301,7 +301,7 @@ namespace ApoGirl.Presentation.Screens
         {
             var bridge = !string.IsNullOrEmpty(_cinema.CenterPrefix) && cue.Key.StartsWith(_cinema.CenterPrefix, StringComparison.Ordinal);
             var center = bridge || cue.Last;
-            var art = _cinema.ArtFor(_result, cue.Act, cue.Key);
+            var art = _cinema.ArtFor(_result, cue.Act, cue.Key, _state);
             if (_index == 0)
             {
                 // 막 이름 없이 바로 시작하는 이야기 (배드 엔딩)
@@ -341,7 +341,7 @@ namespace ApoGirl.Presentation.Screens
             var at = Mathf.Max(start, _cinema.CurtainSeconds);
             At(at, () =>
             {
-                Swap(_cinema.ArtOf(_result, cue.Act), cue.Act, _cinema.DimTitle);
+                Swap(_cinema.ArtOf(_result, cue.Act, _state), cue.Act, _cinema.DimTitle);
                 _shade.style.opacity = 0f;
             });
             Fade(_page, _curtain, at + _cinema.BlackSeconds, _cinema.RevealSeconds, 0f);
@@ -408,7 +408,7 @@ namespace ApoGirl.Presentation.Screens
         private Texture2D FirstArt(EndingAct act)
         {
             var next = _index + 1 < _cues.Count ? _cues[_index + 1] : null;
-            return next != null && next.Kind == CueKind.Text ? _cinema.ArtFor(_result, act, next.Key) : _cinema.ArtOf(_result, act);
+            return next != null && next.Kind == CueKind.Text ? _cinema.ArtFor(_result, act, next.Key, _state) : _cinema.ArtOf(_result, act, _state);
         }
 
         /// <summary>검은 막 뒤에서 그림을 바로 바꾼다.</summary>

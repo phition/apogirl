@@ -1,0 +1,146 @@
+{
+  "Width": 1920,
+  "Height": 1080,
+  "Scenes": [
+    {
+      "Image": "Crew/rescue_roof", "Cast": "Gathered", "TeacherAbsentFlags": [], "Shift": false, "Bottom": 0,
+      "Slots": [
+        {"X": 785, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1130, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 600, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1290, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 420, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1450, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1600, "Dy": 0, "Scale": 1, "Z": 0}
+      ],
+      "People": [
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 491, "Y": 370, "W": 364, "H": 712, "AnchorX": 746, "AnchorY": 912},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 1132, "Y": 405, "W": 336, "H": 676, "AnchorX": 1216, "AnchorY": 910},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 519, "Y": 383, "W": 352, "H": 700, "AnchorX": 754, "AnchorY": 908},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 449, "Y": 414, "W": 316, "H": 668, "AnchorX": 689, "AnchorY": 908},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 1134, "Y": 416, "W": 312, "H": 664, "AnchorX": 1208, "AnchorY": 910},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 558, "Y": 367, "W": 284, "H": 716, "AnchorX": 756, "AnchorY": 909},
+        {"Who": "JUN", "Name": "jun", "X": 1155, "Y": 519, "W": 304, "H": 564, "AnchorX": 1227, "AnchorY": 910}
+      ],
+      "Fixed": [
+        {"Name": "seojin", "X": 848, "Y": 417, "W": 220, "H": 664, "AnchorX": 957, "AnchorY": 909, "Z": 0}
+      ]
+    },
+    {
+      "Image": "Crew/heli_cabin", "Cast": "Boarding", "TeacherAbsentFlags": [], "Shift": true, "Bottom": 0,
+      "Slots": [
+        {"X": 447, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 228, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 0, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": -183, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": -380, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": -581, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": -768, "Dy": 0, "Scale": 1, "Z": 0}
+      ],
+      "People": [
+        {"Who": "FRIEND", "Name": "friend", "X": 688, "Y": 338, "W": 308, "H": 712, "AnchorX": 845, "AnchorY": 1045},
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 637, "Y": 322, "W": 344, "H": 720, "AnchorX": 816, "AnchorY": 1040},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 636, "Y": 326, "W": 336, "H": 724, "AnchorX": 831, "AnchorY": 1045},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 666, "Y": 368, "W": 320, "H": 680, "AnchorX": 845, "AnchorY": 1044},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 660, "Y": 347, "W": 300, "H": 700, "AnchorX": 841, "AnchorY": 1045},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 677, "Y": 362, "W": 300, "H": 688, "AnchorX": 844, "AnchorY": 1045},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 609, "Y": 320, "W": 392, "H": 728, "AnchorX": 841, "AnchorY": 1045},
+        {"Who": "JUN", "Name": "jun", "X": 719, "Y": 425, "W": 256, "H": 568, "AnchorX": 846, "AnchorY": 988}
+      ],
+      "Fixed": [
+      ]
+    },
+    {
+      "Image": "Crew/together", "Cast": "Boarding", "TeacherAbsentFlags": [], "Shift": false, "Bottom": 0,
+      "Slots": [
+        {"X": 1140, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 770, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1330, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 575, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1510, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 400, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 1680, "Dy": 0, "Scale": 1, "Z": 0}
+      ],
+      "People": [
+        {"Who": "FRIEND", "Name": "friend", "X": 1204, "Y": 247, "W": 224, "H": 832, "AnchorX": 1312, "AnchorY": 961},
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 441, "Y": 168, "W": 280, "H": 912, "AnchorX": 575, "AnchorY": 962},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 481, "Y": 228, "W": 216, "H": 852, "AnchorX": 592, "AnchorY": 958},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 510, "Y": 208, "W": 312, "H": 872, "AnchorX": 663, "AnchorY": 960},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 582, "Y": 251, "W": 196, "H": 828, "AnchorX": 678, "AnchorY": 960},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 1241, "Y": 252, "W": 228, "H": 828, "AnchorX": 1352, "AnchorY": 963},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 579, "Y": 181, "W": 228, "H": 900, "AnchorX": 700, "AnchorY": 963}
+      ],
+      "Fixed": [
+        {"Name": "seojin", "X": 834, "Y": 252, "W": 256, "H": 828, "AnchorX": 960, "AnchorY": 961, "Z": 0}
+      ]
+    },
+    {
+      "Image": "Crew/new_year", "Cast": "Base", "TeacherAbsentFlags": ["TEACHER_APART", "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND"], "Shift": false, "Bottom": 0,
+      "Slots": [
+        {"X": 1230, "Dy": 0, "Scale": 1, "Z": 1},
+        {"X": 690, "Dy": -105, "Scale": 0.86, "Z": -1},
+        {"X": 455, "Dy": -105, "Scale": 0.86, "Z": -1},
+        {"X": 1475, "Dy": -20, "Scale": 0.95, "Z": 0},
+        {"X": 1090, "Dy": -120, "Scale": 0.8, "Z": -2},
+        {"X": 250, "Dy": -105, "Scale": 0.86, "Z": -1}
+      ],
+      "People": [
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 1080, "Y": 456, "W": 380, "H": 500, "AnchorX": 1263, "AnchorY": 951},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 1102, "Y": 492, "W": 340, "H": 468, "AnchorX": 1280, "AnchorY": 955},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 1117, "Y": 483, "W": 360, "H": 476, "AnchorX": 1286, "AnchorY": 958},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 1093, "Y": 511, "W": 316, "H": 448, "AnchorX": 1243, "AnchorY": 958},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 1130, "Y": 493, "W": 344, "H": 464, "AnchorX": 1301, "AnchorY": 956},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 1084, "Y": 470, "W": 308, "H": 480, "AnchorX": 1251, "AnchorY": 949}
+      ],
+      "Fixed": [
+        {"Name": "seojin", "X": 744, "Y": 498, "W": 404, "H": 468, "AnchorX": 948, "AnchorY": 964, "Z": 0},
+        {"Name": "front", "X": 1158, "Y": 906, "W": 88, "H": 88, "AnchorX": 1208, "AnchorY": 987, "Z": 100}
+      ]
+    },
+    {
+      "Image": "Crew/night_before", "Cast": "Base", "TeacherAbsentFlags": ["TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND", "TEACHER_BEDRIDDEN"], "Shift": false, "Bottom": 0,
+      "Slots": [
+        {"X": 1120, "Dy": 0, "Scale": 1, "Z": 1},
+        {"X": 1010, "Dy": -105, "Scale": 0.86, "Z": -2},
+        {"X": 1235, "Dy": -95, "Scale": 0.86, "Z": -1},
+        {"X": 800, "Dy": -100, "Scale": 0.86, "Z": -2},
+        {"X": 1370, "Dy": -50, "Scale": 0.92, "Z": 0},
+        {"X": 660, "Dy": -110, "Scale": 0.86, "Z": -3}
+      ],
+      "People": [
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 991, "Y": 462, "W": 236, "H": 328, "AnchorX": 1109, "AnchorY": 786},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 1041, "Y": 468, "W": 240, "H": 284, "AnchorX": 1165, "AnchorY": 748},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 1039, "Y": 457, "W": 228, "H": 300, "AnchorX": 1156, "AnchorY": 756},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 969, "Y": 483, "W": 228, "H": 308, "AnchorX": 1087, "AnchorY": 789},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 1011, "Y": 472, "W": 232, "H": 280, "AnchorX": 1126, "AnchorY": 750},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 1037, "Y": 447, "W": 204, "H": 308, "AnchorX": 1151, "AnchorY": 753}
+      ],
+      "Fixed": [
+        {"Name": "seojin", "X": 797, "Y": 466, "W": 240, "H": 296, "AnchorX": 915, "AnchorY": 758, "Z": 0},
+        {"Name": "front", "X": 1020, "Y": 720, "W": 40, "H": 92, "AnchorX": 1038, "AnchorY": 806, "Z": 100}
+      ]
+    },
+    {
+      "Image": "Crew/finale_raid", "Cast": "Base", "TeacherAbsentFlags": ["TEACHER_APART", "TEACHER_BEDRIDDEN", "TEACHER_ISOLATED", "TEACHER_LEFT_BEHIND"], "Shift": false, "Bottom": 1095,
+      "Slots": [
+        {"X": 1010, "Dy": 0, "Scale": 1, "Z": 0},
+        {"X": 430, "Dy": 0, "Scale": 0.9, "Z": -1},
+        {"X": 1290, "Dy": 40, "Scale": 1.06, "Z": 1},
+        {"X": 1580, "Dy": 90, "Scale": 1.12, "Z": 2},
+        {"X": 850, "Dy": 330, "Scale": 1.2, "Z": 4},
+        {"X": 1160, "Dy": 330, "Scale": 1.2, "Z": 3}
+      ],
+      "People": [
+        {"Who": "NPC_TEACHER", "Name": "teacher", "X": 885, "Y": 298, "W": 424, "H": 784, "AnchorX": 1066, "AnchorY": 1079},
+        {"Who": "NPC_NURSE", "Name": "nurse", "X": 895, "Y": 346, "W": 368, "H": 732, "AnchorX": 1043, "AnchorY": 1077},
+        {"Who": "NPC_DOHYEON", "Name": "dohyeon", "X": 886, "Y": 325, "W": 396, "H": 756, "AnchorX": 1052, "AnchorY": 1079},
+        {"Who": "NPC_BYSTANDER", "Name": "yeji", "X": 935, "Y": 373, "W": 336, "H": 700, "AnchorX": 1070, "AnchorY": 1070},
+        {"Who": "NPC_RINGLEADER", "Name": "harin", "X": 876, "Y": 376, "W": 344, "H": 704, "AnchorX": 1024, "AnchorY": 1079},
+        {"Who": "NPC_SURVIVOR_A", "Name": "senior", "X": 897, "Y": 286, "W": 420, "H": 796, "AnchorX": 1074, "AnchorY": 1079}
+      ],
+      "Fixed": [
+        {"Name": "seojin", "X": 560, "Y": 352, "W": 340, "H": 728, "AnchorX": 698, "AnchorY": 1079, "Z": 0}
+      ]
+    }
+  ]
+}
