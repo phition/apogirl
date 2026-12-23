@@ -3947,9 +3947,9 @@ namespace ApoGirl.Exploration.Runtime
             }
 
             var random = new SeededRandom(SeededRandom.CreateState(Request.Seed ^ 0x5A1));
-            // 한 층에 한 명씩 흩어져 선다 (층 수보다 많이 나오지 않는다). 겉모습은 사람마다 판 시드로 고른다
+            // 한 층에 한 명씩 흩어져 선다 (층 수보다 많이 나오지 않는다). 겉모습은 사람마다 판 시드로 고른다 (정수장은 군인)
             var places = SpawnRules.HostilePlaces(Location, variant, Math.Max(1, Request.HostileCount), Request.Seed);
-            var looks = ExplorationArt.SurvivorLooks;
+            var looks = ExplorationArt.SurvivorLooks(Location.Id);
             foreach (var place in places)
             {
                 var area = ResolveSpawnArea(place) ?? _corridors[Mathf.Clamp(place.Floor, 0, _corridors.Count - 1)];

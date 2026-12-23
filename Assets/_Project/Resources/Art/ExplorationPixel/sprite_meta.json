@@ -294,14 +294,6 @@
    ]
   },
   {
-   "Key": "hiker_*",
-   "Ppu": 108
-  },
-  {
-   "Key": "woman_*",
-   "Ppu": 108
-  },
-  {
    "Key": "weapon_*",
    "Pivot": [
     0.5,

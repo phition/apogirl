@@ -158,6 +158,9 @@ namespace ApoGirl.Exploration.Runtime
             /// <summary>적대 생존자 겉모습 (그림 접두어 {이름}_idle_·walk_·run_·hit_·pushed_·stun_, 처음 자리에서 쉬는 그림이 있으면 sit_(앉아 담배) 또는 phone_(서서 폰)). 사람마다 판 시드로 하나를 고른다.</summary>
             public string[] SurvivorLooks = Array.Empty<string>();
 
+            /// <summary>지역마다 다른 생존자 겉모습 (정수장 = 군인). 위에서부터 Location(지역 ID에 든 글자)이 맞는 첫 줄을 쓰고, 없으면 SurvivorLooks.</summary>
+            public SurvivorPlaceRule[] SurvivorPlaces = Array.Empty<SurvivorPlaceRule>();
+
             /// <summary>앉아 쉬던 생존자가 일어나는 알아챔 정도 (0~1).</summary>
             public float SurvivorStandAwareness = 0.15f;
 
@@ -232,27 +235,55 @@ namespace ApoGirl.Exploration.Runtime
         /// <summary>앉아 쉬던 생존자가 일어나는 알아챔 정도 (exploration_art.json SurvivorStandAwareness).</summary>
         public static float SurvivorStandAwareness => Map.SurvivorStandAwareness;
 
-        /// <summary>적대 생존자 겉모습 후보. 표에 없거나 그림이 없는 것은 빼고, 다 빠지면 "survivor".</summary>
-        public static IReadOnlyList<string> SurvivorLooks
+        /// <summary>지역마다 다른 적대 생존자 겉모습 한 줄 (exploration_art.json SurvivorPlaces).</summary>
+        [Serializable]
+        public sealed class SurvivorPlaceRule
         {
-            get
+            public string Location = "";
+            public string[] Looks = Array.Empty<string>();
+        }
+
+        /// <summary>
+        /// 그 지역 적대 생존자의 겉모습 후보. 지역 줄(SurvivorPlaces)이 있으면 그 줄, 없으면 SurvivorLooks.
+        /// 그림이 없는 것은 빼고, 다 빠지면 "survivor".
+        /// </summary>
+        public static IReadOnlyList<string> SurvivorLooks(string locationId)
+        {
+            foreach (var rule in Map.SurvivorPlaces ?? Array.Empty<SurvivorPlaceRule>())
             {
-                var looks = new List<string>();
-                foreach (var look in Map.SurvivorLooks ?? Array.Empty<string>())
+                if (rule == null || string.IsNullOrEmpty(rule.Location) || locationId == null || !locationId.Contains(rule.Location))
                 {
-                    if (!string.IsNullOrEmpty(look) && HasPixel(look + "_walk_0"))
-                    {
-                        looks.Add(look);
-                    }
+                    continue;
                 }
 
-                if (looks.Count == 0)
+                var here = WithArt(rule.Looks);
+                if (here.Count > 0)
                 {
-                    looks.Add("survivor");
+                    return here;
                 }
-
-                return looks;
             }
+
+            var looks = WithArt(Map.SurvivorLooks);
+            if (looks.Count == 0)
+            {
+                looks.Add("survivor");
+            }
+
+            return looks;
+        }
+
+        private static List<string> WithArt(string[] looks)
+        {
+            var found = new List<string>();
+            foreach (var look in looks ?? Array.Empty<string>())
+            {
+                if (!string.IsNullOrEmpty(look) && HasPixel(look + "_walk_0"))
+                {
+                    found.Add(look);
+                }
+            }
+
+            return found;
         }
 
         [Serializable]

@@ -2286,13 +2286,18 @@
    },
    {
     "Kind": "hiker",
-    "Height": 1.5,
-    "X": 0.05
+    "Height": 1.49,
+    "X": 0.13
    },
    {
     "Kind": "woman",
-    "Height": 1.52,
-    "X": 0.03
+    "Height": 1.51,
+    "X": 0.07
+   },
+   {
+    "Kind": "soldier",
+    "Height": 1.46,
+    "X": 0
    }
   ]
  },
@@ -2315,6 +2320,14 @@
   "survivor",
   "hiker",
   "woman"
+ ],
+ "SurvivorPlaces": [
+  {
+   "Location": "WATERWORKS",
+   "Looks": [
+    "soldier"
+   ]
+  }
  ],
  "SurvivorStandAwareness": 0.15,
  "ZombieLooks": [
