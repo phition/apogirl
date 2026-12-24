@@ -643,6 +643,7 @@
         "TeacherMinRests",
         "TeacherMinExpeditions",
         "TeacherMaxExpeditions",
+        "TeacherStoryOnlyLocations",
         "TeacherMinDaily",
         "TeacherMaxDevelop",
         "TeacherMaxSameClass",
