@@ -644,6 +644,8 @@ namespace ApoGirl.Presentation.Screens
         private readonly VisualElement _diet;
         private readonly ScrollView _list;
         private readonly VisualElement _buttons;
+        private readonly Label _title;
+        private readonly Label _hint;
 
         // 확인 전까지 고른 것: (사람, 종류) → 기호품 ID (기본 셋은 빈 문자열)
         private readonly Dictionary<(string Id, GiveKind Kind), string> _picked = new Dictionary<(string, GiveKind), string>();
@@ -658,11 +660,18 @@ namespace ApoGirl.Presentation.Screens
             _diet = root.Q("give-diet");
             _list = root.Q<ScrollView>("give-list");
             _buttons = root.Q("give-buttons");
-            root.Q<Label>("give-title").text = Loc.T("give.title");
-            root.Q<Label>("give-hint").text = Loc.T("give.hint");
+            _title = root.Q<Label>("give-title");
+            _hint = root.Q<Label>("give-hint");
+            _hint.text = Loc.T("give.hint");
         }
 
         public bool IsOpen => _sheet != null && !_sheet.ClassListContains("hidden");
+
+        /// <summary>계획 보드의 식량·물 꼬리표에서: 식단만 고르고 계획으로 돌아간다 (실행하지 않는다).</summary>
+        public void ShowDiet()
+        {
+            Show(null);
+        }
 
         /// <summary>식단·배분 화면을 열고 true (창고에 갇힌 주는 false). onRun(받은 사람들)은 확인(또는 배분 없이 실행) 뒤에 부른다.</summary>
         public bool Show(Action<List<(string Id, bool Liked)>> onRun, Action onCancel = null)
@@ -696,6 +705,18 @@ namespace ApoGirl.Presentation.Screens
 
             BuildDiet(state, balance);
             _list.Clear();
+            _buttons.Clear();
+            var dietOnly = _onRun == null;
+            _list.EnableInClassList("hidden", dietOnly);
+            _sheet.EnableInClassList("diet-only", dietOnly);
+            _hint.EnableInClassList("hidden", dietOnly);
+            _title.text = Loc.T(dietOnly ? "give.title_diet" : "give.title");
+            if (dietOnly)
+            {
+                AddButton(Loc.T("give.cancel"), Hide, "give-cancel");
+                return;
+            }
+
             var candidates = GiveRules.GiftCandidates(state, balance);
             var recipients = GiveRules.Recipients(state, balance);
             foreach (var id in recipients)
@@ -710,7 +731,6 @@ namespace ApoGirl.Presentation.Screens
                 _list.Add(empty);
             }
 
-            _buttons.Clear();
             AddButton(Loc.T("give.cancel"), Hide, "give-cancel");
             AddButton(Loc.T("give.skip"), () => Confirm(false), "give-skip");
             var confirm = AddButton(Loc.F("give.confirm", _picked.Count), () => Confirm(true), "give-confirm");

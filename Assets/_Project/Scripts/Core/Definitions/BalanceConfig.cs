@@ -1315,6 +1315,16 @@ namespace ApoGirl.Core.Definitions
         public int TeacherMinExpeditions = 1;
         public int TeacherMaxExpeditions = 3;
 
+        /// <summary>몸이 약한 주: 체력이 이 값보다 낮으면 계획 보드가 알리고, 선생님은 이야기·기본·밤 탐험을 권하지 않으며
+        /// 꼭 필요한 탐험(식량·물·약)도 TeacherWeakMaxExpeditions번까지만 넣는다.</summary>
+        public int PlanLowHp = 40;
+        public int TeacherWeakMaxExpeditions = 1;
+
+        /// <summary>계획 보드: 머리에 보이는 "살필 것" 수(나머지는 +n), "지금" 탭의 묶음마다 카드 수, 모자란 자원마다 권할 탐험 지역 수.</summary>
+        public int PlanAlertMax = 4;
+        public int PlanNowMax = 6;
+        public int PlanNowRuns = 2;
+
         /// <summary>이야기가 남았을 때만 추천하는 지역 (사용자 결정 2026-12-06): 남은 이야기(StoryHints.HasPendingStory)가 없으면
         /// 상자도 사실상 비었으니 부족·의약품·기본 탐험 후보에서 뺀다. 이야기가 이번 주를 기다리면 이야기 탐험으로는 넣는다.</summary>
         public List<string> TeacherStoryOnlyLocations = new List<string> { "LOC_SCHOOL_INTERIOR" };
@@ -1344,7 +1354,7 @@ namespace ApoGirl.Core.Definitions
         public int TeacherFatigueLimit = 80;
         public int TeacherStressLimit = 70;
         public int TeacherSleepDebtLimit = 3;
-        public int TeacherTidyPasses = 6;
+        public int TeacherTidyPasses = 10;
 
         /// <summary>다듬기: 주 끝 예상 피로·스트레스가 이 값을 넘으면 다음 주로 넘기지 않게 더 쉰다.</summary>
         public int TeacherEndFatigue = 40;
@@ -1376,6 +1386,9 @@ namespace ApoGirl.Core.Definitions
         public string TeacherPurifyActionId = "ACT_SURV_PURIFY_WATER";
         public int TeacherPurifyBatch = 12;
         public int TeacherMaxPurify = 2;
+
+        /// <summary>빗물이 이보다 적으면 정수를 권하지 않는다 (낮 한 칸을 쓰기에는 얻는 물이 너무 적다).</summary>
+        public int TeacherPurifyMinRaw = 6;
 
         /// <summary>
         /// 수업 점수 = 기대 성장 ÷ (1 + 스트레스 + 피로/5) + 보탬. 선생님이 직접 가르치면, 가장 낮은 능력치를 올리면(고르게 — 무난함),

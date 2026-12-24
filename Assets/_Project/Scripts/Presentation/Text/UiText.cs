@@ -64,15 +64,28 @@ namespace ApoGirl.Presentation.Text
             return kinds.Count == 0 ? Loc.T("tool.None") : string.Join(" · ", kinds);
         }
 
-        public static string SlotLabel(int slotIndex)
+        /// <summary>칸 이름: "목요일 낮" (보드 머리줄과 같은 요일).</summary>
+        public static string SlotLabel(int slotIndex, BalanceConfig balance)
         {
-            return Loc.F("warn.slot", CalendarRules.DayOf(slotIndex), Phase(CalendarRules.PhaseOf(slotIndex)));
+            return Loc.F("warn.slot", Loc.T("weekday." + CalendarRules.Weekday(CalendarRules.DayOf(slotIndex), balance)), Phase(CalendarRules.PhaseOf(slotIndex)));
         }
 
-        public static string Warning(PlanWarning warning)
+        public static string Warning(PlanWarning warning, BalanceConfig balance)
         {
             var key = "warn." + warning.Type;
-            return warning.SlotIndex < 0 ? Loc.T(key) : Loc.F(key, SlotLabel(warning.SlotIndex));
+            if (warning.Type == PlanWarningType.HighIntensityWeek && warning.ManyExpeditions)
+            {
+                key += ".many";
+            }
+
+            if (warning.SlotIndex < 0)
+            {
+                return Loc.T(key);
+            }
+
+            return warning.Type == PlanWarningType.NotEnoughResources
+                ? Loc.F(key, SlotLabel(warning.SlotIndex, balance), Screens.PlanText.Short(warning.Supply))
+                : Loc.F(key, SlotLabel(warning.SlotIndex, balance));
         }
 
         /// <summary>변화량을 줄 단위 문자열로. 변화가 없으면 빈 목록.</summary>

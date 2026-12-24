@@ -599,5 +599,64 @@ namespace ApoGirl.Tests.EditMode
             state.Events.Records.Remove("EVT_SYS_ROOM_MUSIC");
             Assert.IsTrue(StoryHints.HasPendingStory(state, db, "LOC_SCHOOL_INTERIOR"), "뒤질 방이 남아 이야기가 기다린다");
         }
+
+        // ── 계획 보드 개선 (Docs/PLAN_BOARD_REVIEW.md) ──
+
+        /// <summary>체력이 낮은 주: 탐험은 꼭 필요한 것 하나까지, 밤 탐험은 없다. 식량·물이 넉넉하면 나가지 않는다.</summary>
+        [Test]
+        public void WeakBody_GoesOutLess_AndNeverAtNight()
+        {
+            var db = ContentDb();
+            foreach (var week in new[] { 6, 12, 20, 34 })
+            {
+                foreach (var scarce in new[] { false, true })
+                {
+                    var state = Week(db, week);
+                    state.Player.Vitals.Hp = db.Balance.PlanLowHp - 1;
+                    if (scarce)
+                    {
+                        state.Base.SetResource(ResourceType.Food, 0);
+                        state.Base.SetResource(ResourceType.Water, 0);
+                    }
+
+                    state.Base.SetResource(ResourceType.Medicine, 40);
+                    var result = TeacherPlanner.Recommend(state, db);
+                    var runs = Enumerable.Range(0, WeekPlan.SlotCount).Where(i => IsExpedition(db, state.Plan.Slots[i].ActionId)).ToList();
+                    var where = $"{week}주 부족 {scarce}: {PlanText(state, result)}";
+                    Assert.LessOrEqual(runs.Count, scarce ? db.Balance.TeacherWeakMaxExpeditions : 0, where);
+                    Assert.IsFalse(runs.Any(i => CalendarRules.PhaseOf(i) == DayPhase.Night), where);
+                }
+            }
+        }
+
+        /// <summary>추천한 한 주의 예상 피로가 바닥까지 차지 않는다 (수업·거점 일을 다 빼고도 넘치면 일상까지 쉰다).</summary>
+        [Test]
+        public void TiredBody_RestsUntilFatigueFits()
+        {
+            var db = ContentDb();
+            foreach (var week in new[] { 6, 12, 20, 34, 44 })
+            {
+                var state = Week(db, week);
+                state.Player.Vitals.Fatigue = 65;
+                var result = TeacherPlanner.Recommend(state, db);
+                var peak = WeekForecast.Project(state, db).Slots.Max(s => s.Fatigue);
+                Assert.Less(peak, db.Balance.VitalMax, $"{week}주: {PlanText(state, result)}");
+            }
+        }
+
+        /// <summary>빗물이 조금뿐이면 낮 한 칸을 정수에 쓰지 않는다.</summary>
+        [Test]
+        public void LittleRainwater_IsNotWorthAPurifySlot()
+        {
+            var db = ContentDb();
+            foreach (var week in new[] { 6, 12, 20 })
+            {
+                var state = Week(db, week);
+                state.Base.SetResource(ResourceType.Water, 5);
+                state.Base.SetResource(ResourceType.RawWater, db.Balance.TeacherPurifyMinRaw - 1);
+                TeacherPlanner.Recommend(state, db);
+                Assert.IsFalse(state.Plan.Slots.Any(s => s.ActionId == db.Balance.PurifyActionId), $"{week}주");
+            }
+        }
     }
 }

@@ -24,6 +24,9 @@ namespace ApoGirl.Core.Planning
 
         /// <summary>수면 부채 2단계 이상에서 밤 탐험 배치.</summary>
         NightExpeditionWithSleepDebt,
+
+        /// <summary>재료가 모자란 행동 (앞 칸이 쓰는 몫을 뺀 뒤, PlanSupplyForecast).</summary>
+        NotEnoughResources,
     }
 
     public sealed class PlanWarning
@@ -38,6 +41,12 @@ namespace ApoGirl.Core.Planning
 
         /// <summary>해당 슬롯 (주 전체 경고는 -1).</summary>
         public int SlotIndex { get; }
+
+        /// <summary>NotEnoughResources: 무엇이 얼마나 모자란지.</summary>
+        public SlotSupply Supply { get; set; }
+
+        /// <summary>HighIntensityWeek: 이번 주 탐험 횟수가 세 번 이상인가 (아니면 낮·밤 탐험이 함께 있어서).</summary>
+        public bool ManyExpeditions { get; set; }
     }
 
     /// <summary>주간 계획 준비: 새 주 생성, 강제 휴식 표시·자동 배치 (문서 4.2).</summary>
@@ -189,7 +198,16 @@ namespace ApoGirl.Core.Planning
 
             if (expeditionCount >= 3 || (hasDay && hasNight))
             {
-                warnings.Add(new PlanWarning(PlanWarningType.HighIntensityWeek, -1));
+                warnings.Add(new PlanWarning(PlanWarningType.HighIntensityWeek, -1) { ManyExpeditions = expeditionCount >= 3 });
+            }
+
+            var supply = PlanSupplyForecast.Project(state, db);
+            for (var i = 0; i < slots.Count && i < supply.Slots.Length; i++)
+            {
+                if (supply.Slots[i].IsShort)
+                {
+                    warnings.Add(new PlanWarning(PlanWarningType.NotEnoughResources, i) { Supply = supply.Slots[i] });
+                }
             }
 
             return warnings;

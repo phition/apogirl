@@ -278,6 +278,11 @@ namespace ApoGirl.Core.Planning
 
             public readonly TeacherResult Result = new TeacherResult();
 
+            /// <summary>체력이 낮은 주: 덜 나가고 더 쉰다.</summary>
+            private bool Weak => PlanAlerts.IsWeak(_state, _balance);
+
+            private int MaxExpeditions => Weak ? Math.Min(_balance.TeacherWeakMaxExpeditions, _balance.TeacherMaxExpeditions) : _balance.TeacherMaxExpeditions;
+
             public Run(GameState state, IDefinitionDatabase db, ICollection<int> keep)
             {
                 _state = state;
@@ -359,6 +364,7 @@ namespace ApoGirl.Core.Planning
                 {
                     case "teacher.why.story":
                     case "teacher.why.story_person": return 0;
+                    case "teacher.why.rest_weak":
                     case "teacher.why.medicine": return 1;
                     case "teacher.why.short":
                     case "teacher.why.short_late": return 2;
@@ -403,9 +409,14 @@ namespace ApoGirl.Core.Planning
 
             private void PlaceStory()
             {
+                if (Weak)
+                {
+                    return;   // 이야기는 몸이 나은 다음에
+                }
+
                 foreach (var hint in StoryHints.PendingLocations(_state, _db))
                 {
-                    if (ExpeditionCount() >= _balance.TeacherMaxExpeditions || PlannedLocations().Contains(hint.LocationId))
+                    if (ExpeditionCount() >= MaxExpeditions || PlannedLocations().Contains(hint.LocationId))
                     {
                         continue;
                     }
@@ -427,6 +438,11 @@ namespace ApoGirl.Core.Planning
                         continue;
                     }
 
+                    if (Weak && forecast.ShortDay <= 0)
+                    {
+                        continue;   // 다음 주가 빠듯한 것뿐이면 몸부터 낫고
+                    }
+
                     var best = BestLocation(resource);
                     if (best == null)
                     {
@@ -446,7 +462,7 @@ namespace ApoGirl.Core.Planning
                     var key = forecast.ShortDay > 0 ? "teacher.why.short" : "teacher.why.tight";
                     var places = Locations().Where(l => Yield(l, resource) >= bestYield * 0.5f)
                         .OrderByDescending(l => Yield(l, resource)).ThenBy(l => l, StringComparer.Ordinal).ToList();
-                    while (have < wanted && ExpeditionCount() < _balance.TeacherMaxExpeditions)
+                    while (have < wanted && ExpeditionCount() < MaxExpeditions)
                     {
                         // 가 본 적 없는 곳부터 (같은 곳을 두 번 가면 상자가 빈다)
                         var planned = PlannedLocations();
@@ -476,7 +492,7 @@ namespace ApoGirl.Core.Planning
                     need += Cost("ACT_TREAT_WOUND", ResourceType.Medicine);
                 }
 
-                if (need <= 0 || _state.Base.GetResource(ResourceType.Medicine) >= need || ExpeditionCount() >= _balance.TeacherMaxExpeditions)
+                if (need <= 0 || _state.Base.GetResource(ResourceType.Medicine) >= need || ExpeditionCount() >= MaxExpeditions)
                 {
                     return;
                 }
@@ -495,7 +511,7 @@ namespace ApoGirl.Core.Planning
 
             private void EnsureExpedition(SupplyForecast food, SupplyForecast water)
             {
-                if (ExpeditionCount() >= _balance.TeacherMinExpeditions)
+                if (Weak || ExpeditionCount() >= _balance.TeacherMinExpeditions)
                 {
                     return;
                 }
@@ -540,6 +556,11 @@ namespace ApoGirl.Core.Planning
                     }
 
                     if (resource.HasValue && run.ExpeditionTime == ExpeditionTime.Night && _state.Player.SleepDebt >= 2)
+                    {
+                        continue;
+                    }
+
+                    if (Weak && run.ExpeditionTime == ExpeditionTime.Night)
                     {
                         continue;
                     }
@@ -619,7 +640,7 @@ namespace ApoGirl.Core.Planning
                         }
                     }
 
-                    if (best < 0 || !Place(best, PlanPreparer.RestIdFor(best, _balance), new TeacherNote(best, "teacher.why.rest")))
+                    if (best < 0 || !Place(best, PlanPreparer.RestIdFor(best, _balance), new TeacherNote(best, Weak ? "teacher.why.rest_weak" : "teacher.why.rest")))
                     {
                         break;
                     }
@@ -793,6 +814,11 @@ namespace ApoGirl.Core.Planning
                     purifyWanted = Math.Min(purifyWanted, 1);
                 }
 
+                if (raw < _balance.TeacherPurifyMinRaw)
+                {
+                    purifyWanted = 0;
+                }
+
                 var placed = 0;
                 var used = new Dictionary<string, int>();
                 foreach (var (id, note) in candidates.Concat(Enumerable.Repeat((purify, new TeacherNote(-1, "teacher.why.purify_more")), Math.Max(0, purifyWanted - 1))))
@@ -893,6 +919,7 @@ namespace ApoGirl.Core.Planning
                     var forecast = WeekForecast.Project(_state, _db, ProjectionIds());
                     var over = -1;
                     var stressOver = false;
+                    var fatigueOver = false;
                     for (var i = 0; i < forecast.Slots.Length; i++)
                     {
                         var s = forecast.Slots[i];
@@ -900,6 +927,7 @@ namespace ApoGirl.Core.Planning
                         {
                             over = i;
                             stressOver |= s.Stress >= _balance.TeacherStressLimit;
+                            fatigueOver |= s.Fatigue >= _balance.TeacherFatigueLimit;
                         }
                     }
 
@@ -922,12 +950,24 @@ namespace ApoGirl.Core.Planning
                         .ThenByDescending(i => i)
                         .DefaultIfEmpty(-1)
                         .First();
+                    if (target < 0 && fatigueOver)
+                    {
+                        // 뺄 수업·거점 일이 없는데도 피로가 넘친다: 고정하지 않은 일상까지 쉬게 한다
+                        target = Enumerable.Range(0, over + 1)
+                            .Where(i => Result.Placed[i] && !Result.Pinned[i] && !_slots[i].Locked && Category(i) == ActionCategory.Daily)
+                            .OrderByDescending(Weight)
+                            .ThenByDescending(i => i)
+                            .DefaultIfEmpty(-1)
+                            .First();
+                    }
+
                     if (target < 0)
                     {
                         return;
                     }
 
-                    var light = stressOver && Usable("ACT_EDU_MUSIC", target) && _slots[target].ActionId != "ACT_EDU_MUSIC" ? "ACT_EDU_MUSIC" : PlanPreparer.RestIdFor(target, _balance);
+                    // 음악 수업은 스트레스는 풀지만 피로가 든다: 피로가 넘칠 때는 쉰다
+                    var light = stressOver && !fatigueOver && Usable("ACT_EDU_MUSIC", target) && _slots[target].ActionId != "ACT_EDU_MUSIC" ? "ACT_EDU_MUSIC" : PlanPreparer.RestIdFor(target, _balance);
                     PlanEditing.ClearSlot(_state, _db, target);
                     Result.Placed[target] = false;
                     Result.Reasons[target] = null;

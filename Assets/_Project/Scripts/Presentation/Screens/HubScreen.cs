@@ -37,6 +37,7 @@ namespace ApoGirl.Presentation.Screens
         private FactionAddonView _factionAddon;
         private BaseBoardView _baseBoard;
         private PaletteView _palette;
+        private PlanAlertsView _planAlerts;
         private PlannerView _planner;
         private PlanSideView _planSide;
         private PlanFlowView _flow;
@@ -146,11 +147,46 @@ namespace ApoGirl.Presentation.Screens
                 _palette.Select(id);
                 ShowToast(Loc.F("plan.picked", Loc.Action(id, "short")));
             };
+            _planAlerts = new PlanAlertsView(_root, _session)
+            {
+                Hovered = text =>
+                {
+                    if (text == null) ShowIdleDetail();
+                    else _planSide.ShowText(text);
+                },
+                // 식량·물은 식단을 고르면 바로 달라지니 식단 화면으로, 나머지는 도움이 되는 행동이 모인 "지금" 탭으로
+                Clicked = alert =>
+                {
+                    if (alert.Id == "food_short" || alert.Id == "water_short") _give.ShowDiet();
+                    else _palette.ShowNow();
+                },
+            };
+            _palette.NowActions = () => PlanNow.Collect(_session.State, _session.Definitions, PlanAlertsView.VisibleRaid(_session), _planAlerts.Supply?.Food, _planAlerts.Supply?.Water);
+            _palette.CardHovered = id =>
+            {
+                if (id == null) ShowIdleDetail();
+                else _planSide.ShowAction(id, CardName(id));
+            };
+            _palette.SelectionChanged = OnHeldChanged;
             _planner.Hovered = slot =>
             {
                 _flow.SetFocus(slot);
-                _planSide.ShowSlot(slot, _flow.Current);
+                if (slot < 0) ShowIdleDetail();
+                else _planSide.ShowSlot(slot, _flow.Current, _planAlerts.Supply);
             };
+            _planner.Placing = (slot, id) =>
+            {
+                _flow.SetFocus(slot);
+                _planSide.ShowPlacing(slot, id, CardName(_palette.SelectedActionId), _planAlerts.Supply);
+            };
+            // 카드를 들고 있을 때의 우클릭은 보드 어디서든 내려놓기 (칸 비우기보다 먼저 받는다)
+            _root.Q("board").RegisterCallback<PointerDownEvent>(evt =>
+            {
+                if (evt.button == 1 && _palette.Drop())
+                {
+                    evt.StopImmediatePropagation();
+                }
+            }, TrickleDown.TrickleDown);
             _planner.GhostChanged = ids => _flow.SetGhost(ids);
             _planner.Pins = () => TeacherPins.Parse(_pins);
             _planner.TogglePin = TogglePin;
@@ -416,6 +452,12 @@ namespace ApoGirl.Presentation.Screens
                 }
             }
 
+            // Esc: 카드를 들고 있으면 내려놓기만 한다 (보드는 그대로)
+            if (!busy && _layers.BoardOpen && keyboard.escapeKey.wasPressedThisFrame && _palette.Drop())
+            {
+                return;
+            }
+
             if (!busy && keyboard.escapeKey.wasPressedThisFrame)
             {
                 _section.HideRoomPanel();
@@ -501,9 +543,11 @@ namespace ApoGirl.Presentation.Screens
             _diary.Refresh();
             _storage.Refresh();
             _power.Refresh();
+            _planAlerts.Refresh();   // "지금" 탭이 여기서 센 예상을 쓴다
             _palette.Refresh();
             var warned = _planSide.Refresh();
             _planner.Refresh(warned);
+            _planner.ShowShortDays(_planAlerts.Supply?.Food.ShortDay ?? 0, _planAlerts.Supply?.Water.ShortDay ?? 0);
             _flow.Refresh();
             RefreshBoardTools();
             _dock.Refresh(warned);
@@ -1844,6 +1888,36 @@ namespace ApoGirl.Presentation.Screens
         }
 
         // ── 선생님 추천 · 되돌리기 (Docs/TEACHER_PLAN_PROPOSAL.md) ──
+
+        /// <summary>카드 이름: 지역 탐험은 낮·밤이 한 장이라 지역 이름만.</summary>
+        private string CardName(string actionId)
+        {
+            if (string.IsNullOrEmpty(actionId))
+            {
+                return "";
+            }
+
+            return _session.Definitions.TryGetAction(actionId, out var action) && action.IsExpedition && !string.IsNullOrEmpty(action.LocationId)
+                ? Loc.T("palette.exp." + action.LocationId)
+                : Loc.Action(actionId);
+        }
+
+        /// <summary>아무 데도 마우스를 올리지 않았을 때의 설명: 든 카드, 없으면 안내.</summary>
+        private void ShowIdleDetail()
+        {
+            if (_palette.Holding) _planSide.ShowAction(_palette.SelectedActionId, CardName(_palette.SelectedActionId));
+            else _planSide.ShowHint();
+        }
+
+        /// <summary>카드를 들거나 내려놓았다: 칸 밝히기와 보드 머리 안내를 바꾼다.</summary>
+        private void OnHeldChanged()
+        {
+            _planner.MarkHeld();
+            var hint = _root.Q<Label>("board-hint");
+            hint.text = _palette.Holding ? Loc.F("hud.board_holding", CardName(_palette.SelectedActionId)) : Loc.T("hud.board_hint");
+            hint.EnableInClassList("holding", _palette.Holding);
+            ShowIdleDetail();
+        }
 
         private void BindBoardTools()
         {

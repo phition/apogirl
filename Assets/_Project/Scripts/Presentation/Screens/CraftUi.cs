@@ -12,7 +12,7 @@ namespace ApoGirl.Presentation.Screens
     /// <summary>제작 문구 (Docs/CRAFTING_PROPOSAL.md 2.2절): 카드의 재료·칸 줄, 다음 단계, 결과 한 줄, 결산 일기.</summary>
     internal static class CraftUi
     {
-        /// <summary>카드 둘째 줄: 재료(자원·앞 단계 물건) · 칸 수 · 지금 못 하는 까닭.</summary>
+        /// <summary>설계도 한 줄: 재료(자원·앞 단계 물건) · 칸 수 · 지금 못 하는 까닭 (카드 목록은 PlanText.CardCost).</summary>
         public static string CardLine(ActionDef action, ActionPreview preview, GameSession session)
         {
             var parts = new List<string>();
@@ -38,7 +38,8 @@ namespace ApoGirl.Presentation.Screens
             return string.Join("  ·  ", parts);
         }
 
-        private static string Block(ActionDef action, ActionPreview preview, GameSession session)
+        /// <summary>지금 못 만드는 까닭 (자원 부족은 재료 줄이 말한다, 없으면 "").</summary>
+        public static string Block(ActionDef action, ActionPreview preview, GameSession session)
         {
             switch (preview.CraftBlock)
             {

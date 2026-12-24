@@ -100,6 +100,8 @@
         <ui:VisualElement name="board" class="board closed">
             <ui:VisualElement class="board-head">
                 <ui:Label name="board-title" class="board-title" />
+                <!-- 살필 것 꼬리표 (PlanAlertsView) -->
+                <ui:VisualElement name="board-alerts" class="board-alerts" />
                 <ui:Label name="board-hint" class="board-hint" />
                 <!-- 선생님 추천 · 되돌리기 · 다시 하기 · 전부 비우기 (HubScreen.BindBoardTools) -->
                 <ui:VisualElement name="board-tools" class="board-tools" />

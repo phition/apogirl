@@ -1775,6 +1775,20 @@
           "When": "Now"
         },
         {
+          "Field": "PlanLowHp",
+          "Group": "편성 기본",
+          "Name": "체력이 이보다 낮으면 몸이 약한 주",
+          "Unit": "점",
+          "When": "Now"
+        },
+        {
+          "Field": "TeacherWeakMaxExpeditions",
+          "Group": "편성 기본",
+          "Name": "몸이 약한 주 탐험 최대",
+          "Unit": "번/주",
+          "When": "Now"
+        },
+        {
           "Field": "TeacherMinDaily",
           "Group": "편성 기본",
           "Name": "일상 최소",
@@ -1821,6 +1835,13 @@
           "Group": "자원",
           "Name": "정수 최대",
           "Unit": "칸/주",
+          "When": "Now"
+        },
+        {
+          "Field": "TeacherPurifyMinRaw",
+          "Group": "자원",
+          "Name": "빗물이 이보다 적으면 정수 안 권함",
+          "Unit": "개",
           "When": "Now"
         },
         {

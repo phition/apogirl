@@ -446,22 +446,32 @@ namespace ApoGirl.Systems.Session
         /// </summary>
         public string[] PreviewIds(int from, int to, string actionId)
         {
+            TryPlace(from, to, actionId, out var ids);
+            return ids;
+        }
+
+        /// <summary>놓아 보기 + 놓을 수 없는 까닭. ids는 놓은 뒤의 계획 (못 놓으면 null). 계획은 바꾸지 않는다.</summary>
+        public PlanEditResult TryPlace(int from, int to, string actionId, out string[] ids)
+        {
+            ids = null;
             if (!IsPlanning)
             {
-                return null;
+                return PlanEditResult.NotPlanning;
             }
 
             var before = PlanEditing.Snapshot(State);
             var result = from >= 0 ? PlanEditing.Move(State, _db, from, to) : PlanEditing.SetSlot(State, _db, to, actionId);
-            if (result != PlanEditResult.Ok)
+            if (result == PlanEditResult.Ok)
             {
-                return null;
+                ids = PlanEditing.Snapshot(State);
+                PlanEditing.Restore(State, _db, before);
             }
 
-            var after = PlanEditing.Snapshot(State);
-            PlanEditing.Restore(State, _db, before);
-            return after;
+            return result;
         }
+
+        /// <summary>계획까지 센 이번 주 식량·물과 칸마다 드는 자원 (ids가 null이면 지금 계획).</summary>
+        public PlanSupply Supply(IList<string> ids = null) => PlanSupplyForecast.Project(State, _db, ids);
 
         private PlanBoardMemory Board
         {

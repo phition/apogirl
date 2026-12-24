@@ -272,7 +272,14 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .board.closed { translate: 0 720px; opacity: 0; }
 /* 보드가 열리면 입상은 왼쪽에 그대로 두고, 선생님 한마디는 보드 위로 올린다 */
 .board-open .teacher-box { bottom: 700px; transition-property: bottom, right; transition-duration: 0.25s; }
-.board-hint { color: var(--text-dim); font-size: 14px; margin-right: 10px; }
+.board-hint { color: var(--text-dim); font-size: 14px; margin-right: 10px; flex-shrink: 0; }
+.board-hint.holding { color: var(--accent); -unity-font-style: bold; }
+.board-head > .board-title { flex-grow: 0; flex-shrink: 0; margin-right: 12px; }
+/* 살필 것 꼬리표 (PlanAlertsView): 급한 것은 빨강, 나머지는 주황 테 */
+.board-alerts { flex-direction: row; flex-wrap: wrap; flex-grow: 1; flex-shrink: 1; flex-basis: 0; align-items: center; }
+.board-alert { height: 26px; margin: 1px 4px 1px 0; padding: 0 9px; font-size: 14px; border-radius: 13px; border-width: 1px; border-color: var(--warn); color: #f3cfa4; background-color: #3b2f22; }
+.board-alert.urgent { border-color: var(--danger); color: #ffd9d3; background-color: #5a2a25; }
+.board-alert.more { border-color: var(--line); color: var(--text-dim); background-color: rgba(0, 0, 0, 0); }
 .board-body { flex-direction: row; flex-grow: 1; min-height: 0; }
 .palette { width: 420px; margin-right: 12px; flex-shrink: 0; }
 .planner { flex-grow: 1; margin-right: 12px; }
@@ -305,11 +312,19 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .action-card {
     flex-direction: column;
     align-items: flex-start;
-    padding: 6px 10px;
-    margin: 3px 2px;
+    padding: 3px 10px;
+    margin: 2px;
 }
 
-.action-card.unaffordable { opacity: 0.55; }
+.action-card.unaffordable { opacity: 0.7; }
+/* 카드 한 줄: 왼쪽 이름(또는 피로·스트레스), 오른쪽 확률(또는 드는 것) */
+.action-row { flex-direction: row; align-items: center; align-self: stretch; justify-content: space-between; }
+.action-row > Label { white-space: nowrap; margin: 0; padding: 0; }
+.action-row > .action-name { flex-shrink: 0; margin-right: 4px; }
+.action-row > .action-info { font-size: 14px; flex-shrink: 0; }
+.action-row > .action-cost, .action-row > .action-chance { flex-shrink: 1; min-width: 0; margin-left: 4px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; -unity-text-align: middle-right; }
+.palette-section { color: var(--accent); font-size: 14px; -unity-font-style: bold; margin: 6px 4px 2px 4px; white-space: normal; }
+.palette-fold { margin: 6px 2px; padding: 4px 10px; font-size: 15px; -unity-text-align: middle-left; color: var(--text-dim); }
 .action-name { -unity-font-style: bold; }
 .action-info { color: var(--text-dim); font-size: 15px; }
 .action-gains { color: var(--ok); font-size: 15px; }
@@ -343,24 +358,27 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
     padding: 0 5px;
     margin: 1px 0;
 }
+/* 두 줄 카드에서는 글마다가 아니라 줄에 띠를 깐다 */
+.action-card.phase-both .action-row { background-color: rgba(14, 16, 24, 0.88); border-radius: 3px; padding: 0 5px; }
+.action-card.phase-both .action-row > Label { background-color: rgba(0, 0, 0, 0); padding: 0; margin: 0; }
+.action-card.phase-both .action-row > .action-cost, .action-card.phase-both .action-row > .action-chance { margin-left: 4px; }
 .action-card.phase-both .action-name { color: #ffffff; }
 .action-card.phase-both .action-info { color: #e0e3ee; }
 .action-card.phase-both .action-gains { color: #9fe08f; }
 /* 지역 탐험 카드: 얻을 수 있는 물자 칩 (아이콘 + 이름, 드문 것은 흐리게) */
-.action-loot { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 2px 0; }
-.action-loot-head { font-size: 14px; -unity-font-style: bold; margin-right: 6px; }
-.loot-chip { font-size: 14px; -unity-font-style: bold; padding: 1px 6px 1px 4px; margin: 1px 4px 1px 0; border-radius: 3px; min-height: 22px; -unity-text-align: middle-left; }
-.loot-chip.with-icon { padding-left: 25px; }
-.action-card.phase-day .action-loot-head { color: #3a3226; }
+.action-loot { flex-direction: row; flex-wrap: nowrap; align-items: center; align-self: stretch; overflow: hidden; padding: 1px 0; }
+.action-loot > .loot-chip { flex-shrink: 0; }
+.loot-chip { font-size: 13px; -unity-font-style: bold; padding: 0 5px 0 4px; margin: 0 3px 0 0; border-radius: 3px; min-height: 22px; -unity-text-align: middle-left; }
+.loot-chip.with-icon { padding-left: 23px; }
 .action-card.phase-day .loot-chip { background-color: rgba(21, 18, 12, 0.12); color: #15120c; }
-.action-card.phase-night .action-loot-head { color: #d2d7ea; }
 .action-card.phase-night .loot-chip { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
 .action-card.phase-both .action-loot { background-color: rgba(14, 16, 24, 0.88); border-radius: 3px; padding: 2px 5px; margin: 1px 0; }
-.action-card.phase-both .action-loot-head { color: #e0e3ee; }
 .action-card.phase-both .loot-chip { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
 .loot-chip.rare { opacity: 0.6; }
+.action-card.phase-day .action-info.short { color: #a02a1e; }
+.action-card.phase-night .action-info.short, .action-card.phase-both .action-info.short { color: #ff9d8f; }
 .action-card:hover { border-color: rgba(240, 207, 107, 0.55); }
-.action-card.selected { border-color: #f0cf6b; border-width: 3px; }
+.action-card.selected { border-color: #f0cf6b; border-width: 3px; padding-top: 2px; padding-bottom: 2px; }
 .card-icon { position: absolute; left: 4px; top: 50%; -unity-background-scale-mode: scale-to-fit; }
 .action-phases { flex-direction: row; padding: 2px 0; }
 .phase-chip { font-size: 14px; padding: 0 6px; margin-right: 4px; border-radius: 3px; -unity-font-style: bold; }
@@ -372,7 +390,11 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 
 /* 칸 크기는 보드가 정한다: 줄은 높이를, 칸은 폭을 똑같이 나눠 갖고 내용(긴 이름)이 밀어내지 못한다 (2026-11-26) */
 .planner-row { flex-direction: row; flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
-.planner-header { flex-grow: 0; }
+.planner-header { flex-grow: 0; flex-shrink: 0; flex-basis: 26px; height: 26px; }
+/* 식량·물이 바닥나는 날: 요일 이름 양옆 작은 그림 (PlannerView.ShowShortDays) */
+.day-mark { position: absolute; top: 2px; width: 22px; height: 22px; border-radius: 11px; background-color: rgba(220, 90, 76, 0.55); -unity-background-scale-mode: scale-to-fit; }
+.day-mark.food { left: 6px; }
+.day-mark.water { right: 6px; }
 .planner-day, .planner-phase {
     -unity-text-align: middle-center;
     color: var(--text-dim);
@@ -483,18 +505,21 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 .slot-drag-icon { width: 44px; height: 44px; }
 .slot-drag-ghost.text { width: auto; height: auto; padding: 4px 10px; background-color: rgba(240, 207, 107, 0.9); }
 .slot-drag-ghost.text > Label { color: #1b1407; -unity-font-style: bold; font-size: 15px; }
-.teacher-memo { margin-bottom: 6px; padding: 6px 8px; border-radius: 6px; background-color: rgba(240, 207, 107, 0.12); border-left-width: 3px; border-color: var(--accent); }
+.teacher-memo { flex-shrink: 0; margin-bottom: 6px; padding: 6px 8px; border-radius: 6px; background-color: rgba(240, 207, 107, 0.12); border-left-width: 3px; border-color: var(--accent); }
 .teacher-memo-head { flex-direction: row; align-items: center; margin-bottom: 4px; }
 .teacher-memo-head > .person-badge { margin-right: 6px; flex-shrink: 0; }
 .teacher-memo-title { -unity-font-style: bold; color: var(--accent); font-size: 15px; }
-.teacher-memo-line { font-size: 14px; white-space: normal; }
-.slot-detail { font-size: 14px; white-space: normal; color: var(--text-dim); min-height: 64px; margin-bottom: 4px; }
+.teacher-memo-line { font-size: 14px; white-space: normal; margin: 0; padding: 2px 0; }
+/* 설명 칸 높이는 고정: 글이 길어져도 위의 선생님 메모를 누르지 않는다 */
+.slot-detail { font-size: 14px; white-space: normal; color: var(--text-dim); height: 146px; flex-shrink: 0; overflow: hidden; margin-bottom: 4px; }
 .slot-detail.on { color: #e8e2d4; }
 
-.warnings { flex-grow: 1; min-height: 64px; }
+.warnings { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 40px; }
 .warning { color: var(--warn); font-size: 15px; }
 .warning-none { color: var(--text-dim); font-size: 15px; }
-.forecast { margin: 4px 0; }
+.forecast { margin: 4px 0; flex-shrink: 0; }
+.plan-side .forecast { font-size: 14px; margin: 2px 0; }
+.plan-side > .button-row { flex-shrink: 0; }
 .forecast.danger { color: var(--danger); }
 .button-row { flex-direction: row; flex-wrap: wrap; }
 .small-button { font-size: 15px; padding: 2px 8px; }
@@ -1039,7 +1064,7 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 /* P4 설비 그림: 방 패널 그림 아래쪽에 나란히, 행동 카드 아이콘 */
 .hub-room-built { position: absolute; left: 4px; right: 4px; bottom: 2px; height: 74px; flex-direction: row; justify-content: flex-end; }
 .hub-room-built-item { width: 74px; height: 74px; margin-left: 2px; }
-.action-card.with-icon { padding-left: 56px; background-position-y: center; }
+.action-card.with-icon { padding-left: 48px; background-position-y: center; }
 .dock-cell.with-icon { padding-left: 34px; -unity-text-align: middle-left; }
 .hud-button.with-icon { padding-left: 32px; }
 .dock-plan.with-icon { padding-left: 38px; }
@@ -1224,6 +1249,7 @@ Button.selected { border-color: var(--accent); background-color: var(--accent-so
 
 /* ── 이번 주 배분하기 (GiveSheetView, 기획 D.3) ── */
 .give-panel { width: 1360px; height: 860px; background-color: rgb(24, 35, 31); border-width: 1px; border-color: var(--accent-soft); border-radius: 10px; padding: 22px 28px; }
+.give-sheet.diet-only .give-panel { height: auto; }
 .give-head { flex-shrink: 0; flex-direction: row; align-items: flex-end; margin-bottom: 4px; }
 .give-title { font-size: 30px; -unity-font-style: bold; color: var(--accent); flex-grow: 1; }
 .give-stock { font-size: 18px; color: var(--text); }

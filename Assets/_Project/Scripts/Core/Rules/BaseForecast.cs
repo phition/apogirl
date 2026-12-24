@@ -136,27 +136,42 @@ namespace ApoGirl.Core.Rules
             return wins / (float)((strengthSpread + 1L) * (powerSpread + 1L));
         }
 
-        public static SupplyForecast Food(GameState state, IDefinitionDatabase db)
+        public static SupplyForecast Food(GameState state, IDefinitionDatabase db) => Supplies(state, db).Food;
+
+        public static SupplyForecast Water(GameState state, IDefinitionDatabase db) => Supplies(state, db).Water;
+
+        /// <summary>
+        /// 이번 주 남은 아침을 차례로 지나며 식량·물을 센다.
+        /// afterMorning은 그날 아침 식사 뒤에 불린다 — 계획 칸이 쓰고 만드는 몫을 재고에 더하고 뺀다 (PlanSupplyForecast). null이면 끼니만.
+        /// </summary>
+        public static (SupplyForecast Food, SupplyForecast Water) Supplies(GameState state, IDefinitionDatabase db, Action<int, SupplyStock> afterMorning = null)
         {
             var balance = db.Balance;
-            var result = new SupplyForecast { Now = state.Base.GetResource(ResourceType.Food) };
-            var stock = result.Now;
+            var stock = new SupplyStock
+            {
+                Food = state.Base.GetResource(ResourceType.Food),
+                Water = state.Base.GetResource(ResourceType.Water),
+                Raw = state.Base.GetResource(ResourceType.RawWater),
+            };
+            var food = new SupplyForecast { Now = stock.Food };
+            var water = new SupplyForecast { Now = stock.Water, Raw = stock.Raw };
             var perDay = UpkeepRules.DietUnits(state.FoodDiet, balance) * UpkeepRules.Headcount(state, balance);
             var saving = TraitRules.Sum(state, db, TraitModifierKind.FoodSaving);
-            var raw = state.Base.GetResource(ResourceType.RawWater);
             var carry = state.Base.GardenCarry;
             var unpicked = state.Base.GardenUnpicked;
             var warm = HeatingRules.IsWarm(state, balance);   // 따뜻하게 지내는 겨울 주는 겨울 배율 없음
             foreach (var day in Mornings(state))
             {
-                // 식량 줄: 자동 정수기 → 살림 동료 정수·스프링클러·수확 (식사 전, WeekRunner 순서)
-                AutoPurify(state, balance, ref raw);
-                var garden = GardenOn(state, db, day, raw, carry, unpicked);
-                raw -= garden.RawUsed;
+                // 식사 전: 자동 정수기(PurifyRules.ApplyMorning) → 살림 동료 정수·스프링클러·수확 (GardenRules.ApplyMorning)
+                var made = AutoPurify(state, balance, ref stock.Raw);
+                var garden = GardenOn(state, db, day, stock.Raw, carry, unpicked);
+                stock.Raw -= garden.RawUsed;
                 carry = garden.Carry;
                 unpicked = garden.Unpicked;
-                stock += garden.Food;
-                result.Garden += garden.Food;
+                stock.Food += garden.Food;
+                food.Garden += garden.Food;
+                stock.Water += made + garden.Water;
+                water.Purified += made + garden.Water;
 
                 var need = UpkeepRules.DailyFoodNeed(state.Calendar.Week, day, perDay, balance, warm: warm);
                 if (day % 2 == 0)
@@ -165,17 +180,33 @@ namespace ApoGirl.Core.Rules
                     need = Math.Max(0, need - TraitRules.Spread(saving, step));
                 }
 
-                result.Use += need;
-                result.Mornings++;
-                if (stock < need && result.ShortDay == 0)
-                {
-                    result.ShortDay = day;
-                }
-
-                stock -= Math.Min(stock, need);
+                stock.Food -= Eat(food, day, stock.Food, need);
+                stock.Water -= Eat(water, day, stock.Water, UpkeepRules.DailyWaterNeed(state, balance));
+                afterMorning?.Invoke(day, stock);
             }
 
-            // 주간 정산: 거두지 못한 밭 식량 → 부패 → 고양이 (WeekRunner.FinishWeek 순서)
+            FinishFood(state, balance, food, stock, unpicked);
+            FinishWater(state, balance, water, stock);
+            return (food, water);
+        }
+
+        /// <summary>한 끼: 쓴 양을 적고 처음 모자란 날을 남긴다. 실제로 먹은 양을 돌려준다.</summary>
+        private static int Eat(SupplyForecast result, int day, int stock, int need)
+        {
+            result.Use += need;
+            result.Mornings++;
+            if (stock < need && result.ShortDay == 0)
+            {
+                result.ShortDay = day;
+            }
+
+            return Math.Min(stock, need);
+        }
+
+        /// <summary>주간 정산: 거두지 못한 밭 식량 → 부패 → 고양이 (WeekRunner.FinishWeek 순서).</summary>
+        private static void FinishFood(GameState state, BalanceConfig balance, SupplyForecast result, SupplyStock left, float unpicked)
+        {
+            var stock = left.Food;
             var pick = GardenRules.WeeklyPick(unpicked, balance);
             result.Garden += pick;
             stock += pick;
@@ -192,42 +223,13 @@ namespace ApoGirl.Core.Rules
 
             result.End = stock;
             result.NextWeekNeed = UpkeepRules.WeeklyNeed(state, balance, ResourceType.Food, state.FoodDiet);
-            return result;
         }
 
-        public static SupplyForecast Water(GameState state, IDefinitionDatabase db)
+        /// <summary>주간 정산: 생활용수 + 비 오는 주의 빗물(빗물통이면 더) → 모래 필터 (UpkeepRules.ApplyWeekly).</summary>
+        private static void FinishWater(GameState state, BalanceConfig balance, SupplyForecast result, SupplyStock left)
         {
-            var balance = db.Balance;
-            var result = new SupplyForecast { Now = state.Base.GetResource(ResourceType.Water), Raw = state.Base.GetResource(ResourceType.RawWater) };
-            var stock = result.Now;
-            var raw = result.Raw;
-            var carry = state.Base.GardenCarry;
-            var unpicked = state.Base.GardenUnpicked;
-            foreach (var day in Mornings(state))
-            {
-                // 자동 정수기는 식사 전에 거른다 (PurifyRules.ApplyMorning), 그다음 살림 동료 정수·스프링클러 (GardenRules.ApplyMorning)
-                var made = AutoPurify(state, balance, ref raw);
-                stock += made;
-                result.Purified += made;
-                var garden = GardenOn(state, db, day, raw, carry, unpicked);
-                raw -= garden.RawUsed;
-                carry = garden.Carry;
-                unpicked = garden.Unpicked;
-                stock += garden.Water;
-                result.Purified += garden.Water;
-
-                var need = UpkeepRules.DailyWaterNeed(state, balance);
-                result.Use += need;
-                result.Mornings++;
-                if (stock < need && result.ShortDay == 0)
-                {
-                    result.ShortDay = day;
-                }
-
-                stock -= Math.Min(stock, need);
-            }
-
-            // 주간 정산: 생활용수 + 비 오는 주의 빗물(빗물통이면 더) → 모래 필터 (UpkeepRules.ApplyWeekly)
+            var stock = left.Water;
+            var raw = left.Raw;
             var rawGain = balance.WeeklyRawWater;
             if (state.Base.Weather == WeatherType.Rain)
             {
@@ -248,7 +250,6 @@ namespace ApoGirl.Core.Rules
             result.End = stock;
             result.RawEnd = raw;
             result.NextWeekNeed = UpkeepRules.WeeklyNeed(state, balance, ResourceType.Water, state.WaterDiet);
-            return result;
         }
 
         public static PowerForecast Power(GameState state, BalanceConfig balance)
@@ -484,6 +485,14 @@ namespace ApoGirl.Core.Rules
         public int DefenseMax;
     }
 
+    /// <summary>예상하는 동안의 재고 (하루씩 줄고 는다).</summary>
+    public sealed class SupplyStock
+    {
+        public int Food;
+        public int Water;
+        public int Raw;
+    }
+
     public sealed class SupplyForecast
     {
         public int Now;
@@ -511,6 +520,9 @@ namespace ApoGirl.Core.Rules
         public int RawGain;
         public int RawEnd;
         public int Purified;
+
+        /// <summary>계획에 넣은 정수로 생길 물의 기대값 (PlanSupplyForecast에서만, Purified에는 들지 않는다).</summary>
+        public int Planned;
     }
 
     public sealed class PowerForecast

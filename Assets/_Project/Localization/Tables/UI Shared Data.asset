@@ -11119,6 +11119,222 @@ MonoBehaviour:
     m_Key: hub.reveal.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 12695070552612864
+    m_Key: give.title_diet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498944
+    m_Key: hud.board_holding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498945
+    m_Key: palette.now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498946
+    m_Key: palette.now_suggested
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498947
+    m_Key: palette.now_recent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498948
+    m_Key: palette.now_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498949
+    m_Key: palette.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498950
+    m_Key: palette.have
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498951
+    m_Key: palette.work
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498952
+    m_Key: palette.run_fatigue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498953
+    m_Key: palette.run_rest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498954
+    m_Key: palette.blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498955
+    m_Key: palette.blocked_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498956
+    m_Key: plan.slot_forced_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498957
+    m_Key: plan.placing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498958
+    m_Key: plan.costs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498959
+    m_Key: plan.card_chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498960
+    m_Key: plan.purify_gain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498961
+    m_Key: plan.short_maybe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498962
+    m_Key: plan.short_change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498963
+    m_Key: plan.short_day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498964
+    m_Key: plan.short_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498965
+    m_Key: plan.alert.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498966
+    m_Key: plan.alert.less
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498967
+    m_Key: plan.alert.low_hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070636498968
+    m_Key: plan.alert.low_hp.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693248
+    m_Key: plan.alert.food_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693249
+    m_Key: plan.alert.water_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693250
+    m_Key: plan.alert.supply.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693251
+    m_Key: plan.alert.garden.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693252
+    m_Key: plan.alert.purify.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693253
+    m_Key: plan.alert.supply.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693254
+    m_Key: plan.alert.now_tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693255
+    m_Key: plan.alert.generator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693256
+    m_Key: plan.alert.purifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693257
+    m_Key: plan.alert.sprinkler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693258
+    m_Key: plan.alert.scarecrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693259
+    m_Key: plan.alert.breached
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693260
+    m_Key: plan.alert.injured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693261
+    m_Key: plan.alert.raid_high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693262
+    m_Key: plan.alert.ill_FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693263
+    m_Key: plan.alert.ill_FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693264
+    m_Key: plan.alert.ill_ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693265
+    m_Key: plan.alert.ill_severe_FOOD_POISON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693266
+    m_Key: plan.alert.ill_severe_FLU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693267
+    m_Key: plan.alert.ill_severe_ACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693268
+    m_Key: plan.alert.ill_omen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693269
+    m_Key: plan.alert.ill_npc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693270
+    m_Key: plan.alert.ill_npc_severe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693271
+    m_Key: warn.HighIntensityWeek.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693272
+    m_Key: warn.NotEnoughResources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693273
+    m_Key: teacher.why.rest_weak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12695070640693274
+    m_Key: plan.edit_not_unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12696574319648768
+    m_Key: palette.loot_sure
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

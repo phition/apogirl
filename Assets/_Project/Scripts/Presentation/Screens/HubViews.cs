@@ -443,30 +443,47 @@ namespace ApoGirl.Presentation.Screens
         }
     }
 
-    /// <summary>우측 행동 팔레트: 카테고리 탭 + 행동 카드(미리보기).</summary>
+    /// <summary>
+    /// 행동 카드 목록 (Docs/PLAN_BOARD_REVIEW.md P2): "지금" 탭(살필 것에 도움이 되는 행동 + 지난주에 한 행동) + 분류 탭.
+    /// 카드는 두 줄(이름·확률 / 피로·스트레스·드는 것)이고, 설명·성장은 마우스를 올리면 오른쪽 설명 칸에 나온다.
+    /// </summary>
     internal sealed class PaletteView
     {
         private static readonly ActionCategory[] Tabs =
         {
-            ActionCategory.Education, ActionCategory.Survival, ActionCategory.Rest, ActionCategory.Daily, ActionCategory.Expedition,
-            ActionCategory.Craft,
+            ActionCategory.Education, ActionCategory.Survival, ActionCategory.Daily, ActionCategory.Expedition, ActionCategory.Craft,
         };
+
+        private const string NowTab = "tab-Now";
 
         private readonly GameSession _session;
         private readonly VisualElement _tabs;
         private readonly ScrollView _list;
         private ActionCategory _category = ActionCategory.Education;
 
+        /// <summary>"지금" 탭을 보고 있다 (처음에는 이 탭, 권할 것이 없으면 교육 탭).</summary>
+        private bool _now = true;
+        private bool _tabPicked;
+
+        /// <summary>제작 탭: 지금은 못 만드는 것도 펼쳐 본다.</summary>
+        private bool _showBlocked;
+
         public PaletteView(VisualElement root, GameSession session)
         {
             _session = session;
             _tabs = root.Q("palette-tabs");
             _list = root.Q<ScrollView>("palette-list");
+            var now = new Button(ShowNow) { text = Loc.T("palette.now"), name = NowTab };
+            now.AddToClassList("tab");
+            StoryArt.SetIcon(now, StoryArt.Icon("menu.plan"), 18f);
+            _tabs.Add(now);
             foreach (var category in Tabs)
             {
                 var tab = new Button(() =>
                 {
                     _category = category;
+                    _now = false;
+                    _tabPicked = true;
                     Refresh();
                 }) { text = Loc.T("cat." + category), name = "tab-" + category };
                 tab.AddToClassList("tab");
@@ -478,6 +495,39 @@ namespace ApoGirl.Presentation.Screens
         }
 
         public string SelectedActionId { get; private set; } = "";
+
+        /// <summary>카드를 들고 있다 (칸을 누르면 놓인다, 우클릭·Esc로 내려놓는다).</summary>
+        public bool Holding => !string.IsNullOrEmpty(SelectedActionId);
+
+        /// <summary>든 카드가 바뀌었다 (들기·내려놓기).</summary>
+        public Action SelectionChanged { get; set; }
+
+        /// <summary>마우스를 올린 카드의 행동 (나가면 null).</summary>
+        public Action<string> CardHovered { get; set; }
+
+        /// <summary>"지금" 탭에 보일 것 (허브가 살필 것과 함께 센다).</summary>
+        public Func<PlanNow> NowActions { get; set; }
+
+        public void ShowNow()
+        {
+            _now = true;
+            _tabPicked = true;
+            Refresh();
+        }
+
+        /// <summary>든 카드를 내려놓는다. 들고 있던 것이 없으면 false.</summary>
+        public bool Drop()
+        {
+            if (!Holding)
+            {
+                return false;
+            }
+
+            SelectedActionId = "";
+            Refresh();
+            SelectionChanged?.Invoke();
+            return true;
+        }
 
         /// <summary>제작 탭 머리의 "설계도" 단추 (제작 P7, CraftTreeView).</summary>
         public Action OpenTree { get; set; }
@@ -499,13 +549,20 @@ namespace ApoGirl.Presentation.Screens
         /// <summary>행동을 고른 상태로 (단면도에서 방의 행동을 눌렀을 때). 그 행동의 분류 탭으로 옮긴다.</summary>
         public void Select(string actionId)
         {
-            if (_session.Definitions.TryGetAction(actionId, out var action) && Array.IndexOf(Tabs, action.Category) >= 0)
+            if (_session.Definitions.TryGetAction(actionId, out var action))
             {
-                _category = action.Category;
+                // 휴식은 일상 탭에 함께 있다
+                var category = action.Category == ActionCategory.Rest ? ActionCategory.Daily : action.Category;
+                if (Array.IndexOf(Tabs, category) >= 0)
+                {
+                    _category = category;
+                    _now = false;
+                }
             }
 
             SelectedActionId = actionId;
             Refresh();
+            SelectionChanged?.Invoke();
         }
 
         public void Refresh()
@@ -517,14 +574,33 @@ namespace ApoGirl.Presentation.Screens
                 _category = ActionCategory.Education;
             }
 
+            var now = _now ? NowActions?.Invoke() : null;
+            if (_now && !_tabPicked && (now == null || now.IsEmpty))
+            {
+                _now = false;   // 처음부터 권할 것이 없으면 교육 탭으로
+            }
+
+            _tabs.Q(NowTab).EnableInClassList("selected", _now);
             foreach (var category in Tabs)
             {
                 var tab = _tabs.Q("tab-" + category);
-                tab.EnableInClassList("selected", category == _category);
+                tab.EnableInClassList("selected", !_now && category == _category);
                 tab.style.display = category != ActionCategory.Craft || craftOpen ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
             _list.Clear();
+            if (_now)
+            {
+                Section("palette.now_suggested", now?.Suggested);
+                Section("palette.now_recent", now?.Recent);
+                if (now == null || now.IsEmpty)
+                {
+                    _list.Add(Line(Loc.T("palette.now_empty"), "palette-section"));
+                }
+
+                return;
+            }
+
             if (_category == ActionCategory.Craft && OpenTree != null)
             {
                 var tree = new Button(() => OpenTree()) { text = Loc.T("craft.tree.open_button") };
@@ -532,7 +608,11 @@ namespace ApoGirl.Presentation.Screens
                 _list.Add(tree);
             }
 
-            foreach (var action in _session.ActionsIn(_category))
+            var actions = _category == ActionCategory.Daily
+                ? _session.ActionsIn(ActionCategory.Rest).Concat(_session.ActionsIn(ActionCategory.Daily))
+                : _session.ActionsIn(_category);
+            var blocked = new List<ActionDef>();
+            foreach (var action in actions)
             {
                 if (!_session.IsUnlocked(action))
                 {
@@ -545,7 +625,55 @@ namespace ApoGirl.Presentation.Screens
                     continue;
                 }
 
+                // 제작: 재료가 없거나 이미 있어서 못 만드는 것은 아래에 접어 둔다 (들고 있는 카드는 그대로 보인다)
+                if (_category == ActionCategory.Craft && !IsSelected(action) && !_session.Preview(action.Id).Affordable)
+                {
+                    blocked.Add(action);
+                    continue;
+                }
+
                 _list.Add(BuildCard(action));
+            }
+
+            if (blocked.Count == 0)
+            {
+                return;
+            }
+
+            var fold = new Button(() =>
+            {
+                _showBlocked = !_showBlocked;
+                Refresh();
+            }) { text = Loc.F(_showBlocked ? "palette.blocked_open" : "palette.blocked", blocked.Count), name = "palette-blocked" };
+            fold.AddToClassList("palette-fold");
+            _list.Add(fold);
+            if (_showBlocked)
+            {
+                foreach (var action in blocked)
+                {
+                    _list.Add(BuildCard(action));
+                }
+            }
+        }
+
+        /// <summary>"지금" 탭의 한 묶음: 머리글 + 카드 (없으면 아무것도).</summary>
+        private void Section(string titleKey, List<string> ids)
+        {
+            if (ids == null || ids.Count == 0)
+            {
+                return;
+            }
+
+            _list.Add(Line(Loc.T(titleKey), "palette-section"));
+            foreach (var id in ids)
+            {
+                if (!_session.Definitions.TryGetAction(id, out var action))
+                {
+                    continue;
+                }
+
+                // 지역 카드는 낮 탐험을 대표로 (낮·밤 색도 그때 정해진다)
+                _list.Add(BuildCard(IsLocationRun(action) ? Sibling(action, DayPhase.Day) ?? action : action));
             }
         }
 
@@ -607,8 +735,11 @@ namespace ApoGirl.Presentation.Screens
 
                 SelectedActionId = IsSelected(action) ? "" : action.Id;
                 Refresh();
-            });
+                SelectionChanged?.Invoke();
+            }) { name = "card-" + action.Id };
             card.AddToClassList("action-card");
+            card.RegisterCallback<PointerEnterEvent>(_ => CardHovered?.Invoke(action.Id));
+            card.RegisterCallback<PointerLeaveEvent>(_ => CardHovered?.Invoke(null));
             var locationRun = IsLocationRun(action);
             BindDrag(card, action, locationRun);
             var night = locationRun ? Sibling(action, DayPhase.Night) : null;
@@ -617,16 +748,16 @@ namespace ApoGirl.Presentation.Screens
             PlanLook.Phase(card, tag);
 
             // 거점 행동 아이콘 (P4 제작품 그림)
-            PlanLook.Icon(card, StoryArt.Icon("act." + action.Id), 40f);
+            PlanLook.Icon(card, StoryArt.Icon("act." + action.Id), CardIcon);
             card.EnableInClassList("selected", IsSelected(action));
             card.EnableInClassList("unaffordable", !preview.Affordable);
 
             if (locationRun)
             {
-                // 지역 카드: 이름은 지역만 (낮·밤은 카드 색으로), 그 아래 그 지역에서 얻을 수 있는 물자
+                // 지역 카드: 이름은 지역만 (낮·밤은 카드 색으로) + 피로와 쉬어야 할 칸, 아래 줄은 그 지역에서 얻을 수 있는 물자
                 var nameKey = "palette.exp." + action.LocationId;
                 var name = Loc.T(nameKey);
-                card.Add(Line(name == nameKey ? Loc.Action(action.Id) : name, "action-name"));
+                card.Add(Row(name == nameKey ? Loc.Action(action.Id) : name, PlanText.RunFatigue(_session, action.LocationId, day != null, night != null)));
                 var loot = LootRow(action.LocationId, day != null, night != null);
                 if (loot != null)
                 {
@@ -636,48 +767,55 @@ namespace ApoGirl.Presentation.Screens
                 return card;
             }
 
-            card.Add(Line(Loc.Action(action.Id), "action-name"));
             if (preview.IsExpedition)
             {
-                var key = preview.ExpeditionTime == ExpeditionTime.Day ? "palette.expedition_day" : "palette.expedition_night";
-                card.Add(Line(Loc.T(key), "action-info"));
+                card.Add(Row(Loc.Action(action.Id), ""));
+                card.Add(Line(Loc.T(preview.ExpeditionTime == ExpeditionTime.Day ? "palette.expedition_day" : "palette.expedition_night"), "action-info"));
                 return card;
             }
 
-            var chance = preview.HasCheck
-                ? Loc.F("palette.chance", Math.Round(preview.SuccessChance * 100))
-                : Loc.T("palette.no_check");
-            if (!preview.Affordable)
+            // 첫 줄: 이름 | 확률 (제작이면 칸 수까지), 둘째 줄: 피로·스트레스 | 드는 것과 가진 양
+            var chance = preview.HasCheck && preview.Affordable ? Loc.F("palette.chance", Math.Round(preview.SuccessChance * 100)) : "";
+            if (action.IsCraft && action.Craft.Work >= 2)
             {
-                chance = Loc.T("palette.unaffordable");
+                chance = (chance.Length > 0 ? chance + " · " : "") + Loc.F("palette.work", action.Craft.Work);
             }
 
-            card.Add(Line(chance + "  ·  " + Loc.F("palette.cost", UiText.Signed(preview.FatigueNet), UiText.Signed(preview.StressNet)), "action-info"));
-
-            if (action.IsCraft)
+            card.Add(Row(Loc.Action(action.Id), chance));
+            var cost = PlanText.CardCost(action, preview, _session, out var isShort);
+            if (cost.Length == 0 && !preview.Affordable)
             {
-                // 제작: 재료·칸 수·못 하는 까닭, 그리고 아직 열리지 않은 다음 단계
-                var craftLine = CraftUi.CardLine(action, preview, _session);
-                if (craftLine.Length > 0)
-                {
-                    card.Add(Line(craftLine, "action-info"));
-                }
-
-                var next = CraftUi.NextLine(action, _session);
-                if (next != null)
-                {
-                    card.Add(Line(next, "action-gains"));
-                }
+                cost = Loc.T("palette.unaffordable");
+                isShort = true;
             }
 
-            var gains = preview.ExpectedGains.Where(g => g.Amount != 0)
-                .Select(g => UiText.Stat(g.Stat) + " " + UiText.Signed(g.Amount)).ToList();
-            if (gains.Count > 0)
-            {
-                card.Add(Line(Loc.F("palette.gains", string.Join("  ", gains)), "action-gains"));
-            }
-
+            var info = new VisualElement { pickingMode = PickingMode.Ignore };
+            info.AddToClassList("action-row");
+            info.Add(Line(Loc.F("palette.cost", UiText.Signed(preview.FatigueNet), UiText.Signed(preview.StressNet)), "action-info"));
+            var costLine = Line(cost, "action-info");
+            costLine.AddToClassList("action-cost");
+            costLine.EnableInClassList("short", isShort);
+            info.Add(costLine);
+            card.Add(info);
             return card;
+        }
+
+        private const float CardIcon = 34f;
+
+        /// <summary>카드 첫 줄: 왼쪽 이름, 오른쪽 짧은 정보.</summary>
+        private static VisualElement Row(string name, string right)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList("action-row");
+            row.Add(Line(name, "action-name"));
+            if (!string.IsNullOrEmpty(right))
+            {
+                var label = Line(right, "action-info");
+                label.AddToClassList("action-chance");
+                row.Add(label);
+            }
+
+            return row;
         }
 
         /// <summary>
@@ -691,14 +829,7 @@ namespace ApoGirl.Presentation.Screens
                 return null;
             }
 
-            var ranges = new List<ResourceRange>();
-            if (dayOpen) ranges.AddRange(model.Day.Resources);
-            if (nightOpen) ranges.AddRange(model.Night.Resources);
-            var resources = ranges.Where(r => r.Max > 0)
-                .GroupBy(r => r.Resource)
-                .Select(g => (Resource: g.Key, Max: g.Max(r => r.Max), Sure: g.Any(r => r.Min > 0)))
-                .OrderByDescending(r => r.Max)
-                .ToList();
+            var resources = PlanText.Loot(model, dayOpen, nightOpen);
             if (resources.Count == 0)
             {
                 return null;
@@ -706,19 +837,22 @@ namespace ApoGirl.Presentation.Screens
 
             var row = new VisualElement();
             row.AddToClassList("action-loot");
-            row.Add(Line(Loc.T("palette.loot"), "action-loot-head"));
             foreach (var (resource, _, sure) in resources)
             {
-                // 괄호 설명은 칩에서 뺀다 (빗물(정수 필요) → 빗물)
-                var resourceName = UiText.Resource(resource);
-                var paren = resourceName.IndexOf('(');
-                var chip = Line(paren > 0 ? resourceName.Substring(0, paren) : resourceName, "loot-chip");
+                var chip = Line(PlanText.Resource(resource), "loot-chip");
                 StoryArt.SetIcon(chip, StoryArt.Icon("res." + resource), 18f);
                 chip.EnableInClassList("rare", !sure);
-                chip.tooltip = sure ? "" : Loc.T("palette.loot_rare");
                 row.Add(chip);
             }
 
+            // 줄 끝에서 반쯤 잘린 이름표는 감춘다 (전부는 카드에 마우스를 올리면 설명 칸에)
+            row.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                foreach (var chip in row.Children())
+                {
+                    chip.style.visibility = chip.layout.xMax > row.layout.width + 1f ? Visibility.Hidden : StyleKeyword.Null;
+                }
+            });
             return row;
         }
 
@@ -832,12 +966,17 @@ namespace ApoGirl.Presentation.Screens
         private int _dropTarget = -1;
         private string[][] _dropIds;
         private VisualElement _dragGhost;
+        private readonly VisualElement[] _foodMarks = new VisualElement[CalendarState.DaysPerWeek + 1];
+        private readonly VisualElement[] _waterMarks = new VisualElement[CalendarState.DaysPerWeek + 1];
 
         /// <summary>빈손으로 찬 칸을 누르면 그 행동을 팔레트에서 고른다 (스포이트).</summary>
         public Action<string> Picked;
 
         /// <summary>마우스가 올라간 칸 (-1 = 나감).</summary>
         public Action<int> Hovered;
+
+        /// <summary>든(끄는) 카드를 이 칸에 놓으면 (칸, 놓일 행동 — 그 시간대에 안 열린 지역 탐험이면 null).</summary>
+        public Action<int, string> Placing;
 
         /// <summary>놓으면 바뀔 계획 (흐름 띠 유령 비교, null = 끔).</summary>
         public Action<IList<string>> GhostChanged;
@@ -863,6 +1002,8 @@ namespace ApoGirl.Presentation.Screens
                 var label = new Label();
                 label.AddToClassList("planner-day");
                 PlanLook.Weekday(label, day, session.Definitions.Balance);
+                _foodMarks[day] = DayMark(label, "res.Food", "food");
+                _waterMarks[day] = DayMark(label, "res.Water", "water");
                 header.Add(label);
             }
 
@@ -968,6 +1109,47 @@ namespace ApoGirl.Presentation.Screens
                 _pins[i].EnableInClassList("on", pinned);
                 _pins[i].style.display = planning && !slot.Locked ? DisplayStyle.Flex : DisplayStyle.None;
                 cell.SetEnabled(planning);
+            }
+
+            MarkHeld();
+        }
+
+        private static VisualElement DayMark(VisualElement parent, string icon, string side)
+        {
+            var mark = new VisualElement { pickingMode = PickingMode.Ignore };
+            mark.AddToClassList("day-mark");
+            mark.AddToClassList(side);
+            mark.AddToClassList("hidden");
+            StoryArt.SetContain(mark, StoryArt.Icon(icon));
+            parent.Add(mark);
+            return mark;
+        }
+
+        /// <summary>요일 줄에 식량·물이 바닥나는 날을 표시한다 (0 = 이번 주는 버틴다).</summary>
+        public void ShowShortDays(int foodDay, int waterDay)
+        {
+            for (var day = 1; day <= CalendarState.DaysPerWeek; day++)
+            {
+                _foodMarks[day].EnableInClassList("hidden", day != foodDay);
+                _waterMarks[day].EnableInClassList("hidden", day != waterDay);
+            }
+        }
+
+        /// <summary>카드를 들고 있으면 놓을 수 있는 칸을 밝히고 못 놓는 칸은 흐리게 (끄는 동안과 같은 모양).</summary>
+        public void MarkHeld()
+        {
+            if (_dragging)
+            {
+                return;
+            }
+
+            for (var i = 0; i < _cells.Length; i++)
+            {
+                var id = _session.IsPlanning ? _selectedAction(CalendarRules.PhaseOf(i)) : "";
+                var holding = id == null || id.Length > 0;
+                var fits = holding && id != null && _session.PreviewIds(-1, i, id) != null;
+                _cells[i].EnableInClassList("drop-ok", fits);
+                _cells[i].EnableInClassList("drop-bad", holding && !fits && !_session.State.Plan.Slots[i].Locked);
             }
         }
 
@@ -1289,8 +1471,22 @@ namespace ApoGirl.Presentation.Screens
                 if (_dropTarget >= 0) _cells[_dropTarget].RemoveFromClassList("drop-target");
                 _dropTarget = target;
                 if (target >= 0) _cells[target].AddToClassList("drop-target");
-                GhostChanged?.Invoke(target >= 0 ? _dropIds[target] : null);
+                ShowPlacing(target, target >= 0 ? _cardAction(CalendarRules.PhaseOf(target)) : "", target >= 0 ? _dropIds[target] : null);
             }
+        }
+
+        /// <summary>그 칸에 놓으면 어떻게 되는지 알린다 (칸 밖이면 -1).</summary>
+        private void ShowPlacing(int slot, string actionId, IList<string> ids)
+        {
+            if (slot < 0 || actionId == "" || _session.State.Plan.Slots[slot].ActionId == actionId)
+            {
+                Hovered?.Invoke(slot);
+                GhostChanged?.Invoke(null);
+                return;
+            }
+
+            Placing?.Invoke(slot, actionId);
+            GhostChanged?.Invoke(ids);
         }
 
         /// <summary>카드를 놓았다. 칸 위였으면 그 칸에 넣고 true (못 넣으면 까닭을 알린다).</summary>
@@ -1356,6 +1552,8 @@ namespace ApoGirl.Presentation.Screens
             }
 
             GhostChanged?.Invoke(null);
+            Hovered?.Invoke(-1);
+            MarkHeld();
         }
 
         private void OnEnter(int index)
@@ -1365,14 +1563,9 @@ namespace ApoGirl.Presentation.Screens
                 return;
             }
 
-            Hovered?.Invoke(index);
-
-            // 고른 행동이 있으면 놓았을 때의 흐름을 미리 보여 준다
-            var actionId = _session.IsPlanning ? _selectedAction(CalendarRules.PhaseOf(index)) : null;
-            if (!string.IsNullOrEmpty(actionId) && _session.State.Plan.Slots[index].ActionId != actionId)
-            {
-                GhostChanged?.Invoke(_session.PreviewIds(-1, index, actionId));
-            }
+            // 든 카드가 있으면 놓았을 때를, 없으면 지금 이 칸을 보여 준다
+            var actionId = _session.IsPlanning ? _selectedAction(CalendarRules.PhaseOf(index)) : "";
+            ShowPlacing(index, actionId, string.IsNullOrEmpty(actionId) ? null : _session.PreviewIds(-1, index, actionId));
         }
 
         private void OnLeave(int index)
@@ -1418,6 +1611,7 @@ namespace ApoGirl.Presentation.Screens
             }
 
             Report(placed, index);
+            OnEnter(index);   // 놓은 뒤에는 이 칸의 설명으로
         }
 
         private void OnClear(int index)
@@ -1425,27 +1619,16 @@ namespace ApoGirl.Presentation.Screens
             if (_session.IsPlanning)
             {
                 Report(_session.ClearSlot(index), index);
+                OnEnter(index);
             }
         }
 
         private void Report(PlanEditResult result, int index)
         {
-            switch (result)
+            var text = PlanText.Refusal(_session, result, index, "");
+            if (text.Length > 0)
             {
-                case PlanEditResult.Locked:
-                    // 제작이 미리 잠근 칸이면 푸는 법을 알려 준다
-                    var craftLocked = _session.HasGame && index < _session.State.Plan.Slots.Count && _session.State.Plan.Slots[index].CraftLocked;
-                    _notify(Loc.T(craftLocked ? "plan.edit_craft_locked" : "plan.edit_locked"));
-                    break;
-                case PlanEditResult.CraftNoRoom:
-                    _notify(Loc.T("plan.edit_craft_no_room"));
-                    break;
-                case PlanEditResult.WrongSlot:
-                    _notify(Loc.T("plan.edit_wrong_slot"));
-                    break;
-                case PlanEditResult.WeeklyLimit:
-                    _notify(Loc.T("plan.edit_weekly_limit"));
-                    break;
+                _notify(text);
             }
         }
 
@@ -1475,48 +1658,55 @@ namespace ApoGirl.Presentation.Screens
             _detail = root.Q<Label>("slot-detail");
         }
 
+        private void SetDetail(List<string> lines)
+        {
+            _detail.text = string.Join("\n", lines.Where(l => !string.IsNullOrEmpty(l)));
+            _detail.AddToClassList("on");
+        }
+
+        /// <summary>설명 칸을 안내 한 줄로 되돌린다.</summary>
+        public void ShowHint()
+        {
+            _detail.text = _session.IsPlanning ? Loc.T("plan.slot_hint") : "";
+            _detail.RemoveFromClassList("on");
+        }
+
+        /// <summary>글을 그대로 보여 준다 (살필 것 꼬리표).</summary>
+        public void ShowText(string text) => SetDetail(new List<string> { text });
+
         /// <summary>칸 설명 (Docs/TEACHER_PLAN_PROPOSAL.md 6.3 칸 꼬리표): 무엇·왜(선생님)·예상 피로·스트레스·능력치. -1이면 안내 한 줄.</summary>
-        public void ShowSlot(int slot, WeekProjection projection)
+        public void ShowSlot(int slot, WeekProjection projection, PlanSupply supply)
         {
             if (!_session.IsPlanning || slot < 0 || projection == null)
             {
-                _detail.text = _session.IsPlanning ? Loc.T("plan.slot_hint") : "";
-                _detail.RemoveFromClassList("on");
+                ShowHint();
                 return;
             }
 
             var balance = _session.Definitions.Balance;
             var planned = _session.State.Plan.Slots[slot];
-            var p = projection.Slots[slot];
-            var beforeFatigue = slot == 0 ? projection.StartFatigue : projection.Slots[slot - 1].Fatigue;
-            var beforeStress = slot == 0 ? projection.StartStress : projection.Slots[slot - 1].Stress;
             var lines = new List<string>
             {
-                Loc.F("plan.slot_title", Loc.T("weekday." + CalendarRules.Weekday(CalendarRules.DayOf(slot), balance)), UiText.Phase(CalendarRules.PhaseOf(slot)),
-                    string.IsNullOrEmpty(planned.ActionId) ? Loc.T("plan.slot_empty_rest") : Loc.Action(planned.ActionId)),
+                "<b>" + Loc.F("plan.slot_title", PlanText.Weekday(CalendarRules.DayOf(slot), balance), UiText.Phase(CalendarRules.PhaseOf(slot)),
+                    string.IsNullOrEmpty(planned.ActionId) ? Loc.T("plan.slot_empty_rest") : Loc.Action(planned.ActionId)) + "</b>",
             };
             if (planned.Locked)
             {
-                lines.Add(Loc.T("plan.slot_locked"));
+                lines.Add(Loc.T(planned.ForcedRest ? "plan.slot_forced_locked" : "plan.slot_locked"));
             }
             else if (planned.ForcedRest)
             {
                 lines.Add(Loc.T("plan.slot_forced"));
             }
 
+            lines.Add(PlanText.Short(supply?.Slots[slot]));
+            lines.AddRange(FlowLines(slot, projection));
+
             // 행동 설명 (있을 때만): 칸에는 이름만 쓰고 설명은 여기에
-            var about = string.IsNullOrEmpty(planned.ActionId) ? null : Loc.Lookup(Loc.ActionTable, planned.ActionId + ".desc");
-            if (!string.IsNullOrEmpty(about))
-            {
-                lines.Add(about);
-            }
+            lines.Add(string.IsNullOrEmpty(planned.ActionId) ? null : Loc.Lookup(Loc.ActionTable, planned.ActionId + ".desc"));
 
             // 제작: 만든 것이 무슨 일을 하는지 (착수 칸·"제작 중" 칸 모두)
-            var effect = CraftUi.EffectLine(CraftUi.RecipeAt(_session, slot), _session);
-            if (!string.IsNullOrEmpty(effect))
-            {
-                lines.Add(effect);
-            }
+            lines.Add(CraftUi.EffectLine(CraftUi.RecipeAt(_session, slot), _session));
 
             var reason = _session.IsTeacherSlot(slot) ? _session.TeacherReason(slot) : null;
             if (reason != null)
@@ -1524,22 +1714,132 @@ namespace ApoGirl.Presentation.Screens
                 lines.Add(Loc.F("plan.slot_teacher", TeacherText.Note(reason, balance)));
             }
 
-            // 이 칸의 판정 확률: 앞 칸들에서 쌓인 피로·스트레스로 (팔레트 카드는 지금 상태 기준)
-            if (p.Chance >= 0f)
+            SetDetail(lines);
+        }
+
+        /// <summary>
+        /// 든 카드를 이 칸에 놓으면 (Docs/PLAN_BOARD_REVIEW.md P3): 확률·피로·스트레스·재료와 바닥나는 날이 어떻게 바뀌는지.
+        /// 못 놓는 칸이면 그 까닭.
+        /// </summary>
+        public void ShowPlacing(int slot, string actionId, string heldName, PlanSupply before)
+        {
+            var balance = _session.Definitions.Balance;
+            var lines = new List<string>
             {
-                lines.Add(Loc.F("plan.slot_chance", Math.Round(p.Chance * 100f), Math.Round(p.GreatChance * 100f)));
+                "<b>" + Loc.F("plan.placing", PlanText.Weekday(CalendarRules.DayOf(slot), balance), UiText.Phase(CalendarRules.PhaseOf(slot)),
+                    actionId == null ? heldName : Loc.Action(actionId)) + "</b>",
+            };
+            string[] ids = null;
+            var result = actionId == null ? PlanEditResult.NotUnlocked : _session.TryPlace(-1, slot, actionId, out ids);
+            if (ids == null)
+            {
+                lines.Add(PlanText.Refusal(_session, result, slot, actionId));
+                SetDetail(lines);
+                return;
             }
 
-            lines.Add(Loc.F(p.Uncertain ? "plan.slot_flow_rough" : "plan.slot_flow", beforeFatigue, p.Fatigue, beforeStress, p.Stress, p.SleepDebt));
-            var gains = Enumerable.Range(0, WeekForecast.StatCount).Where(s => p.Gains[s] >= 0.05f)
-                .Select(s => UiText.Stat((StatType)s) + " +" + p.Gains[s].ToString("0.#")).ToList();
+            var after = _session.Supply(ids);
+            var supply = after.Slots[slot];
+            lines.Add(PlanText.Short(supply));
+            lines.AddRange(FlowLines(slot, _session.Projection(ids)));
+            if (_session.Definitions.TryGetAction(actionId, out var action))
+            {
+                lines.Add(PlanText.CostLine(action, _session.Preview(actionId), _session.State));
+                if (action.IsExpedition)
+                {
+                    lines.Add(Loc.T(action.ExpeditionTime == ExpeditionTime.Night ? "palette.expedition_night" : "palette.expedition_day"));
+                }
+            }
+
+            if (supply.WaterMade > 0)
+            {
+                lines.Add(Loc.F("plan.purify_gain", supply.RawUsed, supply.WaterMade));
+            }
+
+            if (before != null)
+            {
+                lines.Add(PlanText.ShortDayChange("res.Food", before.Food, after.Food, balance));
+                lines.Add(PlanText.ShortDayChange("res.Water", before.Water, after.Water, balance));
+            }
+
+            SetDetail(lines);
+        }
+
+        /// <summary>카드 설명: 카드에서 뺀 설명·성장·가진 양을 여기에 (Docs/PLAN_BOARD_REVIEW.md 결정 3).</summary>
+        public void ShowAction(string actionId, string name)
+        {
+            if (!_session.IsPlanning || string.IsNullOrEmpty(actionId) || !_session.Definitions.TryGetAction(actionId, out var action))
+            {
+                ShowHint();
+                return;
+            }
+
+            var preview = _session.Preview(actionId);
+            var lines = new List<string> { "<b>" + name + "</b>", Loc.Lookup(Loc.ActionTable, actionId + ".desc") };
+            if (action.IsExpedition)
+            {
+                lines.Add(Loc.T(string.IsNullOrEmpty(action.LocationId)
+                    ? action.ExpeditionTime == ExpeditionTime.Night ? "palette.expedition_night" : "palette.expedition_day"
+                    : "palette.run_rest"));
+                if (_session.Definitions.TryGetExpeditionModel(action.LocationId ?? "", out var model))
+                {
+                    var loot = PlanText.Loot(model, true, true);
+                    var sure = loot.Where(l => l.Sure).Select(l => PlanText.Resource(l.Resource)).ToList();
+                    var rare = loot.Where(l => !l.Sure).Select(l => PlanText.Resource(l.Resource)).ToList();
+                    if (sure.Count > 0) lines.Add(Loc.F("palette.loot_sure", string.Join(" · ", sure)));
+                    if (rare.Count > 0) lines.Add(Loc.F("palette.loot_rare", string.Join(" · ", rare)));
+                }
+
+                SetDetail(lines);
+                return;
+            }
+
+            if (action.IsCraft)
+            {
+                lines.Add(CraftUi.EffectLine(action, _session));
+            }
+
+            if (preview.Affordable)
+            {
+                lines.Add(preview.HasCheck
+                    ? Loc.F("plan.card_chance", Math.Round(preview.SuccessChance * 100f), Math.Round(preview.GreatSuccessChance * 100f))
+                    : Loc.T("palette.no_check"));
+            }
+
+            lines.Add(PlanText.CostLine(action, preview, _session.State));
+            var gains = preview.ExpectedGains.Where(g => g.Amount != 0).Select(g => UiText.Stat(g.Stat) + " " + UiText.Signed(g.Amount)).ToList();
             if (gains.Count > 0)
             {
-                lines.Add(string.Join(" · ", gains));
+                lines.Add(Loc.F("palette.gains", string.Join("  ", gains)));
             }
 
-            _detail.text = string.Join("\n", lines);
-            _detail.AddToClassList("on");
+            if (action.IsCraft)
+            {
+                if (action.Craft.Work >= 2)
+                {
+                    lines.Add(Loc.T("craft.work." + action.Craft.Work));
+                }
+
+                lines.Add(CraftUi.NextLine(action, _session));
+            }
+
+            SetDetail(lines);
+        }
+
+        /// <summary>이 칸의 판정 확률(앞 칸들에서 쌓인 피로·스트레스로)·피로·스트레스·성장.</summary>
+        private static IEnumerable<string> FlowLines(int slot, WeekProjection projection)
+        {
+            var p = projection.Slots[slot];
+            var beforeFatigue = slot == 0 ? projection.StartFatigue : projection.Slots[slot - 1].Fatigue;
+            var beforeStress = slot == 0 ? projection.StartStress : projection.Slots[slot - 1].Stress;
+            if (p.Chance >= 0f)
+            {
+                yield return Loc.F("plan.slot_chance", Math.Round(p.Chance * 100f), Math.Round(p.GreatChance * 100f));
+            }
+
+            yield return Loc.F(p.Uncertain ? "plan.slot_flow_rough" : "plan.slot_flow", beforeFatigue, p.Fatigue, beforeStress, p.Stress, p.SleepDebt);
+            yield return string.Join(" · ", Enumerable.Range(0, WeekForecast.StatCount).Where(s => p.Gains[s] >= 0.05f)
+                .Select(s => UiText.Stat((StatType)s) + " +" + p.Gains[s].ToString("0.#")));
         }
 
         private void RefreshMemo()
@@ -1593,7 +1893,7 @@ namespace ApoGirl.Presentation.Screens
             var warnings = _session.Warnings();
             foreach (var warning in warnings)
             {
-                var label = new Label("※ " + UiText.Warning(warning));
+                var label = new Label("※ " + UiText.Warning(warning, _session.Definitions.Balance));
                 label.AddToClassList("warning");
                 _warnings.Add(label);
                 if (warning.SlotIndex >= 0)

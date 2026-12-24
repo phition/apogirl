@@ -66,6 +66,28 @@ namespace ApoGirl.Core.Rules
             return copy;
         }
 
+        /// <summary>정수 한 번의 기대값: 쓸 빗물과 얻을 물 (판정 확률로 평균, 설비 보정은 Adjust와 같다). 상태를 바꾸지 않는다.</summary>
+        public static void Expect(GameState state, BalanceConfig balance, ActionDef action, int raw, bool boil, float chance, float greatChance,
+            out int rawUsed, out int water)
+        {
+            var limit = action.OnSuccess.PurifyWater;
+            if (boil)
+            {
+                limit = Math.Max(limit, balance.BoilStationPurify);
+            }
+
+            var failRate = action.OnFailure?.PurifyRate ?? 0f;
+            if (IsPurify(action, balance) && state.Flags.Contains(FlagSandFilter))
+            {
+                failRate = Math.Max(failRate, balance.SandFilterFailRate);
+            }
+
+            var greatRate = action.OnGreatSuccess != null && action.OnGreatSuccess.PurifyWater > 0 ? action.OnGreatSuccess.PurifyRate : action.OnSuccess.PurifyRate;
+            var rate = (chance - greatChance) * action.OnSuccess.PurifyRate + greatChance * greatRate + (1f - chance) * failRate;
+            rawUsed = Math.Min(limit, Math.Max(0, raw));
+            water = (int)Math.Round(rawUsed * rate, MidpointRounding.AwayFromZero);
+        }
+
         /// <summary>주간 정산: 모래 필터가 빗물 몇을 저절로 거른다. 거른 식수 양.</summary>
         public static int ApplyWeeklyFilter(GameState state, BalanceConfig balance, StateDelta delta)
         {
