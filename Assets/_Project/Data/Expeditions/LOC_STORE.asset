@@ -21,8 +21,8 @@ MonoBehaviour:
         Min: 1
         Max: 3
       - Resource: 0
-        Min: 12
-        Max: 24
+        Min: 8
+        Max: 10
       - Resource: 1
         Min: 9
         Max: 16
@@ -47,8 +47,8 @@ MonoBehaviour:
         Min: 1
         Max: 3
       - Resource: 0
-        Min: 15
-        Max: 30
+        Min: 6
+        Max: 12
       - Resource: 1
         Min: 14
         Max: 23
