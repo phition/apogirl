@@ -6,6 +6,7 @@ using System.Text;
 using ApoGirl.Core.Rules;
 using ApoGirl.Presentation.Dialogue;
 using ApoGirl.Presentation.Text;
+using ApoGirl.Systems.Save;
 using ApoGirl.Systems.Session;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -1059,7 +1060,7 @@ namespace ApoGirl.Presentation.Screens
 
         public List<BbsConfig.Post> Posts = new List<BbsConfig.Post>();
 
-        private static string FilePath => Path.Combine(Application.persistentDataPath, "Bbs.json");
+        private static string FilePath => Path.Combine(UserDataRoot.Current, "Bbs.json");
 
         public static BbsStore Load()
         {

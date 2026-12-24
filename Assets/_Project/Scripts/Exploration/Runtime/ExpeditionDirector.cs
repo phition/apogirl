@@ -13,6 +13,7 @@ using ApoGirl.Presentation.App;
 using ApoGirl.Presentation.Dialogue;
 using ApoGirl.Presentation.Screens;
 using ApoGirl.Presentation.Text;
+using ApoGirl.Systems.Save;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -4482,7 +4483,7 @@ namespace ApoGirl.Exploration.Runtime
                     _log.Items.Add(item.ItemId + "x" + item.Count);
                 }
 
-                var directory = Path.Combine(Application.persistentDataPath, "PlayLogs");
+                var directory = Path.Combine(UserDataRoot.Current, "PlayLogs");
                 Directory.CreateDirectory(directory);
                 File.AppendAllText(Path.Combine(directory, "expeditions.jsonl"), JsonUtility.ToJson(_log) + "\n");
             }

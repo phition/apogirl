@@ -5,6 +5,7 @@ using ApoGirl.Core.Balance;
 using ApoGirl.Core.Definitions;
 using ApoGirl.Core.Simulation.Bots;
 using ApoGirl.Systems.Content;
+using ApoGirl.Systems.Save;
 using UnityEngine;
 
 namespace ApoGirl.Presentation.Screens
@@ -70,16 +71,16 @@ namespace ApoGirl.Presentation.Screens
             return string.IsNullOrEmpty(text) ? null : BotConfigJson.Parse(text, "Resources/Balance/bot_strategies");
         }
 
-        public static string BotFolder => string.IsNullOrEmpty(BotOutputFolder) ? System.IO.Path.Combine(Application.persistentDataPath, "BalanceLab", "BotSim") : BotOutputFolder;
+        public static string BotFolder => string.IsNullOrEmpty(BotOutputFolder) ? System.IO.Path.Combine(UserDataRoot.Current, "BalanceLab", "BotSim") : BotOutputFolder;
 
-        public static string Work => string.IsNullOrEmpty(WorkFolder) ? System.IO.Path.Combine(Application.persistentDataPath, "BalanceLab") : WorkFolder;
+        public static string Work => string.IsNullOrEmpty(WorkFolder) ? System.IO.Path.Combine(UserDataRoot.Current, "BalanceLab") : WorkFolder;
 
         /// <summary>지금 바뀐 값을 persistentDataPath/BalanceLab/에 쓴다 (빌드에서 고친 값을 에디터로 옮길 때).</summary>
         public static Result Export(IDefinitionDatabase db)
         {
             try
             {
-                var folder = System.IO.Path.Combine(Application.persistentDataPath, "BalanceLab");
+                var folder = System.IO.Path.Combine(UserDataRoot.Current, "BalanceLab");
                 Directory.CreateDirectory(folder);
                 var stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
                 var overrides = BalanceOverridesJson.Collect(db.Balance);

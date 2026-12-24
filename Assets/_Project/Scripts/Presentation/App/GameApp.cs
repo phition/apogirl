@@ -58,9 +58,9 @@ namespace ApoGirl.Presentation.App
                 return;
             }
 
-            var saveDirectory = Path.Combine(Application.persistentDataPath, "Saves");
-            var gallery = new EndingGallery(Application.persistentDataPath);
-            Presentation.Audio.CdPlayer.Room = new MusicRoom(Application.persistentDataPath);
+            var saveDirectory = Path.Combine(UserDataRoot.Current, "Saves");
+            var gallery = new EndingGallery(UserDataRoot.Current);
+            Presentation.Audio.CdPlayer.Room = new MusicRoom(UserDataRoot.Current);
             Session = new GameSession(database.Build(), new SaveService(saveDirectory, new GameStateSerializer()), null, gallery)
             {
                 // 휴대폰은 가상 패드로 직접 탐험한다. 메뉴의 "탐험: 자동"을 고르면 헤드리스 확률 모델로 넘어간다

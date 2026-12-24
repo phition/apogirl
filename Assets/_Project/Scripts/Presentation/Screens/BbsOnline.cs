@@ -4,6 +4,7 @@ using System.IO;
 using System.Text;
 using ApoGirl.Core.Rules;
 using ApoGirl.Presentation.App;
+using ApoGirl.Systems.Save;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
@@ -159,7 +160,12 @@ namespace ApoGirl.Presentation.Screens
         public BbsOnline(BbsOnlineConfig config = null, string identityPath = null, bool? testPath = null, BbsFilter filter = null)
         {
             _config = config ?? BbsOnlineConfig.Load();
-            _identityPath = string.IsNullOrEmpty(identityPath) ? System.IO.Path.Combine(Application.persistentDataPath, "BbsOnline.json") : identityPath;
+            if (config == null && UserDataRoot.IsRedirected)
+            {
+                _config.Enabled = false;   // 시험 중: 임시 폴더에는 계정이 없어, 그대로 두면 돌릴 때마다 익명 계정이 새로 생긴다
+            }
+
+            _identityPath = string.IsNullOrEmpty(identityPath) ? System.IO.Path.Combine(UserDataRoot.Current, "BbsOnline.json") : identityPath;
             _testPath = testPath ?? DebugAccess.Enabled;
             _baseFilter = filter ?? BbsFilterData.Load();
             Filter = _baseFilter;
